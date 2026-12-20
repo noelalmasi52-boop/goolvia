@@ -17,13 +17,8 @@ const CITIES = Array.from(new Set(MATCHES.map(m => m.city))).sort();
 
 const MATCH_OPTIONS = MATCHES.map(m => `${m.home} vs ${m.away}`);
 
-const DATE_OPTIONS = Array.from(new Set(MATCHES.map(m => m.date))).sort((a, b) => {
-  const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-  const [dayA, monA] = a.split(" ");
-  const [dayB, monB] = b.split(" ");
-  const mi = MONTHS.indexOf(monA) - MONTHS.indexOf(monB);
-  return mi !== 0 ? mi : parseInt(dayA) - parseInt(dayB);
-});
+// Zoradené podľa dateISO, aby januárové zápasy nasledovali po decembrových.
+const DATE_OPTIONS = Array.from(new Set([...MATCHES].sort((a, b) => a.dateISO.localeCompare(b.dateISO)).map(m => m.date)));
 
 export type SearchFilter = { city: string; match: string; date: string };
 

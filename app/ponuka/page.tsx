@@ -2,37 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { MATCHES as MATCH_DATA } from "@/components/matches/data";
 
+// Zoznam sa skladá priamo z aktuálnych zápasov v data.ts, aby nikdy nezastaral.
 const MATCHES = [
-  "PSG vs Barcelona – 20 OCT 2026 (Liga majstrov)",
-  "AS Roma vs Slovan Bratislava – 20 OCT 2026 (Liga majstrov)",
-  "Napoli vs Bodo Glimt – 20 OCT 2026 (Liga majstrov)",
-  "Bayern Munich vs Arsenal – 21 OCT 2026 (Liga majstrov)",
-  "Inter vs Shakhtar Donetsk – 21 OCT 2026 (Liga majstrov)",
-  "Brentford vs Liverpool – 17 OCT 2026",
-  "Fulham vs Hull City – 17 OCT 2026",
-  "RCD Espanyol vs Atletico Madrid – 17 OCT 2026",
-  "Valencia vs Athletic Bilbao – 17 OCT 2026",
-  "AS Roma vs Genoa – 17 OCT 2026",
-  "Bayern Munich vs RB Leipzig – 17 OCT 2026",
-  "Tottenham vs Coventry City – 19 OCT 2026",
-  "Paris FC vs Stade Rennais – 18 OCT 2026",
-  "Lyon vs OGC Nice – 18 OCT 2026",
-  "AC Milan vs Atalanta – 18 OCT 2026",
-  "Arsenal vs Everton – 24 OCT 2026",
-  "Chelsea vs Tottenham – 24 OCT 2026",
-  "Valencia vs Villarreal – 24 OCT 2026",
-  "Napoli vs AS Roma – 24 OCT 2026",
-  "RB Leipzig vs SV Elversberg – 24 OCT 2026",
-  "1. FC Köln vs Schalke 04 – 24 OCT 2026",
-  "Borussia Dortmund vs Eintracht Frankfurt – 24 OCT 2026",
-  "Barcelona vs Real Madrid – 25 OCT 2026 (El Clásico)",
-  "Inter vs Fiorentina – 25 OCT 2026",
-  "Atalanta vs Frosinone – 25 OCT 2026",
-  "PSG vs Lyon – 25 OCT 2026",
-  "Sevilla vs CA Osasuna – 26 OCT 2026",
-  "Bayern Munich vs Borussia Dortmund – 31 OCT 2026 (Der Klassiker)",
-  "Lyon vs Angers – 31 OCT 2026",
+  ...MATCH_DATA.map((m) => `${m.home} vs ${m.away} – ${m.date} ${m.dateISO.slice(0, 4)}${m.isCL ? " (Liga majstrov)" : ""}`),
   "Iný zápas (napíš do správy)",
 ];
 

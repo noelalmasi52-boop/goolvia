@@ -38,7 +38,7 @@ const CLUBS: Club[] = [
 
 function getClubMatches(club: Club): Match[] {
   return MATCHES.filter(
-    (m) => m.home === club.slug || m.away === club.slug
+    (m) => m.home.includes(club.slug) || m.away.includes(club.slug)
   );
 }
 
