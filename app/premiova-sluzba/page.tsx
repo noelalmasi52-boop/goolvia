@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import SubPageNav from "@/components/layout/SubPageNav";
+import SendError from "@/components/ui/SendError";
+import { sendInquiry } from "@/lib/inquiry";
 
 /* ─── Data ─────────────────────────────────────────── */
 
@@ -271,6 +273,7 @@ export default function PremiovaSluzbaPage() {
   const [isMobile, setIsMobile] = useState(false);
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [form, setForm] = useState({ meno: "", email: "", telefon: "", zapas: "", pocet: "1", rozpocet: "", sprava: "" });
 
   useEffect(() => {
@@ -284,27 +287,20 @@ export default function PremiovaSluzbaPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSending(true);
-    try {
-      await fetch("https://formsubmit.co/ajax/noelalmasi52@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `Prémiová ponuka – ${form.zapas || "dopyt"}`,
-          Meno: form.meno,
-          Email: form.email,
-          Telefón: form.telefon,
-          Zápas: form.zapas,
-          "Počet ľudí": form.pocet,
-          Rozpočet: form.rozpocet,
-          Správa: form.sprava,
-        }),
-      });
-      setSent(true);
-    } catch {
-      setSent(true);
-    } finally {
-      setSending(false);
-    }
+    setFailed(false);
+    const ok = await sendInquiry({
+      _subject: `Prémiová ponuka – ${form.zapas || "dopyt"}`,
+      Meno: form.meno,
+      Email: form.email,
+      Telefón: form.telefon,
+      Zápas: form.zapas,
+      "Počet ľudí": form.pocet,
+      Rozpočet: form.rozpocet,
+      Správa: form.sprava,
+    });
+    setSending(false);
+    if (ok) setSent(true);
+    else setFailed(true);
   }
 
   return (
@@ -1245,6 +1241,8 @@ export default function PremiovaSluzbaPage() {
                     }}>{item}</span>
                   ))}
                 </div>
+
+                {failed && <SendError />}
 
                 <button type="submit" disabled={sending} style={{
                   fontFamily: "var(--font-antonio)", fontSize: "0.72rem",

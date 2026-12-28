@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import type { Match } from "./data";
-import { buildKiwiUrl, buildTicketUrl, transportTotal } from "./data";
+import type { FtnPrice, Match } from "./data";
+import { buildKiwiUrl, buildTicketUrl, cheapestHotelPrice, ftnPriceEur, ticketWithFees, tripTotal } from "./data";
 
 function Stars({ n }: { n: number }) {
   return (
@@ -45,7 +45,7 @@ type FtnEvent = {
   id: number;
   name: string;
   date: string;
-  min_price: { price: number; currency_code: string } | number;
+  min_price: FtnPrice;
   link: string;
 };
 
@@ -74,16 +74,14 @@ export default function MatchCard({ match }: { match: Match }) {
   }, [tab, ftnEvents, match.home, match.away, match.dateISO]);
 
   const isBus = match.transportType === "bus";
-  const flightUrl = match.transportUrl ?? buildKiwiUrl(match.kiwiCity, match.dateISO, match.returnDaysAfter);
+  const flightUrl = match.transportUrl ?? buildKiwiUrl(match.kiwiCity, match.dateISO, match.returnDaysAfter, match.departDaysBefore);
   const ticketUrl = buildTicketUrl(match.home, match.away);
-  const cheapestHotel = Math.min(...match.hotels.filter((h) => !h.isHostel).map((h) => h.pricePerNight));
-  const ftnMinPrice = ftnEvents && ftnEvents.length > 0
-    ? Math.round(Math.min(...ftnEvents.slice(0, 4).map((ev) => typeof ev.min_price === "object" ? ev.min_price.price : ev.min_price)) * 1.37)
-    : null;
-  const ticketPrice = ftnMinPrice ?? match.ticketFrom;
+  const cheapestHotel = cheapestHotelPrice(match);
+  const livePrices = (ftnEvents ?? []).slice(0, 4).map((ev) => ftnPriceEur(ev.min_price)).filter((p) => p > 0);
+  const ticketPrice = ticketWithFees(livePrices.length > 0 ? Math.min(...livePrices) : match.ticketFrom);
   const groundPrice = (match.groundConnection?.price ?? 0) + (match.groundConnection?.returnPrice ?? 0);
   const busPrice = match.flightFrom + (match.returnBus?.price ?? 0);
-  const total = ticketPrice + (cheapestHotel * 3) + transportTotal(match);
+  const total = tripTotal(match, ticketPrice);
 
   return (
     <>
@@ -395,7 +393,7 @@ export default function MatchCard({ match }: { match: Match }) {
                   <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.68rem", color: "#8C7A56", marginBottom: "4px", paddingLeft: "4px" }}>
                     {match.groundConnection
                       ? `1. Priamy let z Bratislavy · spiatočný`
-                      : (isBus ? `Autobus tam a späť · spolu od €${busPrice} · dostatočná rezerva pred zápasom` : "Lety z Bratislavy · spiatočné · deň pred zápasom")}
+                      : (isBus ? `Autobus tam a späť · spolu od €${busPrice} · dostatočná rezerva pred zápasom` : `Let z Bratislavy · spiatočný · ${match.departDaysBefore === 2 ? "2 dni" : "deň"} pred zápasom`)}
                   </div>
                   {(isBus ? [
                     { airline: match.busProvider ?? "FlixBus", badge: "TAM", desc: `BTS → ${match.city} · ${match.busDuration} · ${match.busTransfers ? `s prestupom (${match.busTransfers}×)` : "bez prestupu"}`, price: match.flightFrom },
@@ -405,10 +403,8 @@ export default function MatchCard({ match }: { match: Match }) {
                       price: match.returnBus.price,
                     }] : []),
                   ] : [
-                    { airline: "Ryanair", dep: "06:45", arr: "08:30", price: match.flightFrom },
-                    { airline: "Wizz Air", dep: "11:20", arr: "13:10", price: match.flightFrom + 12 },
-                    { airline: "easyJet", dep: "14:55", arr: "16:45", price: match.flightFrom + 24 },
-                  ].map((f) => ({ ...f, badge: undefined as string | undefined, desc: `BTS → ${match.flightCity ?? match.city} · ${f.dep} – ${f.arr} · spiatočný` }))).map((flight, i) => (
+                    { airline: "Priamy let · Kiwi.com", badge: "NAJLACNEJŠÍ", desc: `BTS → ${match.flightCity ?? match.city} · spiatočný · časy a dopravcu uvidíš na Kiwi`, price: match.flightFrom },
+                  ]).map((flight, i) => (
                     <a key={i} href={flightUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
                       <div
                         style={{
@@ -427,13 +423,11 @@ export default function MatchCard({ match }: { match: Match }) {
                         }}
                       >
                         <div style={{ flex: 1 }}>
-                          {(flight.badge || i === 0) && (
-                            <span style={{
-                              fontFamily: "var(--font-antonio)", fontSize: "0.5rem", letterSpacing: "0.15em",
-                              color: "#fff", background: "#D8B35A", padding: "2px 6px", borderRadius: "3px",
-                              display: "inline-block", marginBottom: "6px",
-                            }}>{flight.badge ?? "NAJLACNEJŠÍ"}</span>
-                          )}
+                          <span style={{
+                            fontFamily: "var(--font-antonio)", fontSize: "0.5rem", letterSpacing: "0.15em",
+                            color: "#fff", background: "#D8B35A", padding: "2px 6px", borderRadius: "3px",
+                            display: "inline-block", marginBottom: "6px",
+                          }}>{flight.badge}</span>
                           <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.9rem", fontWeight: 700, color: "#1A1208" }}>
                             {flight.airline}
                           </div>
@@ -442,7 +436,7 @@ export default function MatchCard({ match }: { match: Match }) {
                           </div>
                         </div>
                         <div style={{ textAlign: "right", flexShrink: 0 }}>
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.1rem", fontWeight: 700, color: i === 0 || isBus ? "#D8B35A" : "#1A1208" }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.1rem", fontWeight: 700, color: "#D8B35A" }}>
                             od €{flight.price}
                           </div>
                           <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.58rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
@@ -456,7 +450,7 @@ export default function MatchCard({ match }: { match: Match }) {
                   {match.groundConnection && (
                     <>
                       <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.68rem", color: "#8C7A56", margin: "10px 0 4px", paddingLeft: "4px" }}>
-                        2. Autobus {match.groundConnection.fromCity} ⇄ {match.groundConnection.toCity} · tam aj späť
+                        2. Autobus {match.groundConnection.fromCity} ⇄ {match.groundConnection.toCity} · {match.groundConnection.returnPrice != null ? "tam aj späť" : "cena za jednu cestu"}
                       </div>
                       <a href={match.groundConnection.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
                         <div style={{
@@ -506,7 +500,7 @@ export default function MatchCard({ match }: { match: Match }) {
               {tab === "listok" && (
                 <div style={{ padding: "14px 18px", display: "flex", flexDirection: "column", gap: "8px" }}>
                   <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.68rem", color: "#8C7A56", marginBottom: "4px", paddingLeft: "4px" }}>
-                    Vstupenky — Football Ticket Net · {match.date}
+                    Vstupenky — Football Ticket Net · {match.date} · ceny vrátane poplatkov
                   </div>
 
                   {ftnLoading && (
@@ -550,7 +544,7 @@ export default function MatchCard({ match }: { match: Match }) {
                         </div>
                         <div style={{ textAlign: "right", flexShrink: 0 }}>
                           <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.1rem", fontWeight: 700, color: i === 0 ? "#D8B35A" : "#1A1208" }}>
-                            od €{Math.round((typeof ev.min_price === "object" ? ev.min_price.price : ev.min_price) * 1.37)}
+                            od €{ticketWithFees(ftnPriceEur(ev.min_price))}
                           </div>
                           <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.58rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
                             Kúpiť →
@@ -587,7 +581,7 @@ export default function MatchCard({ match }: { match: Match }) {
                         </div>
                         <div style={{ textAlign: "right", flexShrink: 0 }}>
                           <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.1rem", fontWeight: 700, color: "#D8B35A" }}>
-                            od €{match.ticketFrom}
+                            od €{ticketWithFees(match.ticketFrom)}
                           </div>
                           <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.58rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
                             Kúpiť →

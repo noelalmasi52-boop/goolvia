@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react";
 import MatchCard from "./MatchCard";
-import { MATCHES, transportTotal } from "./data";
+import { MATCHES, tripTotal } from "./data";
+import { sendInquiry } from "@/lib/inquiry";
+import SendError from "@/components/ui/SendError";
 export type { Hotel, Match } from "./data";
 export { buildKiwiUrl, buildTicketUrl } from "./data";
 
@@ -26,6 +28,7 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
   const [showInfo, setShowInfo] = useState(false);
   const [form, setForm] = useState({ meno: "", email: "", telefon: "", zapas: "", osoby: "1" });
   const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
@@ -57,9 +60,7 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
     .slice()
     .sort((a, b) => {
       if (sortBy === "price") {
-        const cheapA = Math.min(...a.hotels.map(h => h.pricePerNight));
-        const cheapB = Math.min(...b.hotels.map(h => h.pricePerNight));
-        return (a.ticketFrom + cheapA * 2 + transportTotal(a)) - (b.ticketFrom + cheapB * 2 + transportTotal(b));
+        return tripTotal(a) - tripTotal(b);
       }
       return new Date(a.dateISO).getTime() - new Date(b.dateISO).getTime();
     });
@@ -67,25 +68,18 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSending(true);
-    try {
-      await fetch("https://formsubmit.co/ajax/noelalmasi52@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `Nová ponuka – ${form.zapas || "dopyt"}`,
-          Meno: form.meno,
-          Email: form.email,
-          Telefón: form.telefon,
-          Zápas: form.zapas,
-          "Počet osôb": form.osoby,
-        }),
-      });
-      setSent(true);
-    } catch {
-      setSent(true);
-    } finally {
-      setSending(false);
-    }
+    setFailed(false);
+    const ok = await sendInquiry({
+      _subject: `Nová ponuka – ${form.zapas || "dopyt"}`,
+      Meno: form.meno,
+      Email: form.email,
+      Telefón: form.telefon,
+      Zápas: form.zapas,
+      "Počet osôb": form.osoby,
+    });
+    setSending(false);
+    if (ok) setSent(true);
+    else setFailed(true);
   }
 
   const inputStyle: React.CSSProperties = {
@@ -369,7 +363,7 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
 
                 <div>
                   <label style={labelStyle}>Na aký zápas chcete ísť? *</label>
-                  <input required name="zapas" placeholder="napr. Real Madrid vs Barcelona, október 2026" value={form.zapas} onChange={(e) => setForm(p => ({ ...p, zapas: e.target.value }))}
+                  <input required name="zapas" placeholder="napr. Napoli vs Fiorentina" value={form.zapas} onChange={(e) => setForm(p => ({ ...p, zapas: e.target.value }))}
                     style={inputStyle}
                     onFocus={(e) => { e.target.style.borderColor = "#D8B35A88"; }}
                     onBlur={(e) => { e.target.style.borderColor = "#DDD7C8"; }}
@@ -422,6 +416,8 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
                     <span key={item} style={{ fontFamily: "var(--font-antonio)", fontSize: "0.62rem", letterSpacing: "0.12em", color: "#9E8B68", textTransform: "uppercase" }}>{item}</span>
                   ))}
                 </div>
+
+                {failed && <SendError />}
 
                 <button type="submit" disabled={sending} style={{
                   fontFamily: "var(--font-antonio)", fontSize: "0.75rem", letterSpacing: "0.2em", textTransform: "uppercase",

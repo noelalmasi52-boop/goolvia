@@ -43,6 +43,8 @@ export type Match = {
   isCL?: boolean;
   ticketFrom: number;
   flightFrom: number;
+  // Koľko dní pred zápasom sa letí tam (predvolene 1) a po zápase späť (predvolene 2).
+  departDaysBefore?: number;
   returnDaysAfter?: number;
   transportType?: "flight" | "bus" | "train";
   transportUrl?: string;
@@ -71,13 +73,41 @@ export function transportTotal(m: Match) {
     + (m.groundConnection?.price ?? 0) + (m.groundConnection?.returnPrice ?? 0);
 }
 
+const GBP_TO_EUR = 1.17;
+// Football Ticket Net pripočíta pri objednávke rezervačný a servisný poplatok (spolu 37 %).
+const FTN_FEE = 1.37;
+
+export type FtnPrice = { price: number; currency_code: string } | number | null | undefined;
+
+// Cena z FTN bez poplatkov, prepočítaná na EUR.
+export function ftnPriceEur(p: FtnPrice): number {
+  if (typeof p === "object" && p !== null) {
+    return p.currency_code === "GBP" ? p.price * GBP_TO_EUR : p.price;
+  }
+  return typeof p === "number" ? p : 0;
+}
+
+// Konečná cena vstupenky vrátane poplatkov — jediná cena, ktorú ukazujeme zákazníkovi.
+export function ticketWithFees(eur: number) {
+  return Math.round(eur * FTN_FEE);
+}
+
+export function cheapestHotelPrice(m: Match) {
+  return Math.min(...m.hotels.filter((h) => !h.isHostel).map((h) => h.pricePerNight));
+}
+
+// Cena celého výletu na osobu: vstupenka s poplatkami + 3 noci v hoteli + doprava.
+export function tripTotal(m: Match, ticketPrice = ticketWithFees(m.ticketFrom)) {
+  return ticketPrice + cheapestHotelPrice(m) * 3 + transportTotal(m);
+}
+
 export const CJ_CLICK_URL = "https://www.dpbolvw.net/click-101856071-12624156";
 export const FLIXBUS_URL = "https://www.flixbus.sk/search";
 
-export function buildKiwiUrl(toCity: string, dateISO: string, returnDaysAfter = 2) {
+export function buildKiwiUrl(toCity: string, dateISO: string, returnDaysAfter = 2, departDaysBefore = 1) {
   const match = new Date(dateISO);
   const dep = new Date(match);
-  dep.setDate(dep.getDate() - 1);
+  dep.setDate(dep.getDate() - departDaysBefore);
   const ret = new Date(match);
   ret.setDate(ret.getDate() + returnDaysAfter);
   const depDate = dep.toISOString().split("T")[0];
@@ -90,7 +120,7 @@ export function buildKiwiUrl(toCity: string, dateISO: string, returnDaysAfter = 
 // vyhľadávanie priamo na footballticketnet.com (partnerský program Goolvia).
 export function buildTicketUrl(home: string, away: string) {
   const query = encodeURIComponent(`${home} vs ${away}`);
-  return `https://www.footballticketnet.com/search-results?q=${query}`;
+  return `https://www.footballticketnet.com/search-results?q=${query}&aff=goolvia`;
 }
 
 const ALSA_URL = "https://www.alsa.com/en/web/bus/search";
@@ -105,7 +135,7 @@ const W = (url: string) => url;
 // ═══════════════════════════════════════════════════════════════════
 // Všetky zápasy nižšie sú OVERENÉ reálne fixtures z footballticketnet.com
 // (live fixture list k 18.12.2026, okno 1.–31.1.2027), nie vymyslené dátumy.
-// ticketFrom = najnižšia cena na FTN (GBP prepočítané na EUR).
+// ticketFrom = najnižšia cena na FTN k 28.12.2026 bez poplatkov (GBP prepočítané na EUR).
 // Lety overené na Kiwi.com (len priame, stopNumber=0, tam deň pred zápasom,
 // späť 2 dni po zápase). Autobusy z FlixBus (najlacnejší priamy spoj v ten deň;
 // ak priamy neexistuje, uvedený je počet prestupov). Hotely overené na
@@ -162,7 +192,7 @@ export const MATCHES: Match[] = [
     stadium: "Allianz Arena", city: "Munich", country: "GER",
     date: "27 JAN", time: "21:00", league: "UEFA CHAMPIONS LEAGUE",
     isCL: true,
-    ticketFrom: 98, flightFrom: 22,
+    ticketFrom: 97, flightFrom: 22,
     transportType: "bus", busDuration: "7 h", busProvider: "FlixBus",
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-mnichov",
     returnBus: { price: 26, duration: "6 h 51 min", transfers: 0 },
@@ -183,7 +213,7 @@ export const MATCHES: Match[] = [
     stadium: "Signal Iduna Park", city: "Dortmund", country: "GER",
     date: "27 JAN", time: "21:00", league: "UEFA CHAMPIONS LEAGUE",
     isCL: true,
-    ticketFrom: 58, flightFrom: 42,
+    ticketFrom: 43, flightFrom: 42,
     transportType: "bus", busDuration: "16 h 55 min", busProvider: "FlixBus", busTransfers: 2,
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-dortmund",
     returnBus: { price: 47, duration: "16 h 40 min", transfers: 2 },
@@ -204,7 +234,7 @@ export const MATCHES: Match[] = [
     stadium: "Parc des Princes", city: "Paris", country: "FRA",
     date: "27 JAN", time: "21:00", league: "UEFA CHAMPIONS LEAGUE",
     isCL: true,
-    ticketFrom: 169, flightFrom: 58,
+    ticketFrom: 160, flightFrom: 58,
     transportType: "bus", busDuration: "20 h 50 min", busProvider: "FlixBus",
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-pariz",
     returnBus: { price: 67, duration: "20 h", transfers: 0 },
@@ -226,7 +256,7 @@ export const MATCHES: Match[] = [
     awayBadge: B(349),
     stadium: "Emirates Stadium", city: "London", country: "GBR",
     date: "2 JAN", time: "15:00", league: "PREMIER LEAGUE",
-    ticketFrom: 152, flightFrom: 174,
+    ticketFrom: 129, flightFrom: 174,
     kiwiCity: "london-united-kingdom", dateISO: "2027-01-02",
     featured: true,
     hotels: [
@@ -243,7 +273,7 @@ export const MATCHES: Match[] = [
     awayBadge: B(67),
     stadium: "Stamford Bridge", city: "London", country: "GBR",
     date: "3 JAN", time: "14:00", league: "PREMIER LEAGUE",
-    ticketFrom: 175, flightFrom: 202,
+    ticketFrom: 157, flightFrom: 202,
     kiwiCity: "london-united-kingdom", dateISO: "2027-01-03",
     featured: true,
     hotels: [
@@ -260,7 +290,7 @@ export const MATCHES: Match[] = [
     awayBadge: W("https://upload.wikimedia.org/wikipedia/en/2/2a/Brentford_FC_crest.svg"),
     stadium: "Emirates Stadium", city: "London", country: "GBR",
     date: "5 JAN", time: "19:30", league: "PREMIER LEAGUE",
-    ticketFrom: 123, flightFrom: 197,
+    ticketFrom: 115, flightFrom: 197,
     kiwiCity: "london-united-kingdom", dateISO: "2027-01-05",
     featured: true,
     hotels: [
@@ -277,7 +307,7 @@ export const MATCHES: Match[] = [
     awayBadge: B(67),
     stadium: "Emirates Stadium", city: "London", country: "GBR",
     date: "23 JAN", time: "17:30", league: "PREMIER LEAGUE",
-    ticketFrom: 148, flightFrom: 67,
+    ticketFrom: 156, flightFrom: 67,
     kiwiCity: "london-united-kingdom", dateISO: "2027-01-23",
     featured: true,
     hotels: [
@@ -294,7 +324,7 @@ export const MATCHES: Match[] = [
     awayBadge: B(351),
     stadium: "Stamford Bridge", city: "London", country: "GBR",
     date: "30 JAN", time: "17:30", league: "PREMIER LEAGUE",
-    ticketFrom: 136, flightFrom: 86,
+    ticketFrom: 128, flightFrom: 86,
     kiwiCity: "london-united-kingdom", dateISO: "2027-01-30",
     featured: true,
     hotels: [
@@ -332,7 +362,7 @@ export const MATCHES: Match[] = [
     awayBadge: W("https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg"),
     stadium: "Estadi Cornellà-El Prat", city: "Barcelona", country: "ESP",
     date: "2 JAN", time: "21:00", league: "DERBI BARCELONÍ · LA LIGA",
-    ticketFrom: 210, flightFrom: 90,
+    ticketFrom: 211, flightFrom: 90,
     kiwiCity: "barcelona-spain", dateISO: "2027-01-02",
     featured: true,
     hotels: [
@@ -367,11 +397,11 @@ export const MATCHES: Match[] = [
     homeBadge: W("https://upload.wikimedia.org/wikipedia/en/c/ce/Valenciacf.svg"),
     awayBadge: B(84),
     stadium: "Mestalla", city: "Valencia", country: "ESP",
-    date: "9 JAN", time: "18:30", league: "LA LIGA",
+    date: "10 JAN", time: "16:15", league: "LA LIGA",
     ticketFrom: 43, flightFrom: 63,
     flightCity: "Alicante",
     groundConnection: ground("Alicante", "Valencia", "2 h 15 min", 14, "ALSA", ALSA_URL),
-    kiwiCity: "alicante-spain", dateISO: "2027-01-09",
+    kiwiCity: "alicante-spain", dateISO: "2027-01-10", departDaysBefore: 2, returnDaysAfter: 1,
     featured: true,
     hotels: [
       { name: "Livensa Malvarrosa Hotel - Apartamento", stars: 4, distanceKm: 3.9, pricePerNight: 53, url: "https://www.booking.com/hotel/es/nido-malvarrosa.sk.html?checkin=2027-01-08&checkout=2027-01-11&group_adults=1" },
@@ -389,7 +419,7 @@ export const MATCHES: Match[] = [
     awayBadge: B(108),
     stadium: "Stadio Olimpico", city: "Rome", country: "ITA",
     date: "6 JAN", time: "20:45", league: "SERIE A",
-    ticketFrom: 60, flightFrom: 95,
+    ticketFrom: 50, flightFrom: 95,
     kiwiCity: "rome-italy", dateISO: "2027-01-06",
     featured: true,
     hotels: [
@@ -406,7 +436,7 @@ export const MATCHES: Match[] = [
     awayBadge: W("https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg"),
     stadium: "Stadio Olimpico", city: "Rome", country: "ITA",
     date: "9 JAN", time: "18:00", league: "SERIE A",
-    ticketFrom: 90, flightFrom: 62,
+    ticketFrom: 89, flightFrom: 62,
     kiwiCity: "rome-italy", dateISO: "2027-01-09",
     featured: true,
     hotels: [
@@ -423,7 +453,7 @@ export const MATCHES: Match[] = [
     awayBadge: W("https://upload.wikimedia.org/wikipedia/commons/8/8c/ACF_Fiorentina_-_logo_%28Italy%2C_2022%29.svg"),
     stadium: "Stadio Diego Armando Maradona", city: "Naples", country: "ITA",
     date: "16 JAN", time: "20:45", league: "SERIE A",
-    ticketFrom: 29, flightFrom: 68,
+    ticketFrom: 22, flightFrom: 68,
     kiwiCity: "naples-italy", dateISO: "2027-01-16",
     featured: true,
     hotels: [
@@ -440,7 +470,7 @@ export const MATCHES: Match[] = [
     awayBadge: B(115),
     stadium: "Stadio Olimpico", city: "Rome", country: "ITA",
     date: "23 JAN", time: "20:45", league: "SERIE A",
-    ticketFrom: 55, flightFrom: 49,
+    ticketFrom: 52, flightFrom: 49,
     kiwiCity: "rome-italy", dateISO: "2027-01-23",
     featured: true,
     hotels: [
@@ -457,7 +487,7 @@ export const MATCHES: Match[] = [
     awayBadge: B(108),
     stadium: "Stadio Diego Armando Maradona", city: "Naples", country: "ITA",
     date: "31 JAN", time: "15:00", league: "SERIE A",
-    ticketFrom: 72, flightFrom: 40,
+    ticketFrom: 50, flightFrom: 40,
     kiwiCity: "naples-italy", dateISO: "2027-01-31",
     featured: true,
     hotels: [
@@ -476,7 +506,7 @@ export const MATCHES: Match[] = [
     awayBadge: W("https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg"),
     stadium: "RheinEnergieStadion", city: "Cologne", country: "GER",
     date: "12 JAN", time: "20:30", league: "BUNDESLIGA",
-    ticketFrom: 130, flightFrom: 49,
+    ticketFrom: 118, flightFrom: 49,
     transportType: "bus", busDuration: "14 h 5 min", busProvider: "FlixBus",
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-kolin-nad-rynom",
     returnBus: { price: 46, duration: "14 h 5 min", transfers: 0 },
@@ -496,7 +526,7 @@ export const MATCHES: Match[] = [
     awayBadge: B(3),
     stadium: "Allianz Arena", city: "Munich", country: "GER",
     date: "13 JAN", time: "20:30", league: "BUNDESLIGA",
-    ticketFrom: 63, flightFrom: 23,
+    ticketFrom: 65, flightFrom: 23,
     transportType: "bus", busDuration: "7 h", busProvider: "FlixBus",
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-mnichov",
     returnBus: { price: 24, duration: "7 h 20 min", transfers: 0 },
@@ -516,7 +546,7 @@ export const MATCHES: Match[] = [
     awayBadge: B(17),
     stadium: "Signal Iduna Park", city: "Dortmund", country: "GER",
     date: "16 JAN", time: "15:30", league: "BUNDESLIGA",
-    ticketFrom: 54, flightFrom: 52,
+    ticketFrom: 51, flightFrom: 52,
     transportType: "bus", busDuration: "15 h 20 min", busProvider: "FlixBus", busTransfers: 1,
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-dortmund",
     returnBus: { price: 40, duration: "15 h 54 min", transfers: 1 },
@@ -535,8 +565,8 @@ export const MATCHES: Match[] = [
     homeBadge: W("https://upload.wikimedia.org/wikipedia/commons/8/8d/FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg"),
     awayBadge: W("https://upload.wikimedia.org/wikipedia/commons/6/6d/FC_Schalke_04_Logo.svg"),
     stadium: "Allianz Arena", city: "Munich", country: "GER",
-    date: "30 JAN", time: "15:30", league: "BUNDESLIGA",
-    ticketFrom: 123, flightFrom: 26,
+    date: "30 JAN", time: "18:30", league: "BUNDESLIGA",
+    ticketFrom: 124, flightFrom: 26,
     transportType: "bus", busDuration: "7 h", busProvider: "FlixBus",
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-mnichov",
     returnBus: { price: 22, duration: "7 h 20 min", transfers: 0 },
@@ -556,7 +586,7 @@ export const MATCHES: Match[] = [
     awayBadge: B(12),
     stadium: "Red Bull Arena", city: "Leipzig", country: "GER",
     date: "30 JAN", time: "15:30", league: "BUNDESLIGA",
-    ticketFrom: 27, flightFrom: 35,
+    ticketFrom: 73, flightFrom: 35,
     transportType: "bus", busDuration: "10 h", busProvider: "FlixBus", busTransfers: 1,
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-lipsko",
     returnBus: { price: 28, duration: "14 h", transfers: 1 },
@@ -578,7 +608,7 @@ export const MATCHES: Match[] = [
     awayBadge: B(533),
     stadium: "Stade Jean-Bouin", city: "Paris", country: "FRA",
     date: "3 JAN", time: "17:15", league: "LIGUE 1",
-    ticketFrom: 20, flightFrom: 157,
+    ticketFrom: 15, flightFrom: 157,
     transportType: "bus", busDuration: "20 h 50 min", busProvider: "FlixBus",
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-pariz",
     returnBus: { price: 83, duration: "20 h", transfers: 0 },

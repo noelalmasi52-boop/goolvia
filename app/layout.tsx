@@ -4,6 +4,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import CookieBanner from "@/components/CookieBanner";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import Footer from "@/components/layout/Footer";
 
 const antonio = Antonio({
@@ -58,6 +59,7 @@ export default function RootLayout({
         <Footer />
         <WhatsAppButton />
         <CookieBanner />
+        <SiteAnalytics />
       </body>
     </html>
   );

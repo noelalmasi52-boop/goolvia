@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import Link from "next/link";
 import SubPageNav from "@/components/layout/SubPageNav";
 import PonukaPopup from "@/components/ui/PonukaPopup";
+import { ticketWithFees } from "@/components/matches/data";
 
 type FtnEvent = {
   id: number;
@@ -350,7 +351,7 @@ export default function VstupenkyPage() {
                           fontFamily: "var(--font-antonio)", fontSize: "1.3rem",
                           fontWeight: 700, color: "#D8B35A",
                         }}>
-                          od {getCurrency(ev.min_price) === "GBP" ? "£" : "€"}{Math.round(getPrice(ev.min_price) * 1.37)}
+                          od {getCurrency(ev.min_price) === "GBP" ? "£" : "€"}{ticketWithFees(getPrice(ev.min_price))}
                         </div>
                         <div style={{
                           fontFamily: "var(--font-geist)", fontSize: "0.55rem",

@@ -1,5 +1,6 @@
 import { createHash } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { ftnPriceEur, type FtnPrice } from "@/components/matches/data";
 
 const USERNAME = process.env.FTN_USERNAME ?? "goolvia";
 const SECRET = process.env.FTN_API_SECRET ?? "";
@@ -21,19 +22,15 @@ function toTitleCase(str: string) {
   return str.toLowerCase().split(" ").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
 
-type MinPrice = { price: number; currency_code: string } | number | null | undefined;
-
-// Rough GBP→EUR rate so mixed-currency events sort on a common scale.
-const GBP_TO_EUR = 1.17;
 // When sorting by price we must pull every matching event; cap it to keep the request bounded.
 const SORT_PAGE_SIZE = 100;
 const SORT_MAX_PAGES = 10;
 
-function priceInEur(min_price: MinPrice): number {
-  if (typeof min_price === "object" && min_price !== null) {
-    return min_price.currency_code === "GBP" ? min_price.price * GBP_TO_EUR : min_price.price;
-  }
-  return typeof min_price === "number" ? min_price : 0;
+// FTN pozná niektoré kluby pod iným názvom, než aký ukazujeme na karte.
+const FTN_NAMES: Record<string, string> = { "PSG": "Paris Saint-Germain" };
+
+function ftnName(name: string) {
+  return FTN_NAMES[name.toUpperCase()] ?? toTitleCase(name);
 }
 
 async function fetchPage(filters: Record<string, string>, page: number, perPage: number) {
@@ -50,7 +47,7 @@ async function fetchPage(filters: Record<string, string>, page: number, perPage:
 
   const res = await fetch(url.toString());
   const json = await res.json();
-  const events: { min_price: MinPrice }[] = json?.data?.data ?? json?.data ?? [];
+  const events: { min_price: FtnPrice }[] = json?.data?.data ?? json?.data ?? [];
   const total: number = json?.data?.total_records ?? 0;
   return { events: Array.isArray(events) ? events : [], total };
 }
@@ -69,8 +66,8 @@ export async function GET(req: NextRequest) {
 
   const filters: Record<string, string> = {};
   if (home && away && date) {
-    filters.home_team_name = toTitleCase(home);
-    filters.away_team_name = toTitleCase(away);
+    filters.home_team_name = ftnName(home);
+    filters.away_team_name = ftnName(away);
     filters.from_date = toFtnDate(date);
     filters.to_date = toFtnDate(date);
   } else {
@@ -93,8 +90,8 @@ export async function GET(req: NextRequest) {
 
     // Cheapest first; events without a listed price go to the end.
     all.sort((a, b) => {
-      const pa = priceInEur(a.min_price);
-      const pb = priceInEur(b.min_price);
+      const pa = ftnPriceEur(a.min_price);
+      const pb = ftnPriceEur(b.min_price);
       if (pa <= 0) return pb <= 0 ? 0 : 1;
       if (pb <= 0) return -1;
       return pa - pb;

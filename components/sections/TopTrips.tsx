@@ -1,6 +1,6 @@
 "use client";
 
-import { MATCHES, transportTotal } from "@/components/matches/data";
+import { MATCHES, tripTotal } from "@/components/matches/data";
 
 export default function TopTrips() {
   const featured = MATCHES.filter(m => m.featured).slice(0, 3);
@@ -35,8 +35,7 @@ export default function TopTrips() {
           gap: "16px",
         }}>
           {featured.map((match) => {
-            const cheapestHotel = Math.min(...match.hotels.filter(h => !h.isHostel).map(h => h.pricePerNight));
-            const total = match.ticketFrom + cheapestHotel * 3 + transportTotal(match);
+            const total = tripTotal(match);
 
             return (
               <a

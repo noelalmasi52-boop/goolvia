@@ -16,15 +16,15 @@ const SECTIONS = [
   },
   {
     title: "3. Cookies",
-    body: "Táto stránka používa základné funkčné cookies (napr. uloženie vášho súhlasu s cookies). Nepoužívame analytické ani reklamné cookies tretích strán bez vášho súhlasu. Môžete cookies kedykoľvek odmietnuť alebo zmazať v nastaveniach prehliadača.",
+    body: "Táto stránka používa základné funkčné cookies (napr. uloženie vášho súhlasu s cookies). Návštevnosť meriame anonymne cez Vercel Web Analytics, ktorá nepoužíva cookies; ak cookies odmietnete, nemeriame vôbec. Reklamné cookies nepoužívame. Môžete cookies kedykoľvek odmietnuť alebo zmazať v nastaveniach prehliadača.",
   },
   {
     title: "4. Partnerské (affiliate) odkazy",
-    body: "Niektoré odkazy na tejto stránke sú partnerské (affiliate) — pri nákupe cez ne môžeme získať províziu od partnerov (Kiwi.com cez CJ Affiliate, AXA Assistance cez CJ Affiliate). Tieto platformy môžu nastaviť vlastné cookies v súlade s ich podmienkami. Ceny pre vás zostávajú rovnaké.",
+    body: "Niektoré odkazy na tejto stránke sú partnerské (affiliate) — pri nákupe cez ne môžeme získať províziu od partnerov (Kiwi.com cez CJ Affiliate, AXA Assistance cez CJ Affiliate, Football Ticket Net). Tieto platformy môžu nastaviť vlastné cookies v súlade s ich podmienkami. Ceny pre vás zostávajú rovnaké.",
   },
   {
     title: "5. Zdieľanie údajov",
-    body: "Vaše osobné údaje nepredávame ani neodovzdávame tretím stranám s výnimkou prípadov, keď je to nevyhnutné na vybavenie vašej požiadavky (napr. rezervácia hotela alebo letenky na vašu žiadosť).",
+    body: "Vaše osobné údaje nepredávame. Správy z formulárov nám doručuje služba FormSubmit (formsubmit.co). Inak ich tretím stranám neodovzdávame s výnimkou prípadov, keď je to nevyhnutné na vybavenie vašej požiadavky (napr. rezervácia hotela alebo letenky na vašu žiadosť).",
   },
   {
     title: "6. Vaše práva",
@@ -36,7 +36,7 @@ const SECTIONS = [
   },
   {
     title: "8. Zmeny zásad",
-    body: "Tieto zásady môžeme priebežne aktualizovať. Aktuálna verzia je vždy dostupná na tejto stránke. Dátum poslednej aktualizácie: august 2026.",
+    body: "Tieto zásady môžeme priebežne aktualizovať. Aktuálna verzia je vždy dostupná na tejto stránke. Dátum poslednej aktualizácie: december 2026.",
   },
 ];
 

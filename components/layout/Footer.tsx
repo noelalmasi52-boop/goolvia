@@ -2,27 +2,22 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { sendInquiry } from "@/lib/inquiry";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   async function handleNewsletter(e: React.FormEvent) {
     e.preventDefault();
     setSending(true);
-    try {
-      await fetch("https://formsubmit.co/ajax/noelalmasi52@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ _subject: "Nový odber noviniek", Email: email }),
-      });
-      setSent(true);
-    } catch {
-      setSent(true);
-    } finally {
-      setSending(false);
-    }
+    setFailed(false);
+    const ok = await sendInquiry({ _subject: "Nový odber noviniek", Email: email });
+    setSending(false);
+    if (ok) setSent(true);
+    else setFailed(true);
   }
 
   return (
@@ -110,6 +105,11 @@ export default function Footer() {
                   {sending ? "…" : "OK"}
                 </button>
               </form>
+            )}
+            {failed && (
+              <p role="alert" style={{ fontFamily: "var(--font-geist)", fontSize: "0.72rem", color: "#f87171", marginTop: "8px" }}>
+                Nepodarilo sa odoslať, skús to prosím znova.
+              </p>
             )}
           </div>
         </div>

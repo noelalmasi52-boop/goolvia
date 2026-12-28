@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MATCHES as MATCH_DATA } from "@/components/matches/data";
+import SendError from "@/components/ui/SendError";
+import { sendInquiry } from "@/lib/inquiry";
 
 // Zoznam sa skladá priamo z aktuálnych zápasov v data.ts, aby nikdy nezastaral.
 const MATCHES = [
@@ -12,6 +14,8 @@ const MATCHES = [
 
 export default function PonukaPage() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [form, setForm] = useState({
     meno: "",
     email: "",
@@ -26,20 +30,23 @@ export default function PonukaPage() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const body = `
-Meno: ${form.meno}
-Email: ${form.email}
-Telefón: ${form.telefon}
-Zápas: ${form.zapas}
-Počet ľudí: ${form.pocet}
-Rozpočet na osobu: ${form.rozpocet}
-Správa: ${form.sprava}
-    `.trim();
-
-    window.location.href = `mailto:info@goolvia.com?subject=Prémiová ponuka – ${encodeURIComponent(form.zapas || "dopyt")}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setSending(true);
+    setFailed(false);
+    const ok = await sendInquiry({
+      _subject: `Prémiová ponuka – ${form.zapas || "dopyt"}`,
+      Meno: form.meno,
+      Email: form.email,
+      Telefón: form.telefon,
+      Zápas: form.zapas,
+      "Počet ľudí": form.pocet,
+      "Rozpočet na osobu": form.rozpocet,
+      Správa: form.sprava,
+    });
+    setSending(false);
+    if (ok) setSent(true);
+    else setFailed(true);
   }
 
   const inputStyle: React.CSSProperties = {
@@ -135,7 +142,7 @@ Správa: ${form.sprava}
               Odoslané!
             </h2>
             <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.9rem", color: "#6080a8", lineHeight: 1.65, marginBottom: "32px" }}>
-              Otvár sa tvoj emailový klient — skontroluj draft a odošli správu. Odpovieme do 24 hodín s kompletnou ponukou.
+              Ďakujeme! Ozveme sa ti do 24 hodín s kompletnou ponukou.
             </p>
             <Link href="/" style={{
               display: "inline-flex", alignItems: "center", gap: "8px",
@@ -266,26 +273,29 @@ Správa: ${form.sprava}
                 ))}
               </div>
 
+              {failed && <SendError />}
+
               {/* Submit */}
               <button
                 type="submit"
+                disabled={sending}
                 style={{
                   fontFamily: "var(--font-antonio)", fontSize: "0.75rem",
                   letterSpacing: "0.2em", textTransform: "uppercase",
                   background: "#e8b84b", color: "#0c1220",
                   border: "none", borderRadius: "8px",
-                  padding: "16px 32px", cursor: "pointer",
+                  padding: "16px 32px", cursor: sending ? "not-allowed" : "pointer",
                   fontWeight: 700, transition: "opacity 0.2s",
                   alignSelf: "flex-start",
                 }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.88"; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
               >
-                Odoslať dopyt →
+                {sending ? "Odosiela sa…" : "Odoslať dopyt →"}
               </button>
 
               <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.7rem", color: "#3a5070", lineHeight: 1.6, marginTop: "-8px" }}>
-                Po odoslaní sa otvorí tvoj emailový klient s predvyplnenou správou. Odpovieme do 24 hodín.
+                Odpovieme do 24 hodín. Bez záväzkov.
               </p>
             </div>
           </form>
