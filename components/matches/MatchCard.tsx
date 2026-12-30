@@ -298,7 +298,7 @@ export default function MatchCard({ match }: { match: Match }) {
               {tab === "hotel" && (
                 <div style={{ padding: "14px 18px", display: "flex", flexDirection: "column", gap: "8px" }}>
                   <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.68rem", color: "#8C7A56", marginBottom: "4px", paddingLeft: "4px" }}>
-                    Hotely v blízkosti štadióna · 3 noci
+                    Hotely v meste · 3 noci
                   </div>
                   {match.hotels.map((hotel, i) => (
                     <a key={i} href={hotel.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
@@ -333,7 +333,7 @@ export default function MatchCard({ match }: { match: Match }) {
                             {hotel.name}
                           </div>
                           <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.62rem", color: "#9E8B68", marginTop: "4px" }}>
-                            {hotel.distanceKm} km od štadióna
+                            {hotel.distanceKm} km od centra
                           </div>
                           {hotel.isHostel && (
                             <div style={{
@@ -473,7 +473,7 @@ export default function MatchCard({ match }: { match: Match }) {
                               {match.groundConnection.provider}
                             </div>
                             <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.62rem", color: "#9E8B68", marginTop: "4px" }}>
-                              {match.groundConnection.fromCity} → {match.groundConnection.toCity} · ~{match.groundConnection.duration} · priamy spoj
+                              {match.groundConnection.fromCity} → {match.groundConnection.toCity} · ~{match.groundConnection.duration} · {match.groundConnection.transfers ? `s prestupom (${match.groundConnection.transfers}×)` : "priamy spoj"}
                             </div>
                           </div>
                           <div style={{ textAlign: "right", flexShrink: 0 }}>
