@@ -2,15 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { MATCHES as MATCH_DATA } from "@/components/matches/data";
+import { MATCH_CHOICES } from "@/components/matches/data";
 import SendError from "@/components/ui/SendError";
 import { sendInquiry } from "@/lib/inquiry";
-
-// Zoznam sa skladá priamo z aktuálnych zápasov v data.ts, aby nikdy nezastaral.
-const MATCHES = [
-  ...MATCH_DATA.map((m) => `${m.home} vs ${m.away} – ${m.date} ${m.dateISO.slice(0, 4)}${m.isCL ? " (Liga majstrov)" : ""}`),
-  "Iný zápas (napíš do správy)",
-];
 
 export default function PonukaPage() {
   const [sent, setSent] = useState(false);
@@ -22,7 +16,6 @@ export default function PonukaPage() {
     telefon: "",
     zapas: "",
     pocet: "1",
-    rozpocet: "",
     sprava: "",
   });
 
@@ -41,7 +34,6 @@ export default function PonukaPage() {
       Telefón: form.telefon,
       Zápas: form.zapas,
       "Počet ľudí": form.pocet,
-      "Rozpočet na osobu": form.rozpocet,
       Správa: form.sprava,
     });
     setSending(false);
@@ -224,26 +216,9 @@ export default function PonukaPage() {
                   onBlur={(e) => { e.target.style.borderColor = "#243452"; }}
                 >
                   <option value="" style={{ background: "#131d2e" }}>Vyber zápas…</option>
-                  {MATCHES.map((m) => (
+                  {MATCH_CHOICES.map((m) => (
                     <option key={m} value={m} style={{ background: "#131d2e" }}>{m}</option>
                   ))}
-                </select>
-              </div>
-
-              {/* Rozpocet */}
-              <div>
-                <label style={labelStyle}>Rozpočet na osobu (orientačne)</label>
-                <select
-                  name="rozpocet" value={form.rozpocet} onChange={handleChange}
-                  style={{ ...inputStyle, cursor: "pointer" }}
-                  onFocus={(e) => { e.target.style.borderColor = "#e8b84b88"; }}
-                  onBlur={(e) => { e.target.style.borderColor = "#243452"; }}
-                >
-                  <option value="" style={{ background: "#131d2e" }}>Neviem / čo najmenej</option>
-                  <option value="do 200€" style={{ background: "#131d2e" }}>do 200 €</option>
-                  <option value="200–350€" style={{ background: "#131d2e" }}>200 – 350 €</option>
-                  <option value="350–500€" style={{ background: "#131d2e" }}>350 – 500 €</option>
-                  <option value="500€+" style={{ background: "#131d2e" }}>500 € a viac</option>
                 </select>
               </div>
 

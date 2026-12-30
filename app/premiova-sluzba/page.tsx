@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import SubPageNav from "@/components/layout/SubPageNav";
+import { MATCH_CHOICES } from "@/components/matches/data";
 import SendError from "@/components/ui/SendError";
 import { sendInquiry } from "@/lib/inquiry";
 
@@ -31,7 +32,7 @@ const JOURNEY_STEPS = [
     n: "4",
     icon: "hotel",
     title: "Hotel",
-    desc: "Vyberieme hotel podľa rozpočtu a lokality.",
+    desc: "Vyberieme hotel podľa lokality a hodnotenia.",
   },
   {
     n: "5",
@@ -99,7 +100,7 @@ const SERVICES = [
   {
     icon: "hotel",
     title: "Hotel",
-    desc: "Hotel podľa rozpočtu, lokality a štadióna.",
+    desc: "Hotel podľa lokality, hodnotenia a štadióna.",
   },
   {
     icon: "car",
@@ -124,7 +125,6 @@ const SERVICES = [
 ];
 
 const PREFERENCES = [
-  { icon: "💰", label: "Rozpočet" },
   { icon: "⭐", label: "★★★★ Hotel" },
   { icon: "📍", label: "Centrum mesta" },
   { icon: "🏟️", label: "Blízko štadióna" },
@@ -149,24 +149,8 @@ const BENEFITS = [
   },
   {
     title: "Na mieru",
-    desc: "Výlet prispôsobíme tvojmu rozpočtu a preferenciám.",
+    desc: "Výlet prispôsobíme tvojim preferenciám.",
   },
-];
-
-const MATCH_OPTIONS = [
-  "Napoli vs Bologna – 13 SEP 2026",
-  "Inter vs Udinese – 14 SEP 2026",
-  "Brentford vs Chelsea – 18 SEP 2026",
-  "Tottenham vs Aston Villa – 19 SEP 2026",
-  "Sevilla vs Barcelona – 19 SEP 2026",
-  "Manchester Utd vs Tottenham – 10 OCT 2026",
-  "Liverpool vs Manchester City – 11 OCT 2026",
-  "Newcastle vs Aston Villa – 17 OCT 2026",
-  "Arsenal vs Everton – 24 OCT 2026",
-  "Barcelona vs Real Madrid – 25 OCT 2026 (El Clásico)",
-  "PSG vs Olympique Lyon – 25 OCT 2026",
-  "Bayern Munich vs Borussia Dortmund – 31 OCT 2026",
-  "Iný zápas (napíš do správy)",
 ];
 
 /* ─── Icon SVGs ─────────────────────────────────────── */
@@ -274,7 +258,7 @@ export default function PremiovaSluzbaPage() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [form, setForm] = useState({ meno: "", email: "", telefon: "", zapas: "", pocet: "1", rozpocet: "", sprava: "" });
+  const [form, setForm] = useState({ meno: "", email: "", telefon: "", zapas: "", pocet: "1", sprava: "" });
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
@@ -295,7 +279,6 @@ export default function PremiovaSluzbaPage() {
       Telefón: form.telefon,
       Zápas: form.zapas,
       "Počet ľudí": form.pocet,
-      Rozpočet: form.rozpocet,
       Správa: form.sprava,
     });
     setSending(false);
@@ -929,7 +912,7 @@ export default function PremiovaSluzbaPage() {
               lineHeight: 1.75,
               maxWidth: "400px",
             }}>
-              Každý výlet skladáme podľa teba — rozpočtu, termínu, štadióna, preferovaného hotela a toho, čo chceš v meste zažiť.
+              Každý výlet skladáme podľa teba — termínu, štadióna, preferovaného hotela a toho, čo chceš v meste zažiť.
             </p>
           </div>
 
@@ -1143,38 +1126,22 @@ export default function PremiovaSluzbaPage() {
                     onBlur={(e) => { e.target.style.borderColor = "#1e2d40"; }}
                   >
                     <option value="">Vyber zápas…</option>
-                    {MATCH_OPTIONS.map((m) => <option key={m} value={m}>{m}</option>)}
+                    {MATCH_CHOICES.map((m) => <option key={m} value={m}>{m}</option>)}
                   </select>
                 </div>
 
-                {/* Pocet + Rozpocet */}
-                <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "16px" }}>
-                  <div>
-                    <label style={labelSt}>Počet ľudí *</label>
-                    <select required value={form.pocet} onChange={(e) => setForm(p => ({ ...p, pocet: e.target.value }))}
-                      style={{ ...inputSt, cursor: "pointer" }}
-                      onFocus={(e) => { e.target.style.borderColor = "#D8B35A88"; }}
-                      onBlur={(e) => { e.target.style.borderColor = "#1e2d40"; }}
-                    >
-                      {[1,2,3,4,5,6,7,8,9,10].map(n => (
-                        <option key={n} value={String(n)}>{n} {n === 1 ? "osoba" : n < 5 ? "osoby" : "osôb"}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label style={labelSt}>Rozpočet na osobu</label>
-                    <select value={form.rozpocet} onChange={(e) => setForm(p => ({ ...p, rozpocet: e.target.value }))}
-                      style={{ ...inputSt, cursor: "pointer" }}
-                      onFocus={(e) => { e.target.style.borderColor = "#D8B35A88"; }}
-                      onBlur={(e) => { e.target.style.borderColor = "#1e2d40"; }}
-                    >
-                      <option value="">Neviem / čo najmenej</option>
-                      <option value="do 200€">do 200 €</option>
-                      <option value="200–350€">200 – 350 €</option>
-                      <option value="350–500€">350 – 500 €</option>
-                      <option value="500€+">500 € a viac</option>
-                    </select>
-                  </div>
+                {/* Pocet */}
+                <div>
+                  <label style={labelSt}>Počet ľudí *</label>
+                  <select required value={form.pocet} onChange={(e) => setForm(p => ({ ...p, pocet: e.target.value }))}
+                    style={{ ...inputSt, cursor: "pointer" }}
+                    onFocus={(e) => { e.target.style.borderColor = "#D8B35A88"; }}
+                    onBlur={(e) => { e.target.style.borderColor = "#1e2d40"; }}
+                  >
+                    {[1,2,3,4,5,6,7,8,9,10].map(n => (
+                      <option key={n} value={String(n)}>{n} {n === 1 ? "osoba" : n < 5 ? "osoby" : "osôb"}</option>
+                    ))}
+                  </select>
                 </div>
 
                 {/* Meno + Telefon */}

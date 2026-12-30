@@ -686,3 +686,9 @@ export const MATCHES: Match[] = [
   },
 
 ];
+
+// Možnosti do výberu zápasu vo formulároch — skladajú sa z MATCHES, aby nezastarali.
+export const MATCH_CHOICES = [
+  ...MATCHES.map((m) => `${m.home} vs ${m.away} – ${m.date} ${m.dateISO.slice(0, 4)}${m.isCL ? " (Liga majstrov)" : ""}`),
+  "Iný zápas (napíš do správy)",
+];
