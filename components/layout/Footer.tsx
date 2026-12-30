@@ -1,25 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { sendInquiry } from "@/lib/inquiry";
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  async function handleNewsletter(e: React.FormEvent) {
-    e.preventDefault();
-    setSending(true);
-    setFailed(false);
-    const ok = await sendInquiry({ _subject: "Nový odber noviniek", Email: email });
-    setSending(false);
-    if (ok) setSent(true);
-    else setFailed(true);
-  }
-
   return (
     <footer style={{ background: "#050810", borderTop: "1px solid #1a2840" }}>
       <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "60px 40px 40px" }}>
@@ -76,41 +59,19 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Newsletter */}
+          {/* Nové zápasy */}
           <div>
             <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.81rem", letterSpacing: "0.13em", color: "#3a4a62", textTransform: "uppercase", marginBottom: "16px" }}>Nové zápasy</div>
             <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.75rem", color: "#3a4a62", lineHeight: 1.65, marginBottom: "14px" }}>
-              Daj nám email — upozorníme ťa keď pridáme nové zápasy.
+              Nové zápasy a ponuky dávame na Instagram.
             </p>
-            {sent ? (
-              <p style={{ fontFamily: "var(--font-antonio)", fontSize: "0.86rem", color: "#16a34a", letterSpacing: "0.08em" }}>✓ Zaradený do zoznamu</p>
-            ) : (
-              <form onSubmit={handleNewsletter} style={{ display: "flex", gap: "6px" }}>
-                <input
-                  required type="email" placeholder="tvoj@email.sk" value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  style={{
-                    flex: 1, background: "#0f1828", border: "1px solid #243452",
-                    borderRadius: "6px", padding: "10px 12px", color: "#eef0f6",
-                    fontFamily: "var(--font-geist)", fontSize: "0.78rem", outline: "none",
-                    minWidth: 0,
-                  }}
-                />
-                <button type="submit" disabled={sending} style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.84rem", letterSpacing: "0.06em",
-                  padding: "10px 14px", background: "#e8b84b", color: "#080b12",
-                  border: "none", borderRadius: "6px", cursor: sending ? "not-allowed" : "pointer",
-                  fontWeight: 700, flexShrink: 0,
-                }}>
-                  {sending ? "…" : "OK"}
-                </button>
-              </form>
-            )}
-            {failed && (
-              <p role="alert" style={{ fontFamily: "var(--font-geist)", fontSize: "0.72rem", color: "#f87171", marginTop: "8px" }}>
-                Nepodarilo sa odoslať, skús to prosím znova.
-              </p>
-            )}
+            <a href="https://www.instagram.com/goolviaztn/" target="_blank" rel="noopener noreferrer" style={{
+              display: "inline-block", fontFamily: "var(--font-antonio)", fontSize: "0.95rem", letterSpacing: "0.06em",
+              padding: "10px 16px 8px", background: "#e8b84b", color: "#080b12",
+              borderRadius: "6px", textDecoration: "none",
+            }}>
+              Sledovať @goolviaztn
+            </a>
           </div>
         </div>
 

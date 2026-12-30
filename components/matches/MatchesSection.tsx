@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import MatchCard from "./MatchCard";
 import { LEAGUES, MATCHES, tripTotal } from "./data";
-import { sendInquiry } from "@/lib/inquiry";
-import SendError from "@/components/ui/SendError";
+import { openWhatsApp, type Inquiry } from "@/lib/inquiry";
+import InquiryHandoff from "@/components/ui/InquiryHandoff";
 export type { Hotel, Match } from "./data";
 export { buildKiwiUrl, buildTicketUrl } from "./data";
 
@@ -25,9 +25,7 @@ export default function MatchesSection({ heroFilter = null, onClearFilter }: { h
   const [isMobile, setIsMobile] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
   const [form, setForm] = useState({ meno: "", email: "", telefon: "", zapas: "", osoby: "1" });
-  const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [inquiry, setInquiry] = useState<Inquiry | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
@@ -63,21 +61,20 @@ export default function MatchesSection({ heroFilter = null, onClearFilter }: { h
       return new Date(a.dateISO).getTime() - new Date(b.dateISO).getTime();
     });
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSending(true);
-    setFailed(false);
-    const ok = await sendInquiry({
-      _subject: `Nová ponuka – ${form.zapas || "dopyt"}`,
-      Meno: form.meno,
-      Email: form.email,
-      Telefón: form.telefon,
-      Zápas: form.zapas,
-      "Počet osôb": form.osoby,
-    });
-    setSending(false);
-    if (ok) setSent(true);
-    else setFailed(true);
+    const next: Inquiry = {
+      subject: `Nová ponuka – ${form.zapas || "dopyt"}`,
+      fields: {
+        Meno: form.meno,
+        Email: form.email,
+        Telefón: form.telefon,
+        Zápas: form.zapas,
+        "Počet osôb": form.osoby,
+      },
+    };
+    openWhatsApp(next);
+    setInquiry(next);
   }
 
   const inputStyle: React.CSSProperties = {
@@ -358,14 +355,8 @@ export default function MatchesSection({ heroFilter = null, onClearFilter }: { h
             Napíšte nám, na aký zápas chcete ísť, nechajte nám kontakt a do 24 hodín dostanete konkrétnu ponuku — letenky, hotel, vstupenky aj transfer.
           </p>
 
-          {sent ? (
-            <div style={{ background: "#fff", border: "1px solid #EBE6DA", borderRadius: "16px", padding: "48px 32px", textAlign: "center" }}>
-              <div style={{ width: "32px", height: "2px", background: "#16a34a", marginBottom: "20px" }} />
-              <h3 style={{ fontFamily: "var(--font-antonio)", fontSize: "1.92rem", fontWeight: 700, textTransform: "uppercase", color: "#1A1208", marginBottom: "12px" }}>Odoslané!</h3>
-              <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.88rem", color: "#8C7A56", lineHeight: 1.7 }}>
-                Ďakujeme! Ozveme sa vám do 24 hodín s kompletnou ponukou.
-              </p>
-            </div>
+          {inquiry ? (
+            <InquiryHandoff inquiry={inquiry} onEdit={() => setInquiry(null)} />
           ) : (
             <form onSubmit={handleSubmit}>
               <div style={{ background: "#fff", border: "1px solid #EBE6DA", borderRadius: "16px", padding: isMobile ? "28px 20px" : "40px", display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -426,14 +417,12 @@ export default function MatchesSection({ heroFilter = null, onClearFilter }: { h
                   ))}
                 </div>
 
-                {failed && <SendError />}
-
-                <button type="submit" disabled={sending} style={{
+                <button type="submit" style={{
                   fontFamily: "var(--font-antonio)", fontSize: "0.9rem", letterSpacing: "0.1em", textTransform: "uppercase",
-                  background: sending ? "#C0B090" : "#D8B35A", color: "#1A1208", border: "none", borderRadius: "8px",
-                  padding: "16px 32px", cursor: sending ? "not-allowed" : "pointer", fontWeight: 700, transition: "opacity 0.2s", alignSelf: "flex-start",
+                  background: "#D8B35A", color: "#1A1208", border: "none", borderRadius: "8px",
+                  padding: "16px 32px", cursor: "pointer", fontWeight: 700, transition: "opacity 0.2s", alignSelf: "flex-start",
                 }}>
-                  {sending ? "Odosiela sa…" : "Odoslať dopyt →"}
+                  Poslať cez WhatsApp →
                 </button>
 
                 <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.68rem", color: "#9E8B68", lineHeight: 1.6, marginTop: "-8px" }}>

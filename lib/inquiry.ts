@@ -1,18 +1,22 @@
-const ENDPOINT = "https://formsubmit.co/ajax/noelalmasi52@gmail.com";
+const WHATSAPP_NUMBER = "421903118569";
+const EMAIL = "goolviaztn@gmail.com";
 
-// Vráti true len vtedy, keď FormSubmit odoslanie naozaj potvrdí.
-// (Pri neaktivovanom formulári odpovie HTTP 200, ale success: "false".)
-export async function sendInquiry(fields: Record<string, string>): Promise<boolean> {
-  try {
-    const res = await fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(fields),
-    });
-    if (!res.ok) return false;
-    const data = await res.json();
-    return String(data?.success) === "true";
-  } catch {
-    return false;
-  }
+export type Inquiry = { subject: string; fields: Record<string, string> };
+
+// Dopyt si zákazník odošle sám cez WhatsApp alebo email s predvyplneným textom.
+// Web ho nikam neposiela, takže nezávisí od žiadnej externej formulárovej služby.
+export function inquiryLinks({ subject, fields }: Inquiry) {
+  const lines = Object.entries(fields)
+    .filter(([, value]) => value.trim())
+    .map(([label, value]) => `${label}: ${value.trim()}`);
+  const text = [subject, "", ...lines].join("\n");
+  return {
+    whatsapp: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
+    email: `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`,
+  };
+}
+
+// Volať priamo v obsluhe odoslania formulára, inak prehliadač nové okno zablokuje.
+export function openWhatsApp(inquiry: Inquiry) {
+  window.open(inquiryLinks(inquiry).whatsapp, "_blank", "noopener,noreferrer");
 }

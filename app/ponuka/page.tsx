@@ -3,13 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MATCH_CHOICES } from "@/components/matches/data";
-import SendError from "@/components/ui/SendError";
-import { sendInquiry } from "@/lib/inquiry";
+import InquiryHandoff from "@/components/ui/InquiryHandoff";
+import { openWhatsApp, type Inquiry } from "@/lib/inquiry";
 
 export default function PonukaPage() {
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [inquiry, setInquiry] = useState<Inquiry | null>(null);
   const [form, setForm] = useState({
     meno: "",
     email: "",
@@ -23,22 +21,21 @@ export default function PonukaPage() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSending(true);
-    setFailed(false);
-    const ok = await sendInquiry({
-      _subject: `Prémiová ponuka – ${form.zapas || "dopyt"}`,
-      Meno: form.meno,
-      Email: form.email,
-      Telefón: form.telefon,
-      Zápas: form.zapas,
-      "Počet ľudí": form.pocet,
-      Správa: form.sprava,
-    });
-    setSending(false);
-    if (ok) setSent(true);
-    else setFailed(true);
+    const next: Inquiry = {
+      subject: `Prémiová ponuka – ${form.zapas || "dopyt"}`,
+      fields: {
+        Meno: form.meno,
+        Email: form.email,
+        Telefón: form.telefon,
+        Zápas: form.zapas,
+        "Počet ľudí": form.pocet,
+        Správa: form.sprava,
+      },
+    };
+    openWhatsApp(next);
+    setInquiry(next);
   }
 
   const inputStyle: React.CSSProperties = {
@@ -119,33 +116,8 @@ export default function PonukaPage() {
           </p>
         </div>
 
-        {sent ? (
-          /* Success state */
-          <div style={{
-            background: "#131d2e", border: "1px solid #243452",
-            borderRadius: "16px", padding: "60px 40px",
-            textAlign: "center",
-          }}>
-            <div style={{ fontSize: "2.5rem", marginBottom: "20px" }}>✅</div>
-            <h2 style={{
-              fontFamily: "var(--font-antonio)", fontSize: "2.16rem",
-              fontWeight: 700, textTransform: "uppercase", marginBottom: "12px",
-            }}>
-              Odoslané!
-            </h2>
-            <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.9rem", color: "#6080a8", lineHeight: 1.65, marginBottom: "32px" }}>
-              Ďakujeme! Ozveme sa ti do 24 hodín s kompletnou ponukou.
-            </p>
-            <Link href="/" style={{
-              display: "inline-flex", alignItems: "center", gap: "8px",
-              fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
-              letterSpacing: "0.09em", textTransform: "uppercase",
-              textDecoration: "none", color: "#0c1220",
-              background: "#e8b84b", padding: "12px 24px", borderRadius: "8px",
-            }}>
-              Späť na zápasy
-            </Link>
-          </div>
+        {inquiry ? (
+          <InquiryHandoff inquiry={inquiry} dark onEdit={() => setInquiry(null)} />
         ) : (
           /* Form */
           <form onSubmit={handleSubmit}>
@@ -248,25 +220,22 @@ export default function PonukaPage() {
                 ))}
               </div>
 
-              {failed && <SendError />}
-
               {/* Submit */}
               <button
                 type="submit"
-                disabled={sending}
                 style={{
                   fontFamily: "var(--font-antonio)", fontSize: "0.9rem",
                   letterSpacing: "0.1em", textTransform: "uppercase",
                   background: "#e8b84b", color: "#0c1220",
                   border: "none", borderRadius: "8px",
-                  padding: "16px 32px", cursor: sending ? "not-allowed" : "pointer",
+                  padding: "16px 32px", cursor: "pointer",
                   fontWeight: 700, transition: "opacity 0.2s",
                   alignSelf: "flex-start",
                 }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.88"; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
               >
-                {sending ? "Odosiela sa…" : "Odoslať dopyt →"}
+                Poslať cez WhatsApp →
               </button>
 
               <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.7rem", color: "#3a5070", lineHeight: 1.6, marginTop: "-8px" }}>

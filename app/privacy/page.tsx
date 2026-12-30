@@ -24,7 +24,7 @@ const SECTIONS = [
   },
   {
     title: "5. Zdieľanie údajov",
-    body: "Vaše osobné údaje nepredávame. Správy z formulárov nám doručuje služba FormSubmit (formsubmit.co). Inak ich tretím stranám neodovzdávame s výnimkou prípadov, keď je to nevyhnutné na vybavenie vašej požiadavky (napr. rezervácia hotela alebo letenky na vašu žiadosť).",
+    body: "Vaše osobné údaje nepredávame. Dopyt z formulára nám posielate sami cez WhatsApp alebo email, web ho neukladá. Údaje tretím stranám neodovzdávame s výnimkou prípadov, keď je to nevyhnutné na vybavenie vašej požiadavky (napr. rezervácia hotela alebo letenky na vašu žiadosť).",
   },
   {
     title: "6. Vaše práva",

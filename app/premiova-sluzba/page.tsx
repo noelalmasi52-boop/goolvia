@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import SubPageNav from "@/components/layout/SubPageNav";
 import { MATCH_CHOICES } from "@/components/matches/data";
-import SendError from "@/components/ui/SendError";
-import { sendInquiry } from "@/lib/inquiry";
+import InquiryHandoff from "@/components/ui/InquiryHandoff";
+import { openWhatsApp, type Inquiry } from "@/lib/inquiry";
 
 /* ─── Data ─────────────────────────────────────────── */
 
@@ -255,9 +255,7 @@ function Icon({ name, size = 20, color = "#D8B35A" }: { name: string; size?: num
 
 export default function PremiovaSluzbaPage() {
   const [isMobile, setIsMobile] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [inquiry, setInquiry] = useState<Inquiry | null>(null);
   const [form, setForm] = useState({ meno: "", email: "", telefon: "", zapas: "", pocet: "1", sprava: "" });
 
   useEffect(() => {
@@ -268,22 +266,21 @@ export default function PremiovaSluzbaPage() {
     return () => mq.removeEventListener("change", fn);
   }, []);
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSending(true);
-    setFailed(false);
-    const ok = await sendInquiry({
-      _subject: `Prémiová ponuka – ${form.zapas || "dopyt"}`,
-      Meno: form.meno,
-      Email: form.email,
-      Telefón: form.telefon,
-      Zápas: form.zapas,
-      "Počet ľudí": form.pocet,
-      Správa: form.sprava,
-    });
-    setSending(false);
-    if (ok) setSent(true);
-    else setFailed(true);
+    const next: Inquiry = {
+      subject: `Prémiová ponuka – ${form.zapas || "dopyt"}`,
+      fields: {
+        Meno: form.meno,
+        Email: form.email,
+        Telefón: form.telefon,
+        Zápas: form.zapas,
+        "Počet ľudí": form.pocet,
+        Správa: form.sprava,
+      },
+    };
+    openWhatsApp(next);
+    setInquiry(next);
   }
 
   return (
@@ -1075,36 +1072,8 @@ export default function PremiovaSluzbaPage() {
             Vyber zápas, napíš nám kontakt a do 24 hodín dostaneš konkrétnu ponuku — letenky, hotel, vstupenky aj transfer.
           </p>
 
-          {sent ? (
-            <div style={{
-              background: "#141b25",
-              border: "1px solid #1e2d40",
-              borderRadius: "16px",
-              padding: "56px 40px",
-              textAlign: "center",
-            }}>
-              <div style={{ width: "32px", height: "2px", background: "#16a34a", marginBottom: "24px", marginLeft: "auto", marginRight: "auto" }} />
-              <h3 style={{
-                fontFamily: "var(--font-antonio)",
-                fontSize: "2.16rem",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                color: "#F7F7F5",
-                marginBottom: "12px",
-              }}>Odoslané!</h3>
-              <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.88rem", color: "rgba(247,247,245,0.5)", lineHeight: 1.7, marginBottom: "32px" }}>
-                Ďakujeme! Ozveme sa vám do 24 hodín s kompletnou ponukou.
-              </p>
-              <Link href="/" style={{
-                display: "inline-flex", alignItems: "center", gap: "8px",
-                fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
-                letterSpacing: "0.09em", textTransform: "uppercase",
-                textDecoration: "none", color: "#080B0D",
-                background: "#D8B35A", padding: "12px 24px", borderRadius: "6px",
-              }}>
-                Späť na zápasy
-              </Link>
-            </div>
+          {inquiry ? (
+            <InquiryHandoff inquiry={inquiry} dark onEdit={() => setInquiry(null)} />
           ) : (
             <form onSubmit={handleSubmit}>
               <div style={{
@@ -1209,20 +1178,18 @@ export default function PremiovaSluzbaPage() {
                   ))}
                 </div>
 
-                {failed && <SendError />}
-
-                <button type="submit" disabled={sending} style={{
+                <button type="submit" style={{
                   fontFamily: "var(--font-antonio)", fontSize: "0.86rem",
                   letterSpacing: "0.1em", textTransform: "uppercase",
-                  background: sending ? "#a07830" : "#D8B35A",
+                  background: "#D8B35A",
                   color: "#080B0D", border: "none", borderRadius: "6px",
-                  padding: "16px 32px", cursor: sending ? "not-allowed" : "pointer",
+                  padding: "16px 32px", cursor: "pointer",
                   fontWeight: 700, transition: "opacity 0.2s", alignSelf: "flex-start",
                 }}
-                  onMouseEnter={(e) => { if (!sending) (e.currentTarget as HTMLElement).style.opacity = "0.88"; }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.88"; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
                 >
-                  {sending ? "Odosiela sa…" : "Odoslať dopyt →"}
+                  Poslať cez WhatsApp →
                 </button>
 
                 <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.68rem", color: "#2e4060", lineHeight: 1.6, marginTop: "-8px" }}>
