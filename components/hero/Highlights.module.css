@@ -1,0 +1,125 @@
+.section { background: #f3eee6; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 27px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 67px 43px 0;
+}
+
+.card {
+  padding: 27px 27px 17px;
+  background: #fbf8ef;
+  border: 1px solid #e8dfc4;
+  border-radius: 16px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: var(--font-geist);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #17140d;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 4px 11px;
+  font-family: var(--font-geist);
+  font-size: 0.72rem;
+  color: #7d6024;
+  background: #f3ead0;
+  border: 1px solid #e0cf9c;
+  border-radius: 999px;
+}
+
+.list { list-style: none; }
+.list li + li { border-top: 1px solid #ece4cf; }
+
+.match {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 0;
+  text-align: left;
+  color: #17140d;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.match:hover .teams { color: #8c5e1a; }
+
+.match:focus-visible {
+  outline: 2px solid #d8ae3c;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.crests { display: flex; flex-shrink: 0; gap: 6px; }
+
+.info { flex: 1; min-width: 0; }
+
+.teams {
+  font-family: var(--font-antonio);
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  transition: color 0.2s;
+}
+
+.meta {
+  margin-top: 2px;
+  font-family: var(--font-geist);
+  font-size: 0.78rem;
+  color: #6f6550;
+}
+
+.price {
+  flex-shrink: 0;
+  font-family: var(--font-antonio);
+  font-size: 1.45rem;
+  line-height: 1;
+  color: #17140d;
+}
+
+.price small {
+  font-family: var(--font-geist);
+  font-size: 0.75rem;
+  color: #6f6550;
+}
+
+.reason { padding: 13px 0; }
+
+.reason h3 {
+  font-family: var(--font-geist);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #17140d;
+}
+
+.reason p {
+  margin-top: 3px;
+  font-family: var(--font-geist);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #6f6550;
+}
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; gap: 16px; padding: 32px 20px 0; }
+  .card { padding: 21px 18px 10px; }
+  .title { font-size: 1.12rem; }
+  .match { gap: 11px; }
+}

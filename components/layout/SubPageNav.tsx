@@ -35,7 +35,7 @@ export default function SubPageNav() {
   const isDark = pathname === "/premiova-sluzba";
   const navBg = isDark ? "#080B0D" : "#F4F1EA";
   const borderColor = scrolled ? (isDark ? "#1e2d40" : "#DDD7C8") : "transparent";
-  const linkColor = isDark ? "rgba(247,247,245,0.55)" : "#8C7A56";
+  const linkColor = isDark ? "rgba(247,247,245,0.8)" : "#6F6550";
   const linkActive = isDark ? "#F7F7F5" : "#1A1208";
 
   return (
@@ -51,8 +51,8 @@ export default function SubPageNav() {
         {isMobile && <MobileNavMenu links={LINKS} activeHref={pathname} />}
         <Link href="/" style={{ textDecoration: "none" }}>
           <span style={{
-            fontFamily: "var(--font-antonio)", fontSize: "1.05rem",
-            fontWeight: 700, letterSpacing: "0.45em",
+            fontFamily: "var(--font-antonio)", fontSize: "1.4rem",
+            fontWeight: 700, letterSpacing: "0.32em",
             color: "#D8B35A", textTransform: "uppercase",
           }}>
             GOOLVIA
@@ -68,29 +68,29 @@ export default function SubPageNav() {
             if (isPremium) {
               return (
                 <Link key={label} href={href} style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.62rem",
-                  letterSpacing: "0.18em", textTransform: "uppercase",
+                  fontFamily: "var(--font-antonio)", fontSize: "0.95rem",
+                  letterSpacing: "0.06em", textTransform: "uppercase",
                   textDecoration: "none",
-                  color: isActive ? "#1A1208" : "#D8B35A",
+                  color: isActive ? "#1A1208" : isDark ? "#ECC766" : "#8C5E1A",
                   background: isActive ? "#D8B35A" : "transparent",
                   border: "1px solid rgba(216,179,90,0.6)",
-                  padding: "0.38rem 0.9rem",
-                  borderRadius: "3px",
+                  padding: "5px 13px 4px 10px",
+                  borderRadius: "999px",
                   display: "flex", alignItems: "center", gap: "5px",
                   transition: "background 0.2s, color 0.2s",
                 }}
                   onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; if (!isActive) { el.style.background = "#D8B35A"; el.style.color = "#1A1208"; } }}
-                  onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; if (!isActive) { el.style.background = "transparent"; el.style.color = "#D8B35A"; } }}
+                  onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; if (!isActive) { el.style.background = "transparent"; el.style.color = isDark ? "#ECC766" : "#8C5E1A"; } }}
                 >
-                  <span style={{ fontSize: "0.5rem" }}>★</span>
+                  <span style={{ fontSize: "0.7rem" }}>★</span>
                   {label}
                 </Link>
               );
             }
             return (
               <Link key={label} href={href} style={{
-                fontFamily: "var(--font-antonio)", fontSize: "0.7rem",
-                letterSpacing: "0.2em", textTransform: "uppercase",
+                fontFamily: "var(--font-antonio)", fontSize: "0.95rem",
+                letterSpacing: "0.06em", textTransform: "uppercase",
                 textDecoration: "none",
                 color: isActive ? linkActive : linkColor,
                 borderBottom: isActive ? "1px solid #D8B35A" : "1px solid transparent",
@@ -108,24 +108,15 @@ export default function SubPageNav() {
       )}
 
       <Link href="/#zapasy" style={{
-        fontFamily: "var(--font-antonio)", fontSize: isMobile ? "0.6rem" : "0.68rem",
-        letterSpacing: "0.18em", textTransform: "uppercase",
-        textDecoration: "none", color: "#D8B35A",
-        border: "1px solid #D8B35A",
-        padding: isMobile ? "0.5rem 1rem" : "0.6rem 1.4rem",
-        whiteSpace: "nowrap",
-        transition: "background 0.2s, color 0.2s",
+        fontFamily: "var(--font-antonio)", fontSize: isMobile ? "0.95rem" : "1.05rem",
+        letterSpacing: "0.04em", textDecoration: "none", whiteSpace: "nowrap",
+        color: "#15110A", background: "#D8AE3C",
+        padding: isMobile ? "8px 14px 6px" : "9px 19px 7px",
+        borderRadius: "8px",
+        transition: "background 0.2s",
       }}
-        onMouseEnter={(e) => {
-          const el = e.currentTarget as HTMLElement;
-          el.style.background = "#D8B35A";
-          el.style.color = "#1A1208";
-        }}
-        onMouseLeave={(e) => {
-          const el = e.currentTarget as HTMLElement;
-          el.style.background = "transparent";
-          el.style.color = "#D8B35A";
-        }}
+        onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#E6C058"; }}
+        onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "#D8AE3C"; }}
       >
         Zápasy
       </Link>

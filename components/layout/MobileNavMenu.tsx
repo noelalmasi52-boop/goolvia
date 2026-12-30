@@ -61,8 +61,8 @@ export default function MobileNavMenu({
             borderBottom: "1px solid rgba(255,255,255,0.08)",
           }}>
             <span style={{
-              fontFamily: "var(--font-antonio)", fontSize: "1.05rem",
-              fontWeight: 700, letterSpacing: "0.45em",
+              fontFamily: "var(--font-antonio)", fontSize: "1.26rem",
+              fontWeight: 700, letterSpacing: "0.23em",
               color: "var(--goolvia-gold)", textTransform: "uppercase",
             }}>
               GOOLVIA
@@ -93,7 +93,7 @@ export default function MobileNavMenu({
                   onClick={() => setOpen(false)}
                   style={{
                     fontFamily: "var(--font-antonio)", fontWeight: 700,
-                    fontSize: "2.1rem", textTransform: "uppercase",
+                    fontSize: "2.52rem", textTransform: "uppercase",
                     textDecoration: "none", letterSpacing: "0.02em",
                     color: isActive ? "var(--goolvia-gold)" : "#eef0f6",
                   }}

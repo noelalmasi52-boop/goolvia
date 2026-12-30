@@ -36,6 +36,8 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Bebas Neue má len jednu hrúbku, umelé stučnenie by ho rozmazalo. */
+  font-synthesis-weight: none;
 }
 
 html.lenis,

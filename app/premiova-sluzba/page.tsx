@@ -312,8 +312,8 @@ export default function PremiovaSluzbaPage() {
         }}>
           <p style={{
             fontFamily: "var(--font-antonio)",
-            fontSize: "0.6rem",
-            letterSpacing: "0.32em",
+            fontSize: "0.81rem",
+            letterSpacing: "0.16em",
             color: "#D8B35A",
             textTransform: "uppercase",
             marginBottom: "20px",
@@ -328,7 +328,7 @@ export default function PremiovaSluzbaPage() {
           <h1 style={{
             fontFamily: "var(--font-antonio)",
             fontWeight: 700,
-            fontSize: isMobile ? "clamp(2.6rem, 12vw, 4rem)" : "clamp(3rem, 5vw, 5rem)",
+            fontSize: isMobile ? "clamp(3.12rem, 14.4vw, 4.8rem)" : "clamp(3.6rem, 6vw, 6rem)",
             lineHeight: 0.92,
             textTransform: "uppercase",
             letterSpacing: "-0.01em",
@@ -357,8 +357,8 @@ export default function PremiovaSluzbaPage() {
               onClick={(e) => { e.preventDefault(); document.getElementById("form")?.scrollIntoView({ behavior: "smooth" }); }}
               style={{
                 display: "inline-flex", alignItems: "center", gap: "10px",
-                fontFamily: "var(--font-antonio)", fontSize: "0.72rem",
-                fontWeight: 700, letterSpacing: "0.2em",
+                fontFamily: "var(--font-antonio)", fontSize: "0.86rem",
+                fontWeight: 700, letterSpacing: "0.1em",
                 textTransform: "uppercase", textDecoration: "none",
                 color: "#080B0D", background: "#D8B35A",
                 padding: "15px 30px", borderRadius: "6px",
@@ -375,8 +375,8 @@ export default function PremiovaSluzbaPage() {
               onClick={(e) => { e.preventDefault(); document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" }); }}
               style={{
                 display: "inline-flex", alignItems: "center", gap: "10px",
-                fontFamily: "var(--font-antonio)", fontSize: "0.68rem",
-                letterSpacing: "0.18em", textTransform: "uppercase",
+                fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
+                letterSpacing: "0.09em", textTransform: "uppercase",
                 textDecoration: "none", color: "rgba(247,247,245,0.7)",
                 transition: "color 0.2s",
               }}
@@ -436,8 +436,8 @@ export default function PremiovaSluzbaPage() {
           }}>
             <p style={{
               fontFamily: "var(--font-antonio)",
-              fontSize: "0.58rem",
-              letterSpacing: "0.28em",
+              fontSize: "0.78rem",
+              letterSpacing: "0.14em",
               color: "#8C7A56",
               textTransform: "uppercase",
             }}>
@@ -445,8 +445,8 @@ export default function PremiovaSluzbaPage() {
             </p>
             <p style={{
               fontFamily: "var(--font-antonio)",
-              fontSize: "0.52rem",
-              letterSpacing: "0.18em",
+              fontSize: "0.72rem",
+              letterSpacing: "0.09em",
               color: "#9E8B68",
               textTransform: "uppercase",
               textAlign: "right",
@@ -480,7 +480,7 @@ export default function PremiovaSluzbaPage() {
                   <div style={{ paddingBottom: "32px" }}>
                     <div style={{
                       fontFamily: "var(--font-antonio)",
-                      fontSize: "0.8rem",
+                      fontSize: "0.96rem",
                       fontWeight: 700,
                       textTransform: "uppercase",
                       letterSpacing: "0.06em",
@@ -519,15 +519,15 @@ export default function PremiovaSluzbaPage() {
                     </div>
                     <div style={{
                       fontFamily: "var(--font-antonio)",
-                      fontSize: "0.6rem",
-                      letterSpacing: "0.2em",
+                      fontSize: "0.81rem",
+                      letterSpacing: "0.1em",
                       color: "#D8B35A",
                       textTransform: "uppercase",
                       marginBottom: "6px",
                     }}>{step.n}</div>
                     <div style={{
                       fontFamily: "var(--font-antonio)",
-                      fontSize: "0.78rem",
+                      fontSize: "0.94rem",
                       fontWeight: 700,
                       textTransform: "uppercase",
                       letterSpacing: "0.05em",
@@ -573,8 +573,8 @@ export default function PremiovaSluzbaPage() {
           {/* Section label */}
           <p style={{
             fontFamily: "var(--font-antonio)",
-            fontSize: "0.58rem",
-            letterSpacing: "0.28em",
+            fontSize: "0.78rem",
+            letterSpacing: "0.14em",
             color: "#D8B35A",
             textTransform: "uppercase",
             marginBottom: "16px",
@@ -598,7 +598,7 @@ export default function PremiovaSluzbaPage() {
               <h2 style={{
                 fontFamily: "var(--font-antonio)",
                 fontWeight: 700,
-                fontSize: isMobile ? "clamp(2rem, 10vw, 3rem)" : "clamp(2.2rem, 3.5vw, 3.4rem)",
+                fontSize: isMobile ? "clamp(2.4rem, 12vw, 3.6rem)" : "clamp(2.64rem, 4.2vw, 4.08rem)",
                 lineHeight: 0.92,
                 textTransform: "uppercase",
                 color: "#F7F7F5",
@@ -641,8 +641,8 @@ export default function PremiovaSluzbaPage() {
                 }}>
                   <p style={{
                     fontFamily: "var(--font-antonio)",
-                    fontSize: "0.55rem",
-                    letterSpacing: "0.2em",
+                    fontSize: "0.74rem",
+                    letterSpacing: "0.1em",
                     color: "#D8B35A",
                     textTransform: "uppercase",
                     marginBottom: "4px",
@@ -706,7 +706,7 @@ export default function PremiovaSluzbaPage() {
                     <div style={{ width: "20px", height: "2px", background: "#D8B35A", marginBottom: "12px" }} />
                     <div style={{
                       fontFamily: "var(--font-antonio)",
-                      fontSize: "0.9rem",
+                      fontSize: "1.08rem",
                       fontWeight: 700,
                       textTransform: "uppercase",
                       letterSpacing: "0.05em",
@@ -745,7 +745,7 @@ export default function PremiovaSluzbaPage() {
                         <div>
                           <div style={{
                             fontFamily: "var(--font-antonio)",
-                            fontSize: "0.62rem",
+                            fontSize: "0.84rem",
                             letterSpacing: "0.1em",
                             color: "#D8B35A",
                             marginBottom: "2px",
@@ -771,8 +771,8 @@ export default function PremiovaSluzbaPage() {
                     onClick={(e) => { e.preventDefault(); document.getElementById("form")?.scrollIntoView({ behavior: "smooth" }); }}
                     style={{
                       display: "inline-flex", alignItems: "center", gap: "10px",
-                      fontFamily: "var(--font-antonio)", fontSize: "0.68rem",
-                      fontWeight: 700, letterSpacing: "0.18em",
+                      fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
+                      fontWeight: 700, letterSpacing: "0.09em",
                       textTransform: "uppercase", textDecoration: "none",
                       color: "#D8B35A",
                       border: "1px solid #D8B35A55",
@@ -809,8 +809,8 @@ export default function PremiovaSluzbaPage() {
             <div>
               <p style={{
                 fontFamily: "var(--font-antonio)",
-                fontSize: "0.58rem",
-                letterSpacing: "0.28em",
+                fontSize: "0.78rem",
+                letterSpacing: "0.14em",
                 color: "#8C7A56",
                 textTransform: "uppercase",
                 marginBottom: "10px",
@@ -818,7 +818,7 @@ export default function PremiovaSluzbaPage() {
               <h2 style={{
                 fontFamily: "var(--font-antonio)",
                 fontWeight: 700,
-                fontSize: isMobile ? "clamp(1.8rem, 8vw, 2.4rem)" : "clamp(2rem, 3vw, 2.8rem)",
+                fontSize: isMobile ? "clamp(2.16rem, 9.6vw, 2.88rem)" : "clamp(2.4rem, 3.6vw, 3.36rem)",
                 lineHeight: 1,
                 textTransform: "uppercase",
                 color: "#1A1208",
@@ -826,8 +826,8 @@ export default function PremiovaSluzbaPage() {
             </div>
             <p style={{
               fontFamily: "var(--font-antonio)",
-              fontSize: "0.52rem",
-              letterSpacing: "0.18em",
+              fontSize: "0.72rem",
+              letterSpacing: "0.09em",
               color: "#9E8B68",
               textTransform: "uppercase",
               textAlign: "right",
@@ -856,7 +856,7 @@ export default function PremiovaSluzbaPage() {
                 </div>
                 <div style={{
                   fontFamily: "var(--font-antonio)",
-                  fontSize: "0.8rem",
+                  fontSize: "0.96rem",
                   fontWeight: 700,
                   textTransform: "uppercase",
                   letterSpacing: "0.06em",
@@ -897,7 +897,7 @@ export default function PremiovaSluzbaPage() {
             <h2 style={{
               fontFamily: "var(--font-antonio)",
               fontWeight: 700,
-              fontSize: isMobile ? "clamp(2.4rem, 10vw, 3.6rem)" : "clamp(2.6rem, 4vw, 4rem)",
+              fontSize: isMobile ? "clamp(2.88rem, 12vw, 4.32rem)" : "clamp(3.12rem, 4.8vw, 4.8rem)",
               lineHeight: 0.92,
               textTransform: "uppercase",
               marginBottom: "24px",
@@ -974,8 +974,8 @@ export default function PremiovaSluzbaPage() {
           <div>
             <p style={{
               fontFamily: "var(--font-antonio)",
-              fontSize: "0.58rem",
-              letterSpacing: "0.28em",
+              fontSize: "0.78rem",
+              letterSpacing: "0.14em",
               color: "#8C7A56",
               textTransform: "uppercase",
               marginBottom: "16px",
@@ -983,7 +983,7 @@ export default function PremiovaSluzbaPage() {
             <h2 style={{
               fontFamily: "var(--font-antonio)",
               fontWeight: 700,
-              fontSize: isMobile ? "clamp(2rem, 9vw, 3rem)" : "clamp(2.2rem, 3.2vw, 3.2rem)",
+              fontSize: isMobile ? "clamp(2.4rem, 10.8vw, 3.6rem)" : "clamp(2.64rem, 3.84vw, 3.84rem)",
               lineHeight: 0.92,
               textTransform: "uppercase",
               color: "#1A1208",
@@ -1008,7 +1008,7 @@ export default function PremiovaSluzbaPage() {
                 }}>
                   <div style={{
                     fontFamily: "var(--font-antonio)",
-                    fontSize: "0.82rem",
+                    fontSize: "0.98rem",
                     fontWeight: 700,
                     textTransform: "uppercase",
                     letterSpacing: "0.06em",
@@ -1042,8 +1042,8 @@ export default function PremiovaSluzbaPage() {
 
           <p style={{
             fontFamily: "var(--font-antonio)",
-            fontSize: "0.58rem",
-            letterSpacing: "0.28em",
+            fontSize: "0.78rem",
+            letterSpacing: "0.14em",
             color: "#D8B35A",
             textTransform: "uppercase",
             marginBottom: "14px",
@@ -1057,7 +1057,7 @@ export default function PremiovaSluzbaPage() {
           <h2 style={{
             fontFamily: "var(--font-antonio)",
             fontWeight: 700,
-            fontSize: isMobile ? "clamp(2rem, 9vw, 3rem)" : "clamp(2.4rem, 3.5vw, 3.6rem)",
+            fontSize: isMobile ? "clamp(2.4rem, 10.8vw, 3.6rem)" : "clamp(2.88rem, 4.2vw, 4.32rem)",
             lineHeight: 0.92,
             textTransform: "uppercase",
             color: "#F7F7F5",
@@ -1086,7 +1086,7 @@ export default function PremiovaSluzbaPage() {
               <div style={{ width: "32px", height: "2px", background: "#16a34a", marginBottom: "24px", marginLeft: "auto", marginRight: "auto" }} />
               <h3 style={{
                 fontFamily: "var(--font-antonio)",
-                fontSize: "1.8rem",
+                fontSize: "2.16rem",
                 fontWeight: 700,
                 textTransform: "uppercase",
                 color: "#F7F7F5",
@@ -1097,8 +1097,8 @@ export default function PremiovaSluzbaPage() {
               </p>
               <Link href="/" style={{
                 display: "inline-flex", alignItems: "center", gap: "8px",
-                fontFamily: "var(--font-antonio)", fontSize: "0.68rem",
-                letterSpacing: "0.18em", textTransform: "uppercase",
+                fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
+                letterSpacing: "0.09em", textTransform: "uppercase",
                 textDecoration: "none", color: "#080B0D",
                 background: "#D8B35A", padding: "12px 24px", borderRadius: "6px",
               }}>
@@ -1201,8 +1201,8 @@ export default function PremiovaSluzbaPage() {
                   {["Letenky", "Hotel", "Vstupenky", "Poistenie", "Transfer", "Itinerár", "Podpora 24/7"].map((item) => (
                     <span key={item} style={{
                       fontFamily: "var(--font-antonio)",
-                      fontSize: "0.58rem",
-                      letterSpacing: "0.14em",
+                      fontSize: "0.78rem",
+                      letterSpacing: "0.07em",
                       color: "#4a6080",
                       textTransform: "uppercase",
                     }}>{item}</span>
@@ -1212,8 +1212,8 @@ export default function PremiovaSluzbaPage() {
                 {failed && <SendError />}
 
                 <button type="submit" disabled={sending} style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.72rem",
-                  letterSpacing: "0.2em", textTransform: "uppercase",
+                  fontFamily: "var(--font-antonio)", fontSize: "0.86rem",
+                  letterSpacing: "0.1em", textTransform: "uppercase",
                   background: sending ? "#a07830" : "#D8B35A",
                   color: "#080B0D", border: "none", borderRadius: "6px",
                   padding: "16px 32px", cursor: sending ? "not-allowed" : "pointer",
@@ -1274,8 +1274,8 @@ export default function PremiovaSluzbaPage() {
         }}>
           <p style={{
             fontFamily: "var(--font-antonio)",
-            fontSize: "0.58rem",
-            letterSpacing: "0.28em",
+            fontSize: "0.78rem",
+            letterSpacing: "0.14em",
             color: "#D8B35A",
             textTransform: "uppercase",
             marginBottom: "16px",
@@ -1290,7 +1290,7 @@ export default function PremiovaSluzbaPage() {
           <h2 style={{
             fontFamily: "var(--font-antonio)",
             fontWeight: 700,
-            fontSize: isMobile ? "clamp(2.4rem, 11vw, 3.6rem)" : "clamp(2.8rem, 5vw, 5rem)",
+            fontSize: isMobile ? "clamp(2.88rem, 13.2vw, 4.32rem)" : "clamp(3.36rem, 6vw, 6rem)",
             lineHeight: 0.92,
             textTransform: "uppercase",
             marginBottom: "36px",
@@ -1307,8 +1307,8 @@ export default function PremiovaSluzbaPage() {
               onClick={(e) => { e.preventDefault(); document.getElementById("form")?.scrollIntoView({ behavior: "smooth" }); }}
               style={{
                 display: "inline-flex", alignItems: "center", gap: "10px",
-                fontFamily: "var(--font-antonio)", fontSize: "0.72rem",
-                fontWeight: 700, letterSpacing: "0.2em",
+                fontFamily: "var(--font-antonio)", fontSize: "0.86rem",
+                fontWeight: 700, letterSpacing: "0.1em",
                 textTransform: "uppercase", textDecoration: "none",
                 color: "#080B0D", background: "#D8B35A",
                 padding: "15px 30px", borderRadius: "6px",
@@ -1337,8 +1337,8 @@ export default function PremiovaSluzbaPage() {
               <div>
                 <div style={{
                   fontFamily: "var(--font-antonio)",
-                  fontSize: "0.62rem",
-                  letterSpacing: "0.18em",
+                  fontSize: "0.84rem",
+                  letterSpacing: "0.09em",
                   textTransform: "uppercase",
                   color: "rgba(247,247,245,0.8)",
                 }}>Pozrieť video</div>
@@ -1359,7 +1359,7 @@ export default function PremiovaSluzbaPage() {
           }}>
             <p style={{
               fontFamily: "var(--font-antonio)",
-              fontSize: isMobile ? "0.8rem" : "1.1rem",
+              fontSize: isMobile ? "0.96rem" : "1.32rem",
               letterSpacing: "0.06em",
               color: "rgba(247,247,245,0.25)",
               textAlign: "right",
@@ -1398,8 +1398,8 @@ const inputSt: React.CSSProperties = {
 
 const labelSt: React.CSSProperties = {
   fontFamily: "var(--font-antonio)",
-  fontSize: "0.56rem",
-  letterSpacing: "0.18em",
+  fontSize: "0.76rem",
+  letterSpacing: "0.09em",
   textTransform: "uppercase",
   color: "#4a6080",
   display: "block",

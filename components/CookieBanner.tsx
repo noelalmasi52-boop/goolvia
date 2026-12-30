@@ -36,14 +36,14 @@ export default function CookieBanner() {
       </p>
       <div style={{ display: "flex", gap: "8px", flexShrink: 0 }}>
         <button onClick={decline} style={{
-          fontFamily: "var(--font-antonio)", fontSize: "0.65rem", letterSpacing: "0.15em",
+          fontFamily: "var(--font-antonio)", fontSize: "0.88rem", letterSpacing: "0.07em",
           padding: "9px 18px", background: "transparent", color: "#4a6080",
           border: "1px solid #243452", borderRadius: "6px", cursor: "pointer",
         }}>
           Odmietnuť
         </button>
         <button onClick={accept} style={{
-          fontFamily: "var(--font-antonio)", fontSize: "0.65rem", letterSpacing: "0.15em",
+          fontFamily: "var(--font-antonio)", fontSize: "0.88rem", letterSpacing: "0.07em",
           padding: "9px 18px", background: "#e8b84b", color: "#080b12",
           border: "none", borderRadius: "6px", cursor: "pointer", fontWeight: 700,
         }}>

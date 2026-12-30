@@ -29,7 +29,7 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.4rem", fontWeight: 700, letterSpacing: "0.4em", color: "#e8b84b", textTransform: "uppercase", marginBottom: "12px" }}>
+            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.68rem", fontWeight: 700, letterSpacing: "0.2em", color: "#e8b84b", textTransform: "uppercase", marginBottom: "12px" }}>
               GOOLVIA
             </div>
             <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.75rem", color: "#3a4a62", lineHeight: 1.7, maxWidth: "220px" }}>
@@ -59,7 +59,7 @@ export default function Footer() {
 
           {/* Links */}
           <div>
-            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.6rem", letterSpacing: "0.25em", color: "#3a4a62", textTransform: "uppercase", marginBottom: "16px" }}>Navigácia</div>
+            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.81rem", letterSpacing: "0.13em", color: "#3a4a62", textTransform: "uppercase", marginBottom: "16px" }}>Navigácia</div>
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
               {[
                 { label: "Ponuky", href: "/#zapasy" },
@@ -78,12 +78,12 @@ export default function Footer() {
 
           {/* Newsletter */}
           <div>
-            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.6rem", letterSpacing: "0.25em", color: "#3a4a62", textTransform: "uppercase", marginBottom: "16px" }}>Nové zápasy</div>
+            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.81rem", letterSpacing: "0.13em", color: "#3a4a62", textTransform: "uppercase", marginBottom: "16px" }}>Nové zápasy</div>
             <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.75rem", color: "#3a4a62", lineHeight: 1.65, marginBottom: "14px" }}>
               Daj nám email — upozorníme ťa keď pridáme nové zápasy.
             </p>
             {sent ? (
-              <p style={{ fontFamily: "var(--font-antonio)", fontSize: "0.72rem", color: "#16a34a", letterSpacing: "0.08em" }}>✓ Zaradený do zoznamu</p>
+              <p style={{ fontFamily: "var(--font-antonio)", fontSize: "0.86rem", color: "#16a34a", letterSpacing: "0.08em" }}>✓ Zaradený do zoznamu</p>
             ) : (
               <form onSubmit={handleNewsletter} style={{ display: "flex", gap: "6px" }}>
                 <input
@@ -97,7 +97,7 @@ export default function Footer() {
                   }}
                 />
                 <button type="submit" disabled={sending} style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.62rem", letterSpacing: "0.12em",
+                  fontFamily: "var(--font-antonio)", fontSize: "0.84rem", letterSpacing: "0.06em",
                   padding: "10px 14px", background: "#e8b84b", color: "#080b12",
                   border: "none", borderRadius: "6px", cursor: sending ? "not-allowed" : "pointer",
                   fontWeight: 700, flexShrink: 0,

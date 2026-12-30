@@ -56,8 +56,8 @@ export default function PonukaPage() {
 
   const labelStyle: React.CSSProperties = {
     fontFamily: "var(--font-antonio)",
-    fontSize: "0.62rem",
-    letterSpacing: "0.18em",
+    fontSize: "0.84rem",
+    letterSpacing: "0.09em",
     textTransform: "uppercase" as const,
     color: "#6080a8",
     display: "block",
@@ -74,15 +74,15 @@ export default function PonukaPage() {
         display: "flex", justifyContent: "space-between", alignItems: "center",
       }}>
         <Link href="/" style={{
-          fontFamily: "var(--font-antonio)", fontSize: "1.05rem",
-          letterSpacing: "0.45em", color: "#e8b84b",
+          fontFamily: "var(--font-antonio)", fontSize: "1.26rem",
+          letterSpacing: "0.23em", color: "#e8b84b",
           textTransform: "uppercase", textDecoration: "none",
         }}>
           GOOLVIA
         </Link>
         <Link href="/" style={{
-          fontFamily: "var(--font-antonio)", fontSize: "0.62rem",
-          letterSpacing: "0.18em", color: "#6080a8",
+          fontFamily: "var(--font-antonio)", fontSize: "0.84rem",
+          letterSpacing: "0.09em", color: "#6080a8",
           textTransform: "uppercase", textDecoration: "none",
           display: "flex", alignItems: "center", gap: "6px",
         }}>
@@ -97,14 +97,14 @@ export default function PonukaPage() {
         {/* Header */}
         <div style={{ marginBottom: "56px" }}>
           <p style={{
-            fontFamily: "var(--font-antonio)", fontSize: "0.65rem",
-            letterSpacing: "0.3em", color: "#e8b84b",
+            fontFamily: "var(--font-antonio)", fontSize: "0.88rem",
+            letterSpacing: "0.15em", color: "#e8b84b",
             textTransform: "uppercase", marginBottom: "14px",
           }}>
             Prémiová služba
           </p>
           <h1 style={{
-            fontFamily: "var(--font-antonio)", fontSize: "clamp(2.4rem, 5vw, 4rem)",
+            fontFamily: "var(--font-antonio)", fontSize: "clamp(2.88rem, 6vw, 4.8rem)",
             fontWeight: 700, lineHeight: 0.95,
             textTransform: "uppercase", marginBottom: "20px",
           }}>
@@ -128,7 +128,7 @@ export default function PonukaPage() {
           }}>
             <div style={{ fontSize: "2.5rem", marginBottom: "20px" }}>✅</div>
             <h2 style={{
-              fontFamily: "var(--font-antonio)", fontSize: "1.8rem",
+              fontFamily: "var(--font-antonio)", fontSize: "2.16rem",
               fontWeight: 700, textTransform: "uppercase", marginBottom: "12px",
             }}>
               Odoslané!
@@ -138,8 +138,8 @@ export default function PonukaPage() {
             </p>
             <Link href="/" style={{
               display: "inline-flex", alignItems: "center", gap: "8px",
-              fontFamily: "var(--font-antonio)", fontSize: "0.68rem",
-              letterSpacing: "0.18em", textTransform: "uppercase",
+              fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
+              letterSpacing: "0.09em", textTransform: "uppercase",
               textDecoration: "none", color: "#0c1220",
               background: "#e8b84b", padding: "12px 24px", borderRadius: "8px",
             }}>
@@ -255,8 +255,8 @@ export default function PonukaPage() {
                 type="submit"
                 disabled={sending}
                 style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.75rem",
-                  letterSpacing: "0.2em", textTransform: "uppercase",
+                  fontFamily: "var(--font-antonio)", fontSize: "0.9rem",
+                  letterSpacing: "0.1em", textTransform: "uppercase",
                   background: "#e8b84b", color: "#0c1220",
                   border: "none", borderRadius: "8px",
                   padding: "16px 32px", cursor: sending ? "not-allowed" : "pointer",

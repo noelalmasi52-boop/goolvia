@@ -12,7 +12,7 @@ function Stars({ n }: { n: number }) {
   );
 }
 
-function Badge({ src, abbr, color, size = 44 }: { src: string; abbr: string; color: string; size?: number }) {
+export function Badge({ src, abbr, color, size = 44 }: { src: string; abbr: string; color: string; size?: number }) {
   const [err, setErr] = useState(false);
   const imgSize = Math.round(size * 0.64);
   return (
@@ -128,7 +128,7 @@ export default function MatchCard({ match }: { match: Match }) {
           }} />
           <div style={{
             position: "absolute", top: "12px", left: "14px",
-            fontFamily: "var(--font-antonio)", fontSize: "0.5rem", letterSpacing: "0.18em",
+            fontFamily: "var(--font-antonio)", fontSize: "0.72rem", letterSpacing: "0.09em",
             textTransform: "uppercase",
             color: match.isCL ? "#A8C4FF" : "#D8B35A",
             background: match.isCL ? "linear-gradient(135deg, #0B1D5A, #1E3A8A)" : "rgba(8,11,13,0.72)",
@@ -159,15 +159,15 @@ export default function MatchCard({ match }: { match: Match }) {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
               <Badge src={match.homeBadge} abbr={match.homeAbbr} color={match.homeCl} size={48} />
               <div style={{
-                fontFamily: "var(--font-antonio)", fontSize: "0.72rem", fontWeight: 700,
+                fontFamily: "var(--font-antonio)", fontSize: "0.86rem", fontWeight: 700,
                 color: "#1A1208", textTransform: "uppercase", textAlign: "center", lineHeight: 1.15,
               }}>{match.home}</div>
             </div>
-            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.55rem", color: "#C0B090", letterSpacing: "0.1em" }}>VS</div>
+            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.74rem", color: "#C0B090", letterSpacing: "0.1em" }}>VS</div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
               <Badge src={match.awayBadge} abbr={match.awayAbbr} color={match.awayCl} size={48} />
               <div style={{
-                fontFamily: "var(--font-antonio)", fontSize: "0.72rem", fontWeight: 700,
+                fontFamily: "var(--font-antonio)", fontSize: "0.86rem", fontWeight: 700,
                 color: "#1A1208", textTransform: "uppercase", textAlign: "center", lineHeight: 1.15,
               }}>{match.away}</div>
             </div>
@@ -179,11 +179,11 @@ export default function MatchCard({ match }: { match: Match }) {
           }}>
             <div>
               <div style={{
-                fontFamily: "var(--font-antonio)", fontSize: "0.5rem", letterSpacing: "0.2em",
+                fontFamily: "var(--font-antonio)", fontSize: "0.72rem", letterSpacing: "0.1em",
                 color: "#8C7A56", textTransform: "uppercase", marginBottom: "4px",
               }}>od osoby</div>
               <div style={{
-                fontFamily: "var(--font-antonio)", fontSize: "1.5rem",
+                fontFamily: "var(--font-antonio)", fontSize: "1.8rem",
                 fontWeight: 700, color: match.isCL ? "#1E3A8A" : "#D8B35A", lineHeight: 1,
               }}>€{total}</div>
               <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.55rem", color: "#9E8B68", marginTop: "3px" }}>
@@ -191,7 +191,7 @@ export default function MatchCard({ match }: { match: Match }) {
               </div>
             </div>
             <div style={{
-              fontFamily: "var(--font-antonio)", fontSize: "0.65rem", letterSpacing: "0.12em",
+              fontFamily: "var(--font-antonio)", fontSize: "0.88rem", letterSpacing: "0.06em",
               textTransform: "uppercase", color: match.isCL ? "#1E3A8A" : "#D8B35A",
               border: `1px solid ${match.isCL ? "#1E3A8A" : "#D8B35A"}`, padding: "7px 14px", borderRadius: "7px",
             }}>
@@ -235,10 +235,10 @@ export default function MatchCard({ match }: { match: Match }) {
                 <div style={{ display: "flex", alignItems: "center", gap: "12px", flex: 1, minWidth: 0 }}>
                   <Badge src={match.homeBadge} abbr={match.homeAbbr} color={match.homeCl} />
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.52rem", letterSpacing: "0.2em", color: match.isCL ? "#7B9EFF" : "#8C7A56", textTransform: "uppercase", marginBottom: "4px", display: "flex", alignItems: "center", gap: "5px" }}>
+                    <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.72rem", letterSpacing: "0.1em", color: match.isCL ? "#7B9EFF" : "#8C7A56", textTransform: "uppercase", marginBottom: "4px", display: "flex", alignItems: "center", gap: "5px" }}>
                       {match.isCL && <span>★</span>}{match.league} · {match.date}
                     </div>
-                    <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.15rem", fontWeight: 700, color: "#eef0f6", textTransform: "uppercase", lineHeight: 1.1 }}>
+                    <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.38rem", fontWeight: 700, color: "#eef0f6", textTransform: "uppercase", lineHeight: 1.1 }}>
                       {match.home} <span style={{ color: "#4a3820" }}>vs</span> {match.away}
                     </div>
                     <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.66rem", color: "#8C7A56", marginTop: "4px" }}>
@@ -269,7 +269,7 @@ export default function MatchCard({ match }: { match: Match }) {
                     key={key}
                     onClick={() => setTab(key)}
                     style={{
-                      fontFamily: "var(--font-antonio)", fontSize: "0.64rem", letterSpacing: "0.1em",
+                      fontFamily: "var(--font-antonio)", fontSize: "0.86rem", letterSpacing: "0.1em",
                       padding: "7px 14px", borderRadius: "6px", cursor: "pointer",
                       border: tab === key ? "1px solid #D8B35A88" : "1px solid #3a2e1a",
                       background: tab === key ? "#D8B35A20" : "transparent",
@@ -282,7 +282,7 @@ export default function MatchCard({ match }: { match: Match }) {
                       <span style={{
                         position: "absolute", top: "-7px", right: "-6px",
                         background: "#16a34a", color: "#fff",
-                        fontFamily: "var(--font-antonio)", fontSize: "0.45rem",
+                        fontFamily: "var(--font-antonio)", fontSize: "0.72rem",
                         letterSpacing: "0.05em", padding: "1px 4px", borderRadius: "4px", lineHeight: 1.5,
                       }}>{badge}</span>
                     )}
@@ -323,13 +323,13 @@ export default function MatchCard({ match }: { match: Match }) {
                           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
                             {!hotel.isHostel && hotel.pricePerNight === cheapestHotel && (
                               <span style={{
-                                fontFamily: "var(--font-antonio)", fontSize: "0.5rem", letterSpacing: "0.15em",
+                                fontFamily: "var(--font-antonio)", fontSize: "0.72rem", letterSpacing: "0.07em",
                                 color: "#fff", background: "#D8B35A", padding: "2px 6px", borderRadius: "3px",
                               }}>NAJLACNEJŠÍ</span>
                             )}
                             {!hotel.isHostel && <Stars n={hotel.stars} />}
                           </div>
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.9rem", fontWeight: 700, color: "#1A1208", lineHeight: 1.2 }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.08rem", fontWeight: 700, color: "#1A1208", lineHeight: 1.2 }}>
                             {hotel.name}
                           </div>
                           <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.62rem", color: "#9E8B68", marginTop: "4px" }}>
@@ -339,7 +339,7 @@ export default function MatchCard({ match }: { match: Match }) {
                             <div style={{
                               marginTop: "8px", background: "#FEF3C7", border: "1px solid #F59E0B55",
                               borderRadius: "5px", padding: "5px 10px",
-                              fontFamily: "var(--font-antonio)", fontSize: "0.58rem",
+                              fontFamily: "var(--font-antonio)", fontSize: "0.78rem",
                               letterSpacing: "0.06em", color: "#92400E", textTransform: "uppercase", lineHeight: 1.4,
                             }}>
                               ⚠️ ZDIEĽANÉ IZBY S CUDZÍMI ĽUĎMI — preto je cena taká nízka
@@ -347,11 +347,11 @@ export default function MatchCard({ match }: { match: Match }) {
                           )}
                         </div>
                         <div style={{ textAlign: "right", flexShrink: 0 }}>
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.1rem", fontWeight: 700, color: hotel.isHostel ? "#D97706" : (!hotel.isHostel && hotel.pricePerNight === cheapestHotel ? "#D8B35A" : "#1A1208") }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.32rem", fontWeight: 700, color: hotel.isHostel ? "#D97706" : (!hotel.isHostel && hotel.pricePerNight === cheapestHotel ? "#D8B35A" : "#1A1208") }}>
                             €{hotel.pricePerNight * 3}
                           </div>
                           <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.58rem", color: "#9E8B68" }}>3 noci (€{hotel.pricePerNight}/noc)</div>
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.58rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.78rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
                             Rezervovať →
                           </div>
                         </div>
@@ -424,11 +424,11 @@ export default function MatchCard({ match }: { match: Match }) {
                       >
                         <div style={{ flex: 1 }}>
                           <span style={{
-                            fontFamily: "var(--font-antonio)", fontSize: "0.5rem", letterSpacing: "0.15em",
+                            fontFamily: "var(--font-antonio)", fontSize: "0.72rem", letterSpacing: "0.07em",
                             color: "#fff", background: "#D8B35A", padding: "2px 6px", borderRadius: "3px",
                             display: "inline-block", marginBottom: "6px",
                           }}>{flight.badge}</span>
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.9rem", fontWeight: 700, color: "#1A1208" }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.08rem", fontWeight: 700, color: "#1A1208" }}>
                             {flight.airline}
                           </div>
                           <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.62rem", color: "#9E8B68", marginTop: "4px" }}>
@@ -436,10 +436,10 @@ export default function MatchCard({ match }: { match: Match }) {
                           </div>
                         </div>
                         <div style={{ textAlign: "right", flexShrink: 0 }}>
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.1rem", fontWeight: 700, color: "#D8B35A" }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.32rem", fontWeight: 700, color: "#D8B35A" }}>
                             od €{flight.price}
                           </div>
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.58rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.78rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
                             Hľadať →
                           </div>
                         </div>
@@ -469,7 +469,7 @@ export default function MatchCard({ match }: { match: Match }) {
                           }}
                         >
                           <div style={{ flex: 1 }}>
-                            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.9rem", fontWeight: 700, color: "#1A1208" }}>
+                            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.08rem", fontWeight: 700, color: "#1A1208" }}>
                               {match.groundConnection.provider}
                             </div>
                             <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.62rem", color: "#9E8B68", marginTop: "4px" }}>
@@ -477,7 +477,7 @@ export default function MatchCard({ match }: { match: Match }) {
                             </div>
                           </div>
                           <div style={{ textAlign: "right", flexShrink: 0 }}>
-                            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.1rem", fontWeight: 700, color: "#1A1208" }}>
+                            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.32rem", fontWeight: 700, color: "#1A1208" }}>
                               od €{match.groundConnection.price}
                             </div>
                             {match.groundConnection.returnPrice != null && (
@@ -485,7 +485,7 @@ export default function MatchCard({ match }: { match: Match }) {
                                 + späť €{match.groundConnection.returnPrice}
                               </div>
                             )}
-                            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.58rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
+                            <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.78rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
                               Hľadať →
                             </div>
                           </div>
@@ -504,7 +504,7 @@ export default function MatchCard({ match }: { match: Match }) {
                   </div>
 
                   {ftnLoading && (
-                    <div style={{ textAlign: "center", padding: "30px", fontFamily: "var(--font-antonio)", fontSize: "0.7rem", color: "#9E8B68", letterSpacing: "0.1em" }}>
+                    <div style={{ textAlign: "center", padding: "30px", fontFamily: "var(--font-antonio)", fontSize: "0.84rem", color: "#9E8B68", letterSpacing: "0.1em" }}>
                       Hľadám vstupenky...
                     </div>
                   )}
@@ -530,12 +530,12 @@ export default function MatchCard({ match }: { match: Match }) {
                         <div style={{ flex: 1, minWidth: 0 }}>
                           {i === 0 && (
                             <span style={{
-                              fontFamily: "var(--font-antonio)", fontSize: "0.5rem", letterSpacing: "0.15em",
+                              fontFamily: "var(--font-antonio)", fontSize: "0.72rem", letterSpacing: "0.07em",
                               color: "#fff", background: "#D8B35A", padding: "2px 6px", borderRadius: "3px",
                               display: "inline-block", marginBottom: "6px",
                             }}>NAJLACNEJŠÍ</span>
                           )}
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.9rem", fontWeight: 700, color: "#1A1208", lineHeight: 1.2 }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.08rem", fontWeight: 700, color: "#1A1208", lineHeight: 1.2 }}>
                             Football Ticket Net
                           </div>
                           <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.62rem", color: "#9E8B68", marginTop: "4px" }}>
@@ -543,10 +543,10 @@ export default function MatchCard({ match }: { match: Match }) {
                           </div>
                         </div>
                         <div style={{ textAlign: "right", flexShrink: 0 }}>
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.1rem", fontWeight: 700, color: i === 0 ? "#D8B35A" : "#1A1208" }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.32rem", fontWeight: 700, color: i === 0 ? "#D8B35A" : "#1A1208" }}>
                             od €{ticketWithFees(ftnPriceEur(ev.min_price))}
                           </div>
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.58rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.78rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
                             Kúpiť →
                           </div>
                         </div>
@@ -572,7 +572,7 @@ export default function MatchCard({ match }: { match: Match }) {
                         }}
                       >
                         <div>
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.9rem", fontWeight: 700, color: "#1A1208", marginBottom: "6px" }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.08rem", fontWeight: 700, color: "#1A1208", marginBottom: "6px" }}>
                             Football Ticket Net — {match.home} vs {match.away}
                           </div>
                           <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.62rem", color: "#9E8B68" }}>
@@ -580,10 +580,10 @@ export default function MatchCard({ match }: { match: Match }) {
                           </div>
                         </div>
                         <div style={{ textAlign: "right", flexShrink: 0 }}>
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.1rem", fontWeight: 700, color: "#D8B35A" }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.32rem", fontWeight: 700, color: "#D8B35A" }}>
                             od €{ticketWithFees(match.ticketFrom)}
                           </div>
-                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.58rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
+                          <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.78rem", color: "#D8B35A", marginTop: "6px", letterSpacing: "0.1em" }}>
                             Kúpiť →
                           </div>
                         </div>
@@ -618,9 +618,9 @@ export default function MatchCard({ match }: { match: Match }) {
                     >
                       <div>
                         <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: "#DCFCE7", border: "1px solid #16a34a44", borderRadius: "4px", padding: "2px 8px", marginBottom: "8px" }}>
-                          <span style={{ fontFamily: "var(--font-antonio)", fontSize: "0.5rem", letterSpacing: "0.15em", color: "#16a34a" }}>50% ZĽAVA</span>
+                          <span style={{ fontFamily: "var(--font-antonio)", fontSize: "0.72rem", letterSpacing: "0.07em", color: "#16a34a" }}>50% ZĽAVA</span>
                         </div>
-                        <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.9rem", fontWeight: 700, color: "#1A1208", marginBottom: "6px" }}>
+                        <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.08rem", fontWeight: 700, color: "#1A1208", marginBottom: "6px" }}>
                           AXA Assistance — Cestovné poistenie SK
                         </div>
                         <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.62rem", color: "#9E8B68" }}>
@@ -628,7 +628,7 @@ export default function MatchCard({ match }: { match: Match }) {
                         </div>
                       </div>
                       <div style={{ textAlign: "right", flexShrink: 0 }}>
-                        <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.58rem", color: "#D8B35A", letterSpacing: "0.1em" }}>
+                        <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.78rem", color: "#D8B35A", letterSpacing: "0.1em" }}>
                           Zistiť cenu →
                         </div>
                       </div>
@@ -647,7 +647,7 @@ export default function MatchCard({ match }: { match: Match }) {
             }}>
               <div>
                 <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.58rem", color: "#9E8B68", marginBottom: "2px" }}>Celkovo od / na osobu</div>
-                <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.5rem", fontWeight: 700, color: match.isCL ? "#1E3A8A" : "#D8B35A" }}>€{total}</div>
+                <div style={{ fontFamily: "var(--font-antonio)", fontSize: "1.8rem", fontWeight: 700, color: match.isCL ? "#1E3A8A" : "#D8B35A" }}>€{total}</div>
                 <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.48rem", color: "#C0B090", marginTop: "2px" }}>
                   {isBus ? (match.returnBus ? `bus tam €${match.flightFrom} + späť €${match.returnBus.price}` : `bus €${match.flightFrom}`) : `let €${match.flightFrom}`}{match.groundConnection ? ` + bus €${groundPrice}` : ""} + 3 noci €{cheapestHotel * 3} + vstupenka €{ticketPrice}
                 </div>
@@ -655,7 +655,7 @@ export default function MatchCard({ match }: { match: Match }) {
               <button
                 onClick={() => setOpen(false)}
                 style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.64rem", letterSpacing: "0.12em",
+                  fontFamily: "var(--font-antonio)", fontSize: "0.86rem", letterSpacing: "0.06em",
                   padding: "10px 20px", background: "#fff", border: "1px solid #DDD7C8",
                   color: "#9E8B68", borderRadius: "8px", cursor: "pointer", textTransform: "uppercase",
                 }}

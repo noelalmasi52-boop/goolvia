@@ -94,15 +94,15 @@ export default function DestinacieePage() {
         padding: isMobile ? "52px 20px 40px" : "80px 40px 60px",
       }}>
         <p style={{
-          fontFamily: "var(--font-antonio)", fontSize: "0.68rem",
-          letterSpacing: "0.3em", color: "#e8b84b",
+          fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
+          letterSpacing: "0.15em", color: "#e8b84b",
           textTransform: "uppercase", marginBottom: "14px",
         }}>
           Vyber klub
         </p>
         <h1 style={{
           fontFamily: "var(--font-antonio)", fontWeight: 700,
-          fontSize: isMobile ? "clamp(2.8rem, 11vw, 4rem)" : "clamp(3.5rem, 7vw, 6rem)",
+          fontSize: isMobile ? "clamp(3.36rem, 13.2vw, 4.8rem)" : "clamp(4.2rem, 8.4vw, 7.2rem)",
           lineHeight: 0.92, letterSpacing: "-0.02em",
           textTransform: "uppercase", color: "#eef0f6",
           marginBottom: "20px",
@@ -174,7 +174,7 @@ export default function DestinacieePage() {
                 <div>
                   <div style={{
                     fontFamily: "var(--font-antonio)", fontWeight: 700,
-                    fontSize: isMobile ? "0.82rem" : "0.95rem",
+                    fontSize: isMobile ? "0.98rem" : "1.14rem",
                     color: "#eef0f6", textTransform: "uppercase",
                     letterSpacing: "0.04em", lineHeight: 1.2,
                     marginBottom: "4px",
@@ -191,8 +191,8 @@ export default function DestinacieePage() {
                 </div>
 
                 <div style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.58rem",
-                  letterSpacing: "0.14em", textTransform: "uppercase",
+                  fontFamily: "var(--font-antonio)", fontSize: "0.78rem",
+                  letterSpacing: "0.07em", textTransform: "uppercase",
                   padding: "4px 10px", borderRadius: "4px",
                   background: hasMatches ? club.color + "18" : "#182030",
                   color: hasMatches ? club.color : "#2e4060",
@@ -215,15 +215,15 @@ export default function DestinacieePage() {
               <ClubCrest club={selected} size={56} />
               <div>
                 <p style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.6rem",
-                  letterSpacing: "0.25em", color: "#4a6080",
+                  fontFamily: "var(--font-antonio)", fontSize: "0.81rem",
+                  letterSpacing: "0.13em", color: "#4a6080",
                   textTransform: "uppercase", marginBottom: "2px",
                 }}>
                   Dostupné zápasy
                 </p>
                 <h2 style={{
                   fontFamily: "var(--font-antonio)", fontWeight: 700,
-                  fontSize: "1.6rem", color: "#eef0f6",
+                  fontSize: "1.92rem", color: "#eef0f6",
                   textTransform: "uppercase", lineHeight: 1,
                 }}>
                   {selected.name}
@@ -248,7 +248,7 @@ export default function DestinacieePage() {
                 borderRadius: "12px",
               }}>
                 <p style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "1rem",
+                  fontFamily: "var(--font-antonio)", fontSize: "1.2rem",
                   color: "#2e4060", textTransform: "uppercase", letterSpacing: "0.1em",
                 }}>
                   Pre tento klub momentálne nemáme zápasy
@@ -266,8 +266,8 @@ export default function DestinacieePage() {
               <button
                 onClick={() => setSelected(null)}
                 style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.65rem",
-                  letterSpacing: "0.18em", textTransform: "uppercase",
+                  fontFamily: "var(--font-antonio)", fontSize: "0.88rem",
+                  letterSpacing: "0.09em", textTransform: "uppercase",
                   background: "transparent", border: "1px solid #243452",
                   color: "#4a6080", padding: "0.55rem 1.4rem",
                   cursor: "pointer", borderRadius: "6px",

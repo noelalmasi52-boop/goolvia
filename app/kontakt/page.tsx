@@ -60,15 +60,15 @@ export default function KontaktPage() {
       {/* Header */}
       <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "80px 40px 60px" }}>
         <p style={{
-          fontFamily: "var(--font-antonio)", fontSize: "0.68rem",
-          letterSpacing: "0.32em", color: "#8C7A56",
+          fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
+          letterSpacing: "0.16em", color: "#8C7A56",
           textTransform: "uppercase", marginBottom: "14px",
         }}>
           Kontakt
         </p>
         <h1 style={{
           fontFamily: "var(--font-antonio)", fontWeight: 700,
-          fontSize: "clamp(3rem, 7vw, 6rem)",
+          fontSize: "clamp(3.6rem, 8.4vw, 7.2rem)",
           lineHeight: 0.92, letterSpacing: "-0.02em",
           textTransform: "uppercase", color: "#1A1208",
           marginBottom: "20px",
@@ -115,15 +115,15 @@ export default function KontaktPage() {
               >
                 <div style={{ fontSize: "1.8rem", marginBottom: "16px" }}>{icon}</div>
                 <div style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.58rem",
-                  letterSpacing: "0.25em", color: "#8C7A56",
+                  fontFamily: "var(--font-antonio)", fontSize: "0.78rem",
+                  letterSpacing: "0.13em", color: "#8C7A56",
                   textTransform: "uppercase", marginBottom: "8px",
                 }}>
                   {title}
                 </div>
                 <div style={{
                   fontFamily: "var(--font-antonio)", fontWeight: 700,
-                  fontSize: "1.05rem", color: "#D8B35A",
+                  fontSize: "1.26rem", color: "#D8B35A",
                   marginBottom: "8px", wordBreak: "break-all",
                 }}>
                   {value}
@@ -145,15 +145,15 @@ export default function KontaktPage() {
         {/* FAQ */}
         <div style={{ maxWidth: "720px" }}>
           <p style={{
-            fontFamily: "var(--font-antonio)", fontSize: "0.68rem",
-            letterSpacing: "0.32em", color: "#8C7A56",
+            fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
+            letterSpacing: "0.16em", color: "#8C7A56",
             textTransform: "uppercase", marginBottom: "14px",
           }}>
             Časté otázky
           </p>
           <h2 style={{
             fontFamily: "var(--font-antonio)", fontWeight: 700,
-            fontSize: "clamp(2rem, 4vw, 3rem)",
+            fontSize: "clamp(2.4rem, 4.8vw, 3.6rem)",
             textTransform: "uppercase", color: "#1A1208",
             lineHeight: 1, marginBottom: "40px",
           }}>
@@ -168,7 +168,7 @@ export default function KontaktPage() {
               }}>
                 <div style={{
                   fontFamily: "var(--font-antonio)", fontWeight: 700,
-                  fontSize: "0.95rem", color: "#1A1208",
+                  fontSize: "1.14rem", color: "#1A1208",
                   textTransform: "uppercase", letterSpacing: "0.03em",
                   marginBottom: "10px",
                 }}>

@@ -65,6 +65,7 @@ export type Match = {
   flightCity?: string;
   groundConnection?: GroundConnection;
   dateISO: string;
+  // Zobrazí sa v karte „Najpopulárnejšie zápasy“ na hlavnej stránke (vyber 4).
   featured?: boolean;
 };
 
@@ -102,6 +103,8 @@ export function cheapestHotelPrice(m: Match) {
 export function tripTotal(m: Match, ticketPrice = ticketWithFees(m.ticketFrom)) {
   return ticketPrice + cheapestHotelPrice(m) * 3 + transportTotal(m);
 }
+
+export const LEAGUES = ["CHAMPIONS LEAGUE", "PREMIER LEAGUE", "LA LIGA", "SERIE A", "BUNDESLIGA", "LIGUE 1"];
 
 export const CJ_CLICK_URL = "https://www.dpbolvw.net/click-101856071-12624156";
 export const FLIXBUS_URL = "https://www.flixbus.sk/search";
@@ -161,7 +164,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-lipsko",
     returnBus: { price: 34, duration: "8 h 35 min", transfers: 1 },
     kiwiCity: "leipzig-germany", dateISO: "2027-01-20",
-    featured: true,
     hotels: [
       { name: "Jahrhunderthotel Leipzig", stars: 3, distanceKm: 3.2, pricePerNight: 55, url: "https://www.booking.com/hotel/de/jahrhunderthotel-leipzig.sk.html?checkin=2027-01-19&checkout=2027-01-22&group_adults=1" },
       { name: "Hotel Adagio", stars: 3, distanceKm: 1.1, pricePerNight: 56, url: "https://www.booking.com/hotel/de/adagio.sk.html?checkin=2027-01-19&checkout=2027-01-22&group_adults=1" },
@@ -179,7 +181,6 @@ export const MATCHES: Match[] = [
     isCL: true,
     ticketFrom: 50, flightFrom: 48,
     kiwiCity: "rome-italy", dateISO: "2027-01-27",
-    featured: true,
     hotels: [
       { name: "Hotel Al SanPietrino", stars: 2, distanceKm: 2.8, pricePerNight: 51, url: "https://www.booking.com/hotel/it/al-sanpietrino.sk.html?checkin=2027-01-26&checkout=2027-01-29&group_adults=1" },
       { name: "Hotel Pyramid", stars: 3, distanceKm: 2.7, pricePerNight: 54, url: "https://www.booking.com/hotel/it/hotelpyramidroma.sk.html?checkin=2027-01-26&checkout=2027-01-29&group_adults=1" },
@@ -200,7 +201,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-mnichov",
     returnBus: { price: 27, duration: "6 h 55 min", transfers: 0 },
     kiwiCity: "munich-germany", dateISO: "2027-01-27",
-    featured: true,
     hotels: [
       { name: "Hotel Am Moosfeld", stars: 4, distanceKm: 6.4, pricePerNight: 57, url: "https://www.booking.com/hotel/de/am-moosfeld.sk.html?checkin=2027-01-26&checkout=2027-01-29&group_adults=1" },
       { name: "Vonder Munich", stars: 4, distanceKm: 12.3, pricePerNight: 59, url: "https://www.booking.com/hotel/de/my-home-munchen-freiham.sk.html?checkin=2027-01-26&checkout=2027-01-29&group_adults=1" },
@@ -221,7 +221,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-dortmund",
     returnBus: { price: 49, duration: "16 h", transfers: 1 },
     kiwiCity: "dortmund-germany", dateISO: "2027-01-27",
-    featured: true,
     hotels: [
       { name: "PM-AM Apartments Reinoldikirche", stars: 4, distanceKm: 0.05, pricePerNight: 145, url: "https://www.booking.com/hotel/de/pm-am-apartments-reinoldikirche.sk.html?checkin=2027-01-26&checkout=2027-01-29&group_adults=1" },
       { name: "Akzent Hotel Körner Hof", stars: 3, distanceKm: 2.3, pricePerNight: 151, url: "https://www.booking.com/hotel/de/koernhofdortmund.sk.html?checkin=2027-01-26&checkout=2027-01-29&group_adults=1" },
@@ -242,7 +241,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-pariz",
     returnBus: { price: 69, duration: "20 h", transfers: 0 },
     kiwiCity: "paris-france", dateISO: "2027-01-27",
-    featured: true,
     hotels: [
       { name: "Villa Montmartre - Nouvellement Rénové", stars: 4, distanceKm: 3.4, pricePerNight: 90, url: "https://www.booking.com/hotel/fr/villa-montmartre-nouvellement-renove.sk.html?checkin=2027-01-26&checkout=2027-01-29&group_adults=1" },
       { name: "Suite Cocoon Paris", stars: 4, distanceKm: 2.8, pricePerNight: 91, url: "https://www.booking.com/hotel/fr/suite-cocoon-paris.sk.html?checkin=2027-01-26&checkout=2027-01-29&group_adults=1" },
@@ -261,7 +259,6 @@ export const MATCHES: Match[] = [
     date: "2 JAN", time: "15:00", league: "PREMIER LEAGUE",
     ticketFrom: 109, flightFrom: 178,
     kiwiCity: "london-united-kingdom", dateISO: "2027-01-02",
-    featured: true,
     hotels: [
       { name: "Homefield Lodge", stars: 2, distanceKm: 10, pricePerNight: 60, url: "https://www.booking.com/hotel/gb/homefield-lodge.sk.html?checkin=2027-01-01&checkout=2027-01-04&group_adults=1" },
       { name: "Abbey Point Hotel", stars: 3, distanceKm: 10.7, pricePerNight: 72, url: "https://www.booking.com/hotel/gb/abbey-point.sk.html?checkin=2027-01-01&checkout=2027-01-04&group_adults=1" },
@@ -278,7 +275,6 @@ export const MATCHES: Match[] = [
     date: "3 JAN", time: "14:00", league: "PREMIER LEAGUE",
     ticketFrom: 141, flightFrom: 268,
     kiwiCity: "london-united-kingdom", dateISO: "2027-01-03",
-    featured: true,
     hotels: [
       { name: "Homefield Lodge", stars: 2, distanceKm: 10, pricePerNight: 51, url: "https://www.booking.com/hotel/gb/homefield-lodge.sk.html?checkin=2027-01-02&checkout=2027-01-05&group_adults=1" },
       { name: "NOX Golders Green", stars: 4, distanceKm: 9, pricePerNight: 57, url: "https://www.booking.com/hotel/gb/mstay-golders-green.sk.html?checkin=2027-01-02&checkout=2027-01-05&group_adults=1" },
@@ -295,7 +291,6 @@ export const MATCHES: Match[] = [
     date: "5 JAN", time: "19:30", league: "PREMIER LEAGUE",
     ticketFrom: 113, flightFrom: 184,
     kiwiCity: "london-united-kingdom", dateISO: "2027-01-05",
-    featured: true,
     hotels: [
       { name: "Hotel DC, Stratford", stars: 3, distanceKm: 10.9, pricePerNight: 43, url: "https://www.booking.com/hotel/gb/dc-london1.sk.html?checkin=2027-01-04&checkout=2027-01-07&group_adults=1" },
       { name: "Homefield Lodge", stars: 2, distanceKm: 10, pricePerNight: 55, url: "https://www.booking.com/hotel/gb/homefield-lodge.sk.html?checkin=2027-01-04&checkout=2027-01-07&group_adults=1" },
@@ -312,7 +307,6 @@ export const MATCHES: Match[] = [
     date: "23 JAN", time: "17:30", league: "PREMIER LEAGUE",
     ticketFrom: 149, flightFrom: 58,
     kiwiCity: "london-united-kingdom", dateISO: "2027-01-23",
-    featured: true,
     hotels: [
       { name: "Homefield Lodge", stars: 2, distanceKm: 10, pricePerNight: 49, url: "https://www.booking.com/hotel/gb/homefield-lodge.sk.html?checkin=2027-01-22&checkout=2027-01-25&group_adults=1" },
       { name: "Hotel DC, Stratford", stars: 3, distanceKm: 10.9, pricePerNight: 54, url: "https://www.booking.com/hotel/gb/dc-london1.sk.html?checkin=2027-01-22&checkout=2027-01-25&group_adults=1" },
@@ -329,7 +323,6 @@ export const MATCHES: Match[] = [
     date: "30 JAN", time: "17:30", league: "PREMIER LEAGUE",
     ticketFrom: 135, flightFrom: 59,
     kiwiCity: "london-united-kingdom", dateISO: "2027-01-30",
-    featured: true,
     hotels: [
       { name: "Homefield Lodge", stars: 2, distanceKm: 10, pricePerNight: 47, url: "https://www.booking.com/hotel/gb/homefield-lodge.sk.html?checkin=2027-01-29&checkout=2027-02-01&group_adults=1" },
       { name: "Hotel Unique", stars: 3, distanceKm: 8.8, pricePerNight: 68, url: "https://www.booking.com/hotel/gb/unique.sk.html?checkin=2027-01-29&checkout=2027-02-01&group_adults=1" },
@@ -350,7 +343,6 @@ export const MATCHES: Match[] = [
     flightCity: "Alicante",
     groundConnection: ground("Alicante", "Valencia", "3 h 30 min", 28, "ALSA", ALSA_URL, 28, 1),
     kiwiCity: "alicante-spain", dateISO: "2027-01-02",
-    featured: true,
     hotels: [
       { name: "Sweet Hotel Renasa", stars: 3, distanceKm: 2, pricePerNight: 86, url: "https://www.booking.com/hotel/es/renasa.sk.html?checkin=2027-01-01&checkout=2027-01-04&group_adults=1" },
       { name: "Arena Zone Hotel", stars: 3, distanceKm: 2.6, pricePerNight: 88, url: "https://www.booking.com/hotel/es/arena-zone-amp-cafe.sk.html?checkin=2027-01-01&checkout=2027-01-04&group_adults=1" },
@@ -386,7 +378,6 @@ export const MATCHES: Match[] = [
     flightCity: "Alicante",
     groundConnection: ground("Alicante", "Valencia", "3 h 30 min", 28, "ALSA", ALSA_URL, 28, 1),
     kiwiCity: "alicante-spain", dateISO: "2027-01-10", departDaysBefore: 2, returnDaysAfter: 1,
-    featured: true,
     hotels: [
       { name: "Livensa Malvarrosa Hotel - Apartamento", stars: 4, distanceKm: 3.9, pricePerNight: 53, url: "https://www.booking.com/hotel/es/nido-malvarrosa.sk.html?checkin=2027-01-08&checkout=2027-01-11&group_adults=1" },
       { name: "Limehome Valencia Carrer d'Ernest Anastasio", stars: 4, distanceKm: 3.7, pricePerNight: 63, url: "https://www.booking.com/hotel/es/limehome-valencia-carrer-d-ernest-anastasio.sk.html?checkin=2027-01-08&checkout=2027-01-11&group_adults=1" },
@@ -405,7 +396,6 @@ export const MATCHES: Match[] = [
     date: "6 JAN", time: "20:45", league: "SERIE A",
     ticketFrom: 46, flightFrom: 114,
     kiwiCity: "rome-italy", dateISO: "2027-01-06",
-    featured: true,
     hotels: [
       { name: "Hotel Moscatello", stars: 2, distanceKm: 2.1, pricePerNight: 44, url: "https://www.booking.com/hotel/it/moscatello.sk.html?checkin=2027-01-05&checkout=2027-01-08&group_adults=1" },
       { name: "Hotel Pyramid", stars: 3, distanceKm: 2.7, pricePerNight: 49, url: "https://www.booking.com/hotel/it/hotelpyramidroma.sk.html?checkin=2027-01-05&checkout=2027-01-08&group_adults=1" },
@@ -456,7 +446,6 @@ export const MATCHES: Match[] = [
     date: "23 JAN", time: "20:45", league: "SERIE A",
     ticketFrom: 52, flightFrom: 45,
     kiwiCity: "rome-italy", dateISO: "2027-01-23",
-    featured: true,
     hotels: [
       { name: "Zaccardi Palace", stars: 3, distanceKm: 4, pricePerNight: 55, url: "https://www.booking.com/hotel/it/casa-per-ferie-canobi-18.sk.html?checkin=2027-01-22&checkout=2027-01-25&group_adults=1" },
       { name: "Hotel Al SanPietrino", stars: 2, distanceKm: 2.8, pricePerNight: 55, url: "https://www.booking.com/hotel/it/al-sanpietrino.sk.html?checkin=2027-01-22&checkout=2027-01-25&group_adults=1" },
@@ -473,7 +462,6 @@ export const MATCHES: Match[] = [
     date: "31 JAN", time: "15:00", league: "SERIE A",
     ticketFrom: 50, flightFrom: 41,
     kiwiCity: "naples-italy", dateISO: "2027-01-31",
-    featured: true,
     hotels: [
       { name: "Hotel Cineholiday", stars: 3, distanceKm: 1.7, pricePerNight: 42, url: "https://www.booking.com/hotel/it/cineholiday.sk.html?checkin=2027-01-30&checkout=2027-02-02&group_adults=1" },
       { name: "Caravaggio Domus", stars: 4, distanceKm: 2.5, pricePerNight: 51, url: "https://www.booking.com/hotel/it/caravaggio-domus.sk.html?checkin=2027-01-30&checkout=2027-02-02&group_adults=1" },
@@ -495,7 +483,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-kolin-nad-rynom",
     returnBus: { price: 49, duration: "14 h 5 min", transfers: 0 },
     kiwiCity: "cologne-germany", dateISO: "2027-01-12",
-    featured: true,
     hotels: [
       { name: "Hotel Spiegel", stars: 4, distanceKm: 12.5, pricePerNight: 95, url: "https://www.booking.com/hotel/de/spiegel.sk.html?checkin=2027-01-11&checkout=2027-01-14&group_adults=1" },
       { name: "Garten-Hotel Ponick", stars: 3, distanceKm: 8.2, pricePerNight: 97, url: "https://www.booking.com/hotel/de/garten-ponick.sk.html?checkin=2027-01-11&checkout=2027-01-14&group_adults=1" },
@@ -535,7 +522,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-dortmund",
     returnBus: { price: 41, duration: "18 h 6 min", transfers: 2 },
     kiwiCity: "dortmund-germany", dateISO: "2027-01-16",
-    featured: true,
     hotels: [
       { name: "Hotel Biedermeier", stars: 3, distanceKm: 10.2, pricePerNight: 81, url: "https://www.booking.com/hotel/de/sunshine.sk.html?checkin=2027-01-15&checkout=2027-01-18&group_adults=1" },
       { name: "PM-AM Apartments Reinoldikirche", stars: 4, distanceKm: 0.05, pricePerNight: 123, url: "https://www.booking.com/hotel/de/pm-am-apartments-reinoldikirche.sk.html?checkin=2027-01-15&checkout=2027-01-18&group_adults=1" },
@@ -555,7 +541,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-mnichov",
     returnBus: { price: 22, duration: "7 h 20 min", transfers: 0 },
     kiwiCity: "munich-germany", dateISO: "2027-01-30",
-    featured: true,
     hotels: [
       { name: "Aparthotel Adagio access München City Olympiapark", stars: 4, distanceKm: 6.1, pricePerNight: 56, url: "https://www.booking.com/hotel/de/adagio-access-muenchen-city-nord.sk.html?checkin=2027-01-29&checkout=2027-02-01&group_adults=1" },
       { name: "München Messe Apartment", stars: 3, distanceKm: 6.8, pricePerNight: 59, url: "https://www.booking.com/hotel/de/munchen-messe-apartment.sk.html?checkin=2027-01-29&checkout=2027-02-01&group_adults=1" },
@@ -575,7 +560,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-lipsko",
     returnBus: { price: 27, duration: "10 h", transfers: 1 },
     kiwiCity: "leipzig-germany", dateISO: "2027-01-30",
-    featured: true,
     hotels: [
       { name: "Jahrhunderthotel Leipzig", stars: 3, distanceKm: 3.2, pricePerNight: 55, url: "https://www.booking.com/hotel/de/jahrhunderthotel-leipzig.sk.html?checkin=2027-01-29&checkout=2027-02-01&group_adults=1" },
       { name: "Ibis Budget Leipzig City", stars: 1, distanceKm: 0.25, pricePerNight: 63, url: "https://www.booking.com/hotel/de/ibis-budget-leipzig-city.sk.html?checkin=2027-01-29&checkout=2027-02-01&group_adults=1" },
@@ -597,7 +581,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-pariz",
     returnBus: { price: 97, duration: "20 h", transfers: 0 },
     kiwiCity: "paris-france", dateISO: "2027-01-03",
-    featured: true,
     hotels: [
       { name: "Hôtel du Quai de Seine", stars: 2, distanceKm: 3.8, pricePerNight: 68, url: "https://www.booking.com/hotel/fr/du-quai-de-seine.sk.html?checkin=2027-01-02&checkout=2027-01-05&group_adults=1" },
       { name: "Hotel De L'Horloge", stars: 2, distanceKm: 2.5, pricePerNight: 70, url: "https://www.booking.com/hotel/fr/de-l-39-horloge-paris.sk.html?checkin=2027-01-02&checkout=2027-01-05&group_adults=1" },
@@ -617,7 +600,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-pariz",
     returnBus: { price: 61, duration: "20 h", transfers: 0 },
     kiwiCity: "paris-france", dateISO: "2027-01-17",
-    featured: true,
     hotels: [
       { name: "Hôtel du Quai de Seine", stars: 2, distanceKm: 3.8, pricePerNight: 82, url: "https://www.booking.com/hotel/fr/du-quai-de-seine.sk.html?checkin=2027-01-16&checkout=2027-01-19&group_adults=1" },
       { name: "Hotel Paris Villette", stars: 3, distanceKm: 4.3, pricePerNight: 84, url: "https://www.booking.com/hotel/fr/hotelparisvillette.sk.html?checkin=2027-01-16&checkout=2027-01-19&group_adults=1" },
@@ -637,7 +619,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-lyon",
     returnBus: { price: 58, duration: "18 h 55 min", transfers: 0 },
     kiwiCity: "lyon-france", dateISO: "2027-01-17",
-    featured: true,
     hotels: [
       { name: "Hotel Elysée", stars: 2, distanceKm: 0.25, pricePerNight: 70, url: "https://www.booking.com/hotel/fr/elysee-lyon.sk.html?checkin=2027-01-16&checkout=2027-01-19&group_adults=1" },
       { name: "Adagio Access Lyon Centre Université", stars: 3, distanceKm: 1.1, pricePerNight: 72, url: "https://www.booking.com/hotel/fr/comfort-suite-rive-gauche-lyon-centre.sk.html?checkin=2027-01-16&checkout=2027-01-19&group_adults=1" },
@@ -657,7 +638,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-pariz",
     returnBus: { price: 61, duration: "20 h", transfers: 0 },
     kiwiCity: "paris-france", dateISO: "2027-01-23",
-    featured: true,
     hotels: [
       { name: "Campanile Prime Paris 19 - La Villette", stars: 3, distanceKm: 4.6, pricePerNight: 84, url: "https://www.booking.com/hotel/fr/campanile-prime-paris19-lavillette.sk.html?checkin=2027-01-22&checkout=2027-01-25&group_adults=1" },
       { name: "B&B HOTEL Paris Porte des Lilas", stars: 2, distanceKm: 4.9, pricePerNight: 86, url: "https://www.booking.com/hotel/fr/b-amp-b-porte-des-lilas.sk.html?checkin=2027-01-22&checkout=2027-01-25&group_adults=1" },
@@ -677,7 +657,6 @@ export const MATCHES: Match[] = [
     transportUrl: "https://www.flixbus.sk/autobusove-spoje/bratislava-lyon",
     returnBus: { price: 58, duration: "18 h 55 min", transfers: 0 },
     kiwiCity: "lyon-france", dateISO: "2027-01-31",
-    featured: true,
     hotels: [
       { name: "Adagio Access Lyon Centre Université", stars: 3, distanceKm: 1.1, pricePerNight: 75, url: "https://www.booking.com/hotel/fr/comfort-suite-rive-gauche-lyon-centre.sk.html?checkin=2027-01-30&checkout=2027-02-02&group_adults=1" },
       { name: "Residhome Lyon Gerland", stars: 3, distanceKm: 2.3, pricePerNight: 75, url: "https://www.booking.com/hotel/fr/residence-park-avenue.sk.html?checkin=2027-01-30&checkout=2027-02-02&group_adults=1" },

@@ -1,22 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Antonio } from "next/font/google";
-import { Geist } from "next/font/google";
+import { Bebas_Neue, Inter } from "next/font/google";
 import "./globals.css";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import CookieBanner from "@/components/CookieBanner";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import Footer from "@/components/layout/Footer";
 
-const antonio = Antonio({
+// Názvy premenných ostali z pôvodných písiem (Antonio, Geist), používa ich celý web.
+const displayFont = Bebas_Neue({
   variable: "--font-antonio",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
   display: "swap",
 });
 
-const geist = Geist({
+const bodyFont = Inter({
   variable: "--font-geist",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
@@ -53,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="sk" className={`${antonio.variable} ${geist.variable}`}>
+    <html lang="sk" className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body>
         {children}
         <Footer />

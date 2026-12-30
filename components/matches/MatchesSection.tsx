@@ -2,13 +2,11 @@
 
 import { useState, useEffect } from "react";
 import MatchCard from "./MatchCard";
-import { MATCHES, tripTotal } from "./data";
+import { LEAGUES, MATCHES, tripTotal } from "./data";
 import { sendInquiry } from "@/lib/inquiry";
 import SendError from "@/components/ui/SendError";
 export type { Hotel, Match } from "./data";
 export { buildKiwiUrl, buildTicketUrl } from "./data";
-
-const LEAGUES = ["ALL", "CHAMPIONS LEAGUE", "PREMIER LEAGUE", "LA LIGA", "SERIE A", "BUNDESLIGA", "LIGUE 1"];
 
 const FEATURES = [
   { title: "Kompletný itinerár", desc: "Minútu po minúte plán celého výletu — od odchodu z domu až po návrat.", img: "/feat-plane.png", icon: "✈" },
@@ -19,9 +17,9 @@ const FEATURES = [
   { title: "Podpora 24/7", desc: "Počas celého výletu sme k dispozícii — stačí zavolať a postaráme sa o zvyšok.", img: "/feat-support.png", icon: "🎧" },
 ];
 
-type HeroFilter = { city: string; match: string; date: string } | null;
+type HeroFilter = { city: string; team: string; date: string } | null;
 
-export default function MatchesSection({ heroFilter = null }: { heroFilter?: HeroFilter }) {
+export default function MatchesSection({ heroFilter = null, onClearFilter }: { heroFilter?: HeroFilter; onClearFilter?: () => void }) {
   const [selectedLeagues, setSelectedLeagues] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<"date" | "price">("date");
   const [isMobile, setIsMobile] = useState(false);
@@ -45,15 +43,15 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
     );
   }
 
-  const isHeroActive = heroFilter && (heroFilter.city || heroFilter.match || heroFilter.date);
+  const isHeroActive = heroFilter && (heroFilter.city || heroFilter.team || heroFilter.date);
 
   const filtered = MATCHES
     .filter(m => {
       if (isHeroActive) {
         const cityOk  = !heroFilter!.city  || m.city === heroFilter!.city;
-        const matchOk = !heroFilter!.match || `${m.home} vs ${m.away}` === heroFilter!.match;
+        const teamOk  = !heroFilter!.team  || m.home === heroFilter!.team || m.away === heroFilter!.team || m.league.includes(heroFilter!.team);
         const dateOk  = !heroFilter!.date  || m.date === heroFilter!.date;
-        return cityOk && matchOk && dateOk;
+        return cityOk && teamOk && dateOk;
       }
       return selectedLeagues.length === 0 || selectedLeagues.some(l => m.league.includes(l));
     })
@@ -89,20 +87,20 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
     transition: "border-color 0.18s", boxSizing: "border-box",
   };
   const labelStyle: React.CSSProperties = {
-    fontFamily: "var(--font-antonio)", fontSize: "0.58rem", letterSpacing: "0.18em",
+    fontFamily: "var(--font-antonio)", fontSize: "0.78rem", letterSpacing: "0.09em",
     textTransform: "uppercase", color: "#8C7A56", display: "block", marginBottom: "7px",
   };
 
   return (
-    <section id="zapasy" style={{ background: "#F4F1EA", position: "relative", zIndex: 4 }}>
+    <section id="zapasy" style={{ background: "#F3EEE6", position: "relative", zIndex: 4 }}>
 
       {/* ── Match grid ── */}
       <div style={{ maxWidth: "1280px", margin: "0 auto", padding: isMobile ? "60px 20px 80px" : "100px 40px 80px" }}>
         <div style={{ marginBottom: "52px", maxWidth: "640px" }}>
-          <p style={{ fontFamily: "var(--font-antonio)", fontSize: "0.68rem", letterSpacing: "0.32em", color: "#8C7A56", textTransform: "uppercase", marginBottom: "14px" }}>
+          <p style={{ fontFamily: "var(--font-antonio)", fontSize: "0.92rem", letterSpacing: "0.16em", color: "#8C7A56", textTransform: "uppercase", marginBottom: "14px" }}>
             Najlepšie ponuky tejto sezóny
           </p>
-          <h2 style={{ fontFamily: "var(--font-antonio)", fontWeight: 700, fontSize: "clamp(2.4rem, 5vw, 4rem)", textTransform: "uppercase", color: "#1A1208", lineHeight: 0.94, letterSpacing: "-0.01em", marginBottom: "20px" }}>
+          <h2 style={{ fontFamily: "var(--font-antonio)", fontWeight: 700, fontSize: "clamp(2.88rem, 6vw, 4.8rem)", textTransform: "uppercase", color: "#1A1208", lineHeight: 0.94, letterSpacing: "-0.01em", marginBottom: "20px" }}>
             Najlacnejšie<br /><span style={{ color: "#D8B35A" }}>miesta</span> v Európe.
           </h2>
           <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.95rem", color: "#8C7A56", lineHeight: 1.7 }}>
@@ -117,12 +115,18 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
             background: "#D8B35A14", border: "1px solid #D8B35A44", borderRadius: "8px",
             padding: "10px 16px", marginBottom: "20px",
           }}>
-            <span style={{ fontFamily: "var(--font-antonio)", fontSize: "0.68rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#8C5E1A" }}>
+            <span style={{ fontFamily: "var(--font-antonio)", fontSize: "0.92rem", letterSpacing: "0.07em", textTransform: "uppercase", color: "#8C5E1A" }}>
               Filter aktívny
               {heroFilter?.city ? ` · ${heroFilter.city}` : ""}
-              {heroFilter?.match ? ` · ${heroFilter.match}` : ""}
+              {heroFilter?.team ? ` · ${heroFilter.team}` : ""}
               {heroFilter?.date ? ` · ${heroFilter.date}` : ""}
             </span>
+            <button onClick={onClearFilter} style={{
+              fontFamily: "var(--font-antonio)", fontSize: "0.96rem", letterSpacing: "0.06em",
+              color: "#8C5E1A", background: "none", border: "none", cursor: "pointer", whiteSpace: "nowrap",
+            }}>
+              Zobraziť všetky ×
+            </button>
           </div>
         )}
 
@@ -130,13 +134,13 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
         <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center", marginBottom: "40px" }}>
           {/* League checkboxes */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", flex: 1 }}>
-            {LEAGUES.filter(l => l !== "ALL").map((league) => {
+            {LEAGUES.map((league) => {
               const on = selectedLeagues.includes(league);
               const isCL = league === "CHAMPIONS LEAGUE";
               const accent = isCL ? "#1E3A8A" : "#D8B35A";
               return (
                 <button key={league} onClick={() => toggleLeague(league)} style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.68rem", letterSpacing: "0.18em",
+                  fontFamily: "var(--font-antonio)", fontSize: "0.92rem", letterSpacing: "0.09em",
                   padding: "8px 16px", display: "flex", alignItems: "center", gap: "7px",
                   background: on ? `${accent}18` : "#fff",
                   color: on ? (isCL ? "#1E3A8A" : "#8C5E1A") : "#8C7A56",
@@ -158,7 +162,7 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
             })}
             {selectedLeagues.length > 0 && (
               <button onClick={() => setSelectedLeagues([])} style={{
-                fontFamily: "var(--font-antonio)", fontSize: "0.65rem", letterSpacing: "0.12em",
+                fontFamily: "var(--font-antonio)", fontSize: "0.88rem", letterSpacing: "0.06em",
                 padding: "8px 14px", background: "#fff", color: "#9E8B68",
                 border: "1px solid #DDD7C8", borderRadius: "6px", cursor: "pointer",
               }}>
@@ -169,10 +173,10 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
 
           {/* Sort */}
           <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
-            <span style={{ fontFamily: "var(--font-antonio)", fontSize: "0.6rem", letterSpacing: "0.18em", color: "#9E8B68", textTransform: "uppercase" }}>Zoradiť:</span>
+            <span style={{ fontFamily: "var(--font-antonio)", fontSize: "0.81rem", letterSpacing: "0.09em", color: "#9E8B68", textTransform: "uppercase" }}>Zoradiť:</span>
             {(["date", "price"] as const).map((opt) => (
               <button key={opt} onClick={() => setSortBy(opt)} style={{
-                fontFamily: "var(--font-antonio)", fontSize: "0.65rem", letterSpacing: "0.12em",
+                fontFamily: "var(--font-antonio)", fontSize: "0.88rem", letterSpacing: "0.06em",
                 padding: "8px 14px", borderRadius: "6px", cursor: "pointer", textTransform: "uppercase",
                 background: sortBy === opt ? "#D8B35A18" : "#fff",
                 color: sortBy === opt ? "#8C5E1A" : "#8C7A56",
@@ -185,6 +189,11 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
           </div>
         </div>
 
+        {filtered.length === 0 && (
+          <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.95rem", color: "#6F6550" }}>
+            Pre tento výber nemáme žiadny zápas. Skús iné mesto, tím alebo termín.
+          </p>
+        )}
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(auto-fill, minmax(320px, 1fr))", gap: "16px" }}>
           {filtered.map((match, i) => (
             <MatchCard key={`${match.home}-${match.away}-${i}`} match={match} />
@@ -212,18 +221,18 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
               {/* Overline */}
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
                 <span style={{ display: "inline-block", width: "28px", height: "1px", background: "#D8B35A", flexShrink: 0 }} />
-                <span style={{ fontFamily: "var(--font-antonio)", fontSize: "0.56rem", letterSpacing: "0.3em", color: "#D8B35A", textTransform: "uppercase" }}>Plánuješ výlet na zápas?</span>
+                <span style={{ fontFamily: "var(--font-antonio)", fontSize: "0.76rem", letterSpacing: "0.15em", color: "#D8B35A", textTransform: "uppercase" }}>Plánuješ výlet na zápas?</span>
               </div>
 
               {/* Big headline */}
-              <h2 style={{ fontFamily: "var(--font-antonio)", fontSize: isMobile ? "clamp(2.8rem,14vw,4.8rem)" : "clamp(3.6rem,5.5vw,6.2rem)", fontWeight: 700, color: "#eef0f6", lineHeight: 0.9, textTransform: "uppercase", letterSpacing: "-0.02em", marginBottom: "20px" }}>
+              <h2 style={{ fontFamily: "var(--font-antonio)", fontSize: isMobile ? "clamp(3.36rem,16.8vw,5.76rem)" : "clamp(4.32rem,6.6vw,7.44rem)", fontWeight: 700, color: "#eef0f6", lineHeight: 0.9, textTransform: "uppercase", letterSpacing: "-0.02em", marginBottom: "20px" }}>
                 Máme aj<br />
                 <span style={{ color: "#D8B35A" }}>prémiovú</span><br />
                 službu.
               </h2>
 
               {/* Sub-headline */}
-              <p style={{ fontFamily: "var(--font-antonio)", fontSize: isMobile ? "1rem" : "1.15rem", color: "rgba(255,255,255,0.55)", textTransform: "uppercase", letterSpacing: "0.04em", lineHeight: 1.35, marginBottom: "20px" }}>
+              <p style={{ fontFamily: "var(--font-antonio)", fontSize: isMobile ? "1.2rem" : "1.38rem", color: "rgba(255,255,255,0.55)", textTransform: "uppercase", letterSpacing: "0.04em", lineHeight: 1.35, marginBottom: "20px" }}>
                 Ty len prídeš. Zvyšok zariadime my.
               </p>
 
@@ -236,7 +245,7 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
                 <a
                   href="#ponuka-form"
                   onClick={(e) => { e.preventDefault(); document.getElementById("ponuka-form")?.scrollIntoView({ behavior: "smooth" }); }}
-                  style={{ display: "inline-flex", alignItems: "center", gap: "10px", fontFamily: "var(--font-antonio)", fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", textDecoration: "none", color: "#0d0f12", background: "#D8B35A", padding: "14px 28px", borderRadius: "4px", transition: "opacity 0.2s", whiteSpace: "nowrap" }}
+                  style={{ display: "inline-flex", alignItems: "center", gap: "10px", fontFamily: "var(--font-antonio)", fontSize: "0.92rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none", color: "#0d0f12", background: "#D8B35A", padding: "14px 28px", borderRadius: "4px", transition: "opacity 0.2s", whiteSpace: "nowrap" }}
                   onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.88"; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
                 >
@@ -244,7 +253,7 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
                 </a>
                 <a
                   href="/premiova-sluzba"
-                  style={{ display: "inline-flex", alignItems: "center", gap: "10px", fontFamily: "var(--font-antonio)", fontSize: "0.65rem", letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", color: "rgba(255,255,255,0.55)", transition: "color 0.2s", whiteSpace: "nowrap" }}
+                  style={{ display: "inline-flex", alignItems: "center", gap: "10px", fontFamily: "var(--font-antonio)", fontSize: "0.88rem", letterSpacing: "0.09em", textTransform: "uppercase", textDecoration: "none", color: "rgba(255,255,255,0.55)", transition: "color 0.2s", whiteSpace: "nowrap" }}
                   onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "#fff"; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.55)"; }}
                 >
@@ -278,7 +287,7 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "8px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                         <span style={{ fontSize: isMobile ? "0.9rem" : "1rem" }}>{icon}</span>
-                        <span style={{ fontFamily: "var(--font-antonio)", fontSize: isMobile ? "0.68rem" : "0.76rem", fontWeight: 700, color: "#eef0f6", textTransform: "uppercase", letterSpacing: "0.04em", lineHeight: 1.2 }}>{title}</span>
+                        <span style={{ fontFamily: "var(--font-antonio)", fontSize: isMobile ? "0.92rem" : "0.95rem", fontWeight: 700, color: "#eef0f6", textTransform: "uppercase", letterSpacing: "0.04em", lineHeight: 1.2 }}>{title}</span>
                       </div>
                       <span style={{ color: "#D8B35A", fontSize: "0.7rem", flexShrink: 0, marginLeft: "4px", marginTop: "1px" }}>→</span>
                     </div>
@@ -293,7 +302,7 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
         {/* Benefits strip */}
         <div style={{ maxWidth: "1400px", margin: "0 auto", padding: isMobile ? "48px 24px 0" : "56px 60px 0", position: "relative", zIndex: 1 }}>
           <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: isMobile ? "36px" : "44px" }}>
-            <p style={{ fontFamily: "var(--font-antonio)", fontSize: "0.52rem", letterSpacing: "0.26em", color: "rgba(255,255,255,0.28)", textTransform: "uppercase", marginBottom: isMobile ? "24px" : "28px" }}>Prečo s nami?</p>
+            <p style={{ fontFamily: "var(--font-antonio)", fontSize: "0.72rem", letterSpacing: "0.13em", color: "rgba(255,255,255,0.28)", textTransform: "uppercase", marginBottom: isMobile ? "24px" : "28px" }}>Prečo s nami?</p>
             <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)", gap: isMobile ? "20px" : "40px" }}>
               {[
                 { icon: "🛡", title: "Bezpečné", desc: "Overení partneri a spoľahlivý servis" },
@@ -306,7 +315,7 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
                     {icon}
                   </div>
                   <div>
-                    <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.72rem", color: "#eef0f6", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "3px" }}>{title}</div>
+                    <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.86rem", color: "#eef0f6", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "3px" }}>{title}</div>
                     <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.66rem", color: "rgba(255,255,255,0.35)", lineHeight: 1.5 }}>{desc}</div>
                   </div>
                 </div>
@@ -326,7 +335,7 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
               <div key={title} style={{ display: "flex", gap: "16px", alignItems: "flex-start" }}>
                 <span style={{ fontSize: "1.4rem", lineHeight: 1, marginTop: "2px" }}>{icon}</span>
                 <div>
-                  <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.78rem", color: "#D8B35A", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "4px" }}>{title}</div>
+                  <div style={{ fontFamily: "var(--font-antonio)", fontSize: "0.94rem", color: "#D8B35A", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "4px" }}>{title}</div>
                   <div style={{ fontFamily: "var(--font-geist)", fontSize: "0.7rem", color: "rgba(255,255,255,0.35)", lineHeight: 1.5 }}>{desc}</div>
                 </div>
               </div>
@@ -339,10 +348,10 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
       <div id="ponuka-form" style={{ background: "#F4F1EA", borderTop: "1px solid #DDD7C8" }}>
         <div style={{ maxWidth: "720px", margin: "0 auto", padding: isMobile ? "60px 20px 80px" : "80px 40px 100px" }}>
 
-          <p style={{ fontFamily: "var(--font-antonio)", fontSize: "0.68rem", letterSpacing: "0.32em", color: "#8C7A56", textTransform: "uppercase", marginBottom: "14px" }}>
+          <p style={{ fontFamily: "var(--font-antonio)", fontSize: "0.92rem", letterSpacing: "0.16em", color: "#8C7A56", textTransform: "uppercase", marginBottom: "14px" }}>
             Prémiová ponuka
           </p>
-          <h2 style={{ fontFamily: "var(--font-antonio)", fontSize: isMobile ? "clamp(2rem,9vw,3rem)" : "clamp(2.4rem,4vw,3.6rem)", fontWeight: 700, color: "#1A1208", lineHeight: 0.95, textTransform: "uppercase", marginBottom: "16px" }}>
+          <h2 style={{ fontFamily: "var(--font-antonio)", fontSize: isMobile ? "clamp(2.4rem,10.8vw,3.6rem)" : "clamp(2.88rem,4.8vw,4.32rem)", fontWeight: 700, color: "#1A1208", lineHeight: 0.95, textTransform: "uppercase", marginBottom: "16px" }}>
             Pošleme vám<br /><span style={{ color: "#D8B35A" }}>ponuku</span> na mieru.
           </h2>
           <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.9rem", color: "#8C7A56", lineHeight: 1.7, marginBottom: "40px" }}>
@@ -352,7 +361,7 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
           {sent ? (
             <div style={{ background: "#fff", border: "1px solid #EBE6DA", borderRadius: "16px", padding: "48px 32px", textAlign: "center" }}>
               <div style={{ width: "32px", height: "2px", background: "#16a34a", marginBottom: "20px" }} />
-              <h3 style={{ fontFamily: "var(--font-antonio)", fontSize: "1.6rem", fontWeight: 700, textTransform: "uppercase", color: "#1A1208", marginBottom: "12px" }}>Odoslané!</h3>
+              <h3 style={{ fontFamily: "var(--font-antonio)", fontSize: "1.92rem", fontWeight: 700, textTransform: "uppercase", color: "#1A1208", marginBottom: "12px" }}>Odoslané!</h3>
               <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.88rem", color: "#8C7A56", lineHeight: 1.7 }}>
                 Ďakujeme! Ozveme sa vám do 24 hodín s kompletnou ponukou.
               </p>
@@ -413,14 +422,14 @@ export default function MatchesSection({ heroFilter = null }: { heroFilter?: Her
 
                 <div style={{ background: "#F4F1EA", border: "1px solid #EBE6DA", borderRadius: "10px", padding: "14px 18px", display: "flex", flexWrap: "wrap", gap: "10px 20px" }}>
                   {["Letenky", "Hotel", "Vstupenky", "Poistenie", "Transfer", "Itinerár", "Podpora 24/7"].map((item) => (
-                    <span key={item} style={{ fontFamily: "var(--font-antonio)", fontSize: "0.62rem", letterSpacing: "0.12em", color: "#9E8B68", textTransform: "uppercase" }}>{item}</span>
+                    <span key={item} style={{ fontFamily: "var(--font-antonio)", fontSize: "0.84rem", letterSpacing: "0.06em", color: "#9E8B68", textTransform: "uppercase" }}>{item}</span>
                   ))}
                 </div>
 
                 {failed && <SendError />}
 
                 <button type="submit" disabled={sending} style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.75rem", letterSpacing: "0.2em", textTransform: "uppercase",
+                  fontFamily: "var(--font-antonio)", fontSize: "0.9rem", letterSpacing: "0.1em", textTransform: "uppercase",
                   background: sending ? "#C0B090" : "#D8B35A", color: "#1A1208", border: "none", borderRadius: "8px",
                   padding: "16px 32px", cursor: sending ? "not-allowed" : "pointer", fontWeight: 700, transition: "opacity 0.2s", alignSelf: "flex-start",
                 }}>

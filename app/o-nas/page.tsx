@@ -35,15 +35,15 @@ export default function ONasPage() {
       {/* Hero */}
       <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "80px 40px 60px" }}>
         <p style={{
-          fontFamily: "var(--font-antonio)", fontSize: "0.68rem",
-          letterSpacing: "0.32em", color: "#8C7A56",
+          fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
+          letterSpacing: "0.16em", color: "#8C7A56",
           textTransform: "uppercase", marginBottom: "14px",
         }}>
           O nás
         </p>
         <h1 style={{
           fontFamily: "var(--font-antonio)", fontWeight: 700,
-          fontSize: "clamp(3rem, 7vw, 6rem)",
+          fontSize: "clamp(3.6rem, 8.4vw, 7.2rem)",
           lineHeight: 0.92, letterSpacing: "-0.02em",
           textTransform: "uppercase", color: "#1A1208",
           marginBottom: "32px", maxWidth: "700px",
@@ -73,7 +73,7 @@ export default function ONasPage() {
             }}>
               <div style={{
                 fontFamily: "var(--font-antonio)", fontWeight: 700,
-                fontSize: "3.5rem", color: "#D8B35A", lineHeight: 1,
+                fontSize: "4.2rem", color: "#D8B35A", lineHeight: 1,
                 marginBottom: "8px",
               }}>
                 {value}
@@ -99,7 +99,7 @@ export default function ONasPage() {
           <div>
             <h2 style={{
               fontFamily: "var(--font-antonio)", fontWeight: 700,
-              fontSize: "clamp(2rem, 4vw, 3rem)",
+              fontSize: "clamp(2.4rem, 4.8vw, 3.6rem)",
               textTransform: "uppercase", color: "#1A1208",
               lineHeight: 1, marginBottom: "24px",
             }}>
@@ -131,7 +131,7 @@ export default function ONasPage() {
                 <div>
                   <div style={{
                     fontFamily: "var(--font-antonio)", fontWeight: 700,
-                    fontSize: "0.9rem", color: "#1A1208",
+                    fontSize: "1.08rem", color: "#1A1208",
                     textTransform: "uppercase", letterSpacing: "0.05em",
                     marginBottom: "6px",
                   }}>
@@ -156,15 +156,15 @@ export default function ONasPage() {
         padding: "80px 40px", textAlign: "center",
       }}>
         <p style={{
-          fontFamily: "var(--font-antonio)", fontSize: "0.68rem",
-          letterSpacing: "0.32em", color: "#8C7A56",
+          fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
+          letterSpacing: "0.16em", color: "#8C7A56",
           textTransform: "uppercase", marginBottom: "14px",
         }}>
           Začni hneď
         </p>
         <h2 style={{
           fontFamily: "var(--font-antonio)", fontWeight: 700,
-          fontSize: "clamp(2rem, 5vw, 3.5rem)",
+          fontSize: "clamp(2.4rem, 6vw, 4.2rem)",
           textTransform: "uppercase", color: "#eef0f6",
           lineHeight: 1, marginBottom: "32px",
         }}>
@@ -173,8 +173,8 @@ export default function ONasPage() {
         </h2>
         <a href="/#zapasy" style={{
           display: "inline-flex", alignItems: "center", gap: "10px",
-          fontFamily: "var(--font-antonio)", fontSize: "0.75rem",
-          fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase",
+          fontFamily: "var(--font-antonio)", fontSize: "0.9rem",
+          fontWeight: 700, letterSpacing: "0.13em", textTransform: "uppercase",
           textDecoration: "none", color: "#1A1208",
           background: "#D8B35A", padding: "16px 36px",
           borderRadius: "8px",

@@ -45,16 +45,16 @@ export default function PrivacyPage() {
     <div style={{ minHeight: "100vh", background: "#080b12" }}>
       <SubPageNav />
       <div style={{ maxWidth: "800px", margin: "0 auto", padding: "80px 40px 120px" }}>
-        <p style={{ fontFamily: "var(--font-antonio)", fontSize: "0.68rem", letterSpacing: "0.3em", color: "#e8b84b", textTransform: "uppercase", marginBottom: "14px" }}>
+        <p style={{ fontFamily: "var(--font-antonio)", fontSize: "0.92rem", letterSpacing: "0.15em", color: "#e8b84b", textTransform: "uppercase", marginBottom: "14px" }}>
           Právne informácie
         </p>
-        <h1 style={{ fontFamily: "var(--font-antonio)", fontWeight: 700, fontSize: "clamp(2.4rem, 6vw, 4rem)", textTransform: "uppercase", color: "#eef0f6", lineHeight: 0.95, marginBottom: "48px" }}>
+        <h1 style={{ fontFamily: "var(--font-antonio)", fontWeight: 700, fontSize: "clamp(2.88rem, 7.2vw, 4.8rem)", textTransform: "uppercase", color: "#eef0f6", lineHeight: 0.95, marginBottom: "48px" }}>
           Ochrana<br /><span style={{ color: "#e8b84b" }}>súkromia</span>
         </h1>
         <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
           {SECTIONS.map(({ title, body }) => (
             <div key={title} style={{ background: "#0f1828", border: "1px solid #1a2840", borderRadius: "10px", padding: "28px 32px", marginBottom: "2px" }}>
-              <h2 style={{ fontFamily: "var(--font-antonio)", fontSize: "0.9rem", fontWeight: 700, textTransform: "uppercase", color: "#eef0f6", letterSpacing: "0.04em", marginBottom: "12px" }}>
+              <h2 style={{ fontFamily: "var(--font-antonio)", fontSize: "1.08rem", fontWeight: 700, textTransform: "uppercase", color: "#eef0f6", letterSpacing: "0.04em", marginBottom: "12px" }}>
                 {title}
               </h2>
               <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.82rem", color: "#4a6080", lineHeight: 1.75, margin: 0 }}>

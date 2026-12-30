@@ -12,14 +12,14 @@ export default function TopTrips() {
         {/* Header */}
         <div style={{ marginBottom: "52px" }}>
           <p style={{
-            fontFamily: "var(--font-antonio)", fontSize: "0.68rem", letterSpacing: "0.32em",
+            fontFamily: "var(--font-antonio)", fontSize: "0.92rem", letterSpacing: "0.16em",
             color: "#8C7A56", textTransform: "uppercase", marginBottom: "14px",
           }}>
             Top zájazdy
           </p>
           <h2 style={{
             fontFamily: "var(--font-antonio)", fontWeight: 700,
-            fontSize: "clamp(2.4rem, 5vw, 4rem)",
+            fontSize: "clamp(2.88rem, 6vw, 4.8rem)",
             textTransform: "uppercase", color: "#1A1208",
             lineHeight: 0.94, letterSpacing: "-0.01em",
           }}>
@@ -85,7 +85,7 @@ export default function TopTrips() {
                     }} />
                     <div style={{
                       position: "absolute", top: "14px", left: "14px",
-                      fontFamily: "var(--font-antonio)", fontSize: "0.5rem", letterSpacing: "0.18em",
+                      fontFamily: "var(--font-antonio)", fontSize: "0.72rem", letterSpacing: "0.09em",
                       textTransform: "uppercase", color: "#D8B35A",
                       background: "rgba(8,11,13,0.72)", backdropFilter: "blur(4px)",
                       borderRadius: "5px", padding: "3px 9px",
@@ -95,7 +95,7 @@ export default function TopTrips() {
                   {/* Content */}
                   <div style={{ padding: "20px 22px 22px" }}>
                     <div style={{
-                      fontFamily: "var(--font-antonio)", fontSize: "1.05rem", fontWeight: 700,
+                      fontFamily: "var(--font-antonio)", fontSize: "1.26rem", fontWeight: 700,
                       color: "#1A1208", textTransform: "uppercase", lineHeight: 1.1,
                       marginBottom: "10px",
                     }}>
@@ -120,13 +120,13 @@ export default function TopTrips() {
                     }}>
                       <div>
                         <div style={{
-                          fontFamily: "var(--font-antonio)", fontSize: "0.5rem", letterSpacing: "0.2em",
+                          fontFamily: "var(--font-antonio)", fontSize: "0.72rem", letterSpacing: "0.1em",
                           color: "#8C7A56", textTransform: "uppercase", marginBottom: "4px",
                         }}>
                           od osoby
                         </div>
                         <div style={{
-                          fontFamily: "var(--font-antonio)", fontSize: "1.6rem", fontWeight: 700,
+                          fontFamily: "var(--font-antonio)", fontSize: "1.92rem", fontWeight: 700,
                           color: "#D8B35A", lineHeight: 1,
                         }}>
                           €{total}
@@ -140,7 +140,7 @@ export default function TopTrips() {
                       </div>
 
                       <div style={{
-                        fontFamily: "var(--font-antonio)", fontSize: "0.65rem", letterSpacing: "0.12em",
+                        fontFamily: "var(--font-antonio)", fontSize: "0.88rem", letterSpacing: "0.06em",
                         textTransform: "uppercase", color: "#D8B35A",
                         border: "1px solid #D8B35A", padding: "7px 14px", borderRadius: "7px",
                       }}>
@@ -163,7 +163,7 @@ export default function TopTrips() {
               document.getElementById("zapasy")?.scrollIntoView({ behavior: "smooth" });
             }}
             style={{
-              fontFamily: "var(--font-antonio)", fontSize: "0.72rem", letterSpacing: "0.2em",
+              fontFamily: "var(--font-antonio)", fontSize: "0.86rem", letterSpacing: "0.1em",
               textTransform: "uppercase", color: "#8C7A56", textDecoration: "none",
               borderBottom: "1px solid #C0B090", paddingBottom: "2px",
             }}

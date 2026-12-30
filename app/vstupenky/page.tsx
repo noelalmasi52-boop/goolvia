@@ -45,7 +45,7 @@ const TOP_CLUBS = [
   { name: "PSG",              query: "Paris Saint-Germain", badge: "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",                                             color: "#004170" },
   { name: "Atletico Madrid",  query: "Atletico Madrid",  badge: "https://upload.wikimedia.org/wikipedia/en/c/c1/Atletico_Madrid_logo.svg",                                                    color: "#CB3524" },
   { name: "Sevilla",          query: "Sevilla",          badge: "https://upload.wikimedia.org/wikipedia/en/3/3b/Sevilla_FC_logo.svg",                                                         color: "#D71920" },
-  { name: "Newcastle",        query: "Newcastle United", badge: "https://upload.wikimedia.org/wikipedia/en/5/56/Newcastle_United_Logo.svg",                                                   color: "#241F20" },
+  { name: "Newcastle",        query: "Newcastle United", badge: "/crests/67.svg",                                                   color: "#241F20" },
   { name: "Aston Villa",      query: "Aston Villa",      badge: "https://upload.wikimedia.org/wikipedia/en/9/9a/Aston_Villa_FC_new_crest.svg",                                                color: "#670E36" },
   { name: "AS Roma",          query: "Roma",             badge: "https://upload.wikimedia.org/wikipedia/en/f/f7/AS_Roma_logo_%282017%29.svg",                                                 color: "#CC0000" },
 ];
@@ -100,15 +100,15 @@ export default function VstupenkyPage() {
           {/* Header */}
           <div style={{ marginBottom: "40px" }}>
             <p style={{
-              fontFamily: "var(--font-antonio)", fontSize: "0.68rem",
-              letterSpacing: "0.32em", color: "#8C7A56",
+              fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
+              letterSpacing: "0.16em", color: "#8C7A56",
               textTransform: "uppercase", marginBottom: "14px",
             }}>
               Football Ticket Net
             </p>
             <h1 style={{
               fontFamily: "var(--font-antonio)", fontWeight: 700,
-              fontSize: "clamp(2.4rem, 6vw, 4rem)",
+              fontSize: "clamp(2.88rem, 7.2vw, 4.8rem)",
               lineHeight: 0.94, letterSpacing: "-0.01em",
               textTransform: "uppercase", color: "#1A1208",
               marginBottom: "16px",
@@ -132,8 +132,8 @@ export default function VstupenkyPage() {
           }}>
             <div>
                 <div style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.58rem",
-                  letterSpacing: "0.18em", color: "#8C7A56",
+                  fontFamily: "var(--font-antonio)", fontSize: "0.78rem",
+                  letterSpacing: "0.09em", color: "#8C7A56",
                   marginBottom: "7px", textTransform: "uppercase",
                 }}>
                   Tím alebo zápas
@@ -156,8 +156,8 @@ export default function VstupenkyPage() {
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "14px", flexWrap: "wrap" }}>
               <span style={{
-                fontFamily: "var(--font-antonio)", fontSize: "0.58rem",
-                letterSpacing: "0.18em", color: "#8C7A56", textTransform: "uppercase",
+                fontFamily: "var(--font-antonio)", fontSize: "0.78rem",
+                letterSpacing: "0.09em", color: "#8C7A56", textTransform: "uppercase",
               }}>
                 Zoradiť
               </span>
@@ -172,8 +172,8 @@ export default function VstupenkyPage() {
                     onClick={() => handleSortChange(opt.value)}
                     disabled={loading}
                     style={{
-                      fontFamily: "var(--font-antonio)", fontSize: "0.62rem",
-                      letterSpacing: "0.12em", textTransform: "uppercase",
+                      fontFamily: "var(--font-antonio)", fontSize: "0.84rem",
+                      letterSpacing: "0.06em", textTransform: "uppercase",
                       padding: "8px 14px", borderRadius: "999px",
                       border: `1px solid ${active ? "#D8B35A" : "#DDD7C8"}`,
                       background: active ? "#D8B35A22" : "#F4F1EA",
@@ -193,8 +193,8 @@ export default function VstupenkyPage() {
               disabled={loading}
               style={{
                 marginTop: "14px", width: "100%",
-                fontFamily: "var(--font-antonio)", fontSize: "0.75rem",
-                letterSpacing: "0.2em", padding: "13px 24px",
+                fontFamily: "var(--font-antonio)", fontSize: "0.9rem",
+                letterSpacing: "0.1em", padding: "13px 24px",
                 background: loading ? "#DDD7C8" : "#D8B35A",
                 color: loading ? "#9E8B68" : "#1A1208",
                 border: "none", borderRadius: "10px",
@@ -210,8 +210,8 @@ export default function VstupenkyPage() {
           {/* Top clubs crest shortcuts */}
           <div style={{ marginBottom: "44px" }}>
             <p style={{
-              fontFamily: "var(--font-antonio)", fontSize: "0.56rem",
-              letterSpacing: "0.22em", color: "#8C7A56",
+              fontFamily: "var(--font-antonio)", fontSize: "0.76rem",
+              letterSpacing: "0.11em", color: "#8C7A56",
               textTransform: "uppercase", marginBottom: "16px",
             }}>
               Najväčšie kluby
@@ -255,8 +255,8 @@ export default function VstupenkyPage() {
                     />
                   </div>
                   <span style={{
-                    fontFamily: "var(--font-antonio)", fontSize: "0.56rem",
-                    letterSpacing: "0.12em", color: "#8C7A56",
+                    fontFamily: "var(--font-antonio)", fontSize: "0.76rem",
+                    letterSpacing: "0.06em", color: "#8C7A56",
                     textTransform: "uppercase", textAlign: "center",
                     maxWidth: "72px", lineHeight: 1.3,
                   }}>
@@ -271,7 +271,7 @@ export default function VstupenkyPage() {
           {searched && !loading && events.length === 0 && (
             <div style={{
               textAlign: "center", padding: "60px 0",
-              fontFamily: "var(--font-antonio)", fontSize: "0.8rem",
+              fontFamily: "var(--font-antonio)", fontSize: "0.96rem",
               color: "#9E8B68", letterSpacing: "0.1em",
             }}>
               Žiadne zápasy nenájdené. Skús iné kľúčové slovo.
@@ -312,7 +312,7 @@ export default function VstupenkyPage() {
                     >
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{
-                          fontFamily: "var(--font-antonio)", fontSize: "1.05rem",
+                          fontFamily: "var(--font-antonio)", fontSize: "1.26rem",
                           fontWeight: 700, color: "#1A1208",
                           lineHeight: 1.2, marginBottom: "8px",
                         }}>
@@ -321,8 +321,8 @@ export default function VstupenkyPage() {
                         <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
                           {ev.tour?.nice_name && (
                             <span style={{
-                              fontFamily: "var(--font-antonio)", fontSize: "0.5rem",
-                              letterSpacing: "0.15em", color: "#D8B35A",
+                              fontFamily: "var(--font-antonio)", fontSize: "0.72rem",
+                              letterSpacing: "0.07em", color: "#D8B35A",
                               background: "#D8B35A18", border: "1px solid #D8B35A44",
                               borderRadius: "4px", padding: "2px 8px",
                               textTransform: "uppercase",
@@ -348,7 +348,7 @@ export default function VstupenkyPage() {
                       </div>
                       <div style={{ textAlign: "right", flexShrink: 0 }}>
                         <div style={{
-                          fontFamily: "var(--font-antonio)", fontSize: "1.3rem",
+                          fontFamily: "var(--font-antonio)", fontSize: "1.56rem",
                           fontWeight: 700, color: "#D8B35A",
                         }}>
                           od {getCurrency(ev.min_price) === "GBP" ? "£" : "€"}{ticketWithFees(getPrice(ev.min_price))}
@@ -360,9 +360,9 @@ export default function VstupenkyPage() {
                           vrátane poplatkov
                         </div>
                         <div style={{
-                          fontFamily: "var(--font-antonio)", fontSize: "0.6rem",
+                          fontFamily: "var(--font-antonio)", fontSize: "0.81rem",
                           color: "#D8B35A", marginTop: "6px",
-                          letterSpacing: "0.12em",
+                          letterSpacing: "0.06em",
                           border: "1px solid #D8B35A",
                           padding: "4px 10px", borderRadius: "5px",
                           display: "inline-block",
@@ -382,7 +382,7 @@ export default function VstupenkyPage() {
                     onClick={() => search(query, page - 1)}
                     disabled={page <= 1 || loading}
                     style={{
-                      fontFamily: "var(--font-antonio)", fontSize: "0.65rem",
+                      fontFamily: "var(--font-antonio)", fontSize: "0.88rem",
                       letterSpacing: "0.1em", padding: "10px 18px",
                       background: "#fff", border: "1px solid #DDD7C8",
                       color: page <= 1 ? "#C0B090" : "#8C7A56",
@@ -392,7 +392,7 @@ export default function VstupenkyPage() {
                     ← Predošlá
                   </button>
                   <span style={{
-                    fontFamily: "var(--font-antonio)", fontSize: "0.65rem",
+                    fontFamily: "var(--font-antonio)", fontSize: "0.88rem",
                     color: "#8C7A56", padding: "10px 14px", lineHeight: "1.4",
                   }}>
                     {page} / {totalPages}
@@ -401,7 +401,7 @@ export default function VstupenkyPage() {
                     onClick={() => search(query, page + 1)}
                     disabled={page >= totalPages || loading}
                     style={{
-                      fontFamily: "var(--font-antonio)", fontSize: "0.65rem",
+                      fontFamily: "var(--font-antonio)", fontSize: "0.88rem",
                       letterSpacing: "0.1em", padding: "10px 18px",
                       background: "#fff", border: "1px solid #DDD7C8",
                       color: page >= totalPages ? "#C0B090" : "#8C7A56",
@@ -418,8 +418,8 @@ export default function VstupenkyPage() {
           {!searched && (
             <div style={{ textAlign: "center", padding: "60px 0" }}>
               <div style={{
-                fontFamily: "var(--font-antonio)", fontSize: "0.8rem",
-                letterSpacing: "0.15em", color: "#C0B090",
+                fontFamily: "var(--font-antonio)", fontSize: "0.96rem",
+                letterSpacing: "0.07em", color: "#C0B090",
                 textTransform: "uppercase",
               }}>
                 Vyber klub alebo zadaj tím a hľadaj

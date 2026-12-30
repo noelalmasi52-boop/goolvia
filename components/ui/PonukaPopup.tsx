@@ -15,15 +15,12 @@ export default function PonukaPopup() {
       }
     } catch {}
 
-    const timer = setTimeout(() => setVisible(true), 5000);
+    // Až keď návštevník odroluje celú úvodnú časť, aby okno nezakrývalo vyhľadávanie.
     const onScroll = () => {
-      if (window.scrollY > 300) setVisible(true);
+      if (window.scrollY > window.innerHeight) setVisible(true);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   function dismiss() {
@@ -37,7 +34,7 @@ export default function PonukaPopup() {
   return (
     <div
       style={{
-        position: "fixed", bottom: "24px", right: "24px", zIndex: 900,
+        position: "fixed", bottom: "70px", right: "18px", zIndex: 900,
         maxWidth: "320px", width: "calc(100vw - 48px)",
         background: "#0f1828",
         border: "1px solid #e8b84b44",
@@ -65,15 +62,15 @@ export default function PonukaPopup() {
       >✕</button>
 
       <div style={{
-        fontFamily: "var(--font-antonio)", fontSize: "0.55rem",
-        letterSpacing: "0.22em", color: "#e8b84b",
+        fontFamily: "var(--font-antonio)", fontSize: "0.74rem",
+        letterSpacing: "0.11em", color: "#e8b84b",
         textTransform: "uppercase", marginBottom: "8px",
       }}>
         Prémiová služba
       </div>
 
       <div style={{
-        fontFamily: "var(--font-antonio)", fontSize: "1.1rem",
+        fontFamily: "var(--font-antonio)", fontSize: "1.32rem",
         fontWeight: 700, color: "#eef0f6", lineHeight: 1.15,
         textTransform: "uppercase", marginBottom: "8px",
       }}>
@@ -93,8 +90,8 @@ export default function PonukaPopup() {
           href="/ponuka"
           style={{
             flex: 1,
-            fontFamily: "var(--font-antonio)", fontSize: "0.68rem",
-            letterSpacing: "0.14em", textTransform: "uppercase",
+            fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
+            letterSpacing: "0.07em", textTransform: "uppercase",
             textDecoration: "none", textAlign: "center",
             background: "#e8b84b", color: "#0c1220",
             borderRadius: "7px", padding: "10px 16px",
@@ -108,7 +105,7 @@ export default function PonukaPopup() {
         <button
           onClick={dismiss}
           style={{
-            fontFamily: "var(--font-antonio)", fontSize: "0.62rem",
+            fontFamily: "var(--font-antonio)", fontSize: "0.84rem",
             letterSpacing: "0.1em", textTransform: "uppercase",
             background: "transparent", border: "1px solid #243452",
             color: "#3a4a62", borderRadius: "7px",

@@ -1,0 +1,327 @@
+.hero {
+  position: relative;
+  min-height: max(88vh, 600px);
+  display: flex;
+  flex-direction: column;
+  background: #080b0d url(/stadium.avif) center 34% / cover;
+}
+
+/* Tmavá ľavá strana kvôli čitateľnosti textu, vpravo ostáva fotka prirodzená. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(8, 11, 13, 0.72) 0%, rgba(8, 11, 13, 0) 34%),
+    linear-gradient(to right, rgba(8, 11, 13, 0.97) 0%, rgba(8, 11, 13, 0.74) 26%, rgba(8, 11, 13, 0.22) 52%, rgba(8, 11, 13, 0) 70%);
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 43px;
+}
+
+/* ── Navigácia ── */
+.navWrap {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 83px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.logo {
+  font-family: var(--font-antonio);
+  font-size: 1.4rem;
+  letter-spacing: 0.32em;
+  color: var(--goolvia-gold);
+}
+
+.burger { display: none; }
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.link,
+.linkPremium {
+  font-family: var(--font-antonio);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #f4f4f2;
+  transition: color 0.2s, background 0.2s;
+}
+
+.link:hover { color: var(--goolvia-gold); }
+
+.linkPremium {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px 4px 10px;
+  color: #ecc766;
+  background: rgba(216, 179, 90, 0.14);
+  border: 1px solid rgba(216, 179, 90, 0.75);
+  border-radius: 999px;
+}
+
+.linkPremium:hover { background: rgba(216, 179, 90, 0.3); }
+
+.cta,
+.searchButton {
+  font-family: var(--font-antonio);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #15110a;
+  background: #d8ae3c;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cta {
+  font-size: 1.05rem;
+  padding: 9px 19px 7px;
+  box-shadow: 0 0 18px rgba(216, 174, 60, 0.35);
+}
+
+.cta:hover,
+.searchButton:hover { background: #e6c058; }
+
+/* ── Text ── */
+.body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 40px;
+  padding-bottom: 30px;
+}
+
+.tag {
+  font-family: var(--font-antonio);
+  font-size: 1.05rem;
+  letter-spacing: 0.11em;
+  color: #e3bb55;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-family: var(--font-antonio);
+  font-weight: 400;
+  font-size: clamp(5.6rem, 8vw, 7.4rem);
+  /* Mäkčene nad Ž potrebujú miesto, preto nie menej ako 0.88. */
+  line-height: 0.88;
+  color: #fff;
+}
+
+.title span { display: block; }
+.titleGold { color: #e3b84f; }
+
+.lead {
+  max-width: 385px;
+  margin-top: 12px;
+  font-family: var(--font-geist);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 19px;
+  margin-top: 16px;
+  list-style: none;
+  font-family: var(--font-geist);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.trust li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.trust svg { color: #e3bb55; }
+
+/* ── Vyhľadávanie ── */
+.searchWrap {
+  position: relative;
+  z-index: 3;
+  padding-bottom: 43px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 17px 13px 13px;
+  background: rgba(240, 242, 238, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  backdrop-filter: blur(14px);
+}
+
+.field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.fieldButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 15px 9px 13px;
+  text-align: left;
+  color: #14130f;
+  background: rgba(255, 255, 255, 0.74);
+  border: none;
+  border-radius: 9px;
+  box-shadow: 0 1px 3px rgba(20, 19, 15, 0.12);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fieldButton:hover,
+.fieldButton[aria-expanded="true"] { background: #fff; }
+
+.fieldText { min-width: 0; }
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-geist);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #55534d;
+}
+
+.fieldValue {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  font-family: var(--font-geist);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: #55534d;
+  transition: transform 0.2s;
+}
+
+.fieldButton[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+.menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 100;
+  max-height: 264px;
+  padding: 6px;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 11px;
+  box-shadow: 0 12px 40px rgba(8, 11, 13, 0.35);
+}
+
+.menuGroup {
+  padding: 10px 11px 4px;
+  font-family: var(--font-geist);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #77746b;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  padding: 9px 11px;
+  text-align: left;
+  font-family: var(--font-geist);
+  font-size: 0.86rem;
+  color: #14130f;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.option:hover { background: #f4f1ea; }
+
+.option[aria-selected="true"] {
+  font-weight: 600;
+  background: #f6ecd0;
+}
+
+.searchButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-shrink: 0;
+  padding: 11px 21px 9px;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 8px rgba(120, 90, 20, 0.28);
+}
+
+.searchButton svg { margin-top: -2px; }
+
+.hero :is(a, button):focus-visible {
+  outline: 2px solid #e3bb55;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1024px) {
+  .links { gap: 22px; }
+  .container { padding: 0 28px; }
+}
+
+@media (max-width: 860px) {
+  .container { padding: 0 20px; }
+  .nav { height: 66px; }
+  .burger { display: flex; }
+  .links { display: none; }
+  .cta { font-size: 0.95rem; padding: 8px 14px 6px; }
+  .logo { font-size: 1.25rem; letter-spacing: 0.26em; }
+  .scrim {
+    background: linear-gradient(to bottom, rgba(8, 11, 13, 0.86) 0%, rgba(8, 11, 13, 0.66) 60%, rgba(8, 11, 13, 0.4) 100%);
+  }
+  .body { padding-top: 34px; padding-bottom: 26px; }
+  .title { font-size: clamp(5rem, 25vw, 7rem); }
+  .searchWrap { padding-bottom: 28px; }
+  .search { flex-direction: column; align-items: stretch; gap: 9px; padding: 11px; }
+  .searchButton { padding: 14px 20px 11px; }
+}
