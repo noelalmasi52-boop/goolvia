@@ -12,8 +12,8 @@ const VALUES = [
     desc: "Porovnávame reálne ceny letov, hotelov a vstupeniek. Žiadne skryté poplatky, žiadne prehnané prirážky — len najlepšia dostupná ponuka.",
   },
   {
-    title: "Komplexný servis",
-    desc: "Od prvého kliknutia až po návrat domov. Pre tých, ktorí chcú ísť na zápas bez starostí, zabezpečíme každý detail výletu.",
+    title: "Menej stresu",
+    desc: "Vieme, aké zdĺhavé je hľadať lety, hotel aj vstupenky zvlášť. Preto ich dávame na jedno miesto, od odchodu až po návrat domov.",
   },
   {
     title: "Dôvera",

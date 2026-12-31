@@ -12,7 +12,7 @@ const REASONS = [
   { title: "Jedna cena za všetko", desc: "Doprava, 3 noci v hoteli aj vstupenka spočítané vopred, vrátane poplatkov." },
   { title: "Odchod z Bratislavy", desc: "Priamy let alebo autobus, tam aj späť. Žiadne prestupovanie medzi letiskami." },
   { title: "Hotely s hodnotením 8,0 a viac", desc: "Vlastná izba s vlastnou kúpeľňou, overená na Booking.com." },
-  { title: "Ponuka na mieru do 24 hodín", desc: "Napíš nám zápas a počet ľudí, zvyšok pripravíme za teba." },
+  { title: "Nájdeme aj iný zápas", desc: "Nie je v ponuke? Napíš nám ho a do 24 hodín ti pošleme najlacnejšiu cestu, akú nájdeme." },
 ];
 
 export default function Highlights({ onSelect }: { onSelect: (filter: SearchFilter) => void }) {

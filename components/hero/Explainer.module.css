@@ -1,0 +1,147 @@
+.section { background: #f3eee6; }
+
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 27px 43px 0;
+}
+
+.player {
+  display: grid;
+  grid-template: "copy stage" 1fr "controls controls" auto / 1fr 1.15fr;
+  gap: 18px 48px;
+  padding: 34px 40px 22px;
+  color: #fff;
+  background: #12161c;
+  border-radius: 16px;
+}
+
+.player[data-paused="true"] * { animation-play-state: paused !important; }
+
+.copy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Rovnaká výška pre všetky scény, aby tlačidlá neskákali. */
+.copyText { min-height: 214px; animation: fade 0.5s ease both; }
+
+.title {
+  max-width: 480px;
+  font-family: var(--font-antonio);
+  font-size: clamp(2.6rem, 4.3vw, 3.9rem);
+  font-weight: 400;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 420px;
+  margin-top: 16px;
+  font-family: var(--font-geist);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+.primary,
+.secondary {
+  padding: 12px 21px 10px;
+  font-family: var(--font-antonio);
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.primary { color: #15110a; background: #d8ae3c; }
+.primary:hover { background: #e6c058; }
+.secondary { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.38); }
+.secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+.stage {
+  grid-area: stage;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.controls { grid-area: controls; display: flex; align-items: center; gap: 8px; }
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -13px;
+  color: #fff;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.toggle:hover { background: rgba(255, 255, 255, 0.1); }
+
+.chapter { flex: 1; padding: 18px 0; background: none; border: none; cursor: pointer; }
+
+.track {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.chapter:hover .track { background: rgba(255, 255, 255, 0.4); }
+.done, .progress { display: block; height: 100%; background: #d8ae3c; }
+.progress { transform-origin: left; animation: progress 6s linear both; }
+
+.player :is(a, button):focus-visible { outline: 2px solid #e3bb55; outline-offset: 2px; }
+
+/* ── Kresba ── */
+.sans { font-family: var(--font-geist); }
+.display { font-family: var(--font-antonio); }
+.mapLabel { fill: #17140d; stroke: #e9e2cf; stroke-width: 5px; paint-order: stroke; }
+
+.fade { animation: fade 0.45s ease both; }
+.rise { animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.drop { animation: drop 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.slice { animation: slice 1s cubic-bezier(0.5, 0, 0.2, 1) both; }
+.draw { stroke-dasharray: 1; animation: draw 1s ease-in-out both; }
+.step { opacity: 0; animation: step 1.2s linear both; }
+
+@keyframes progress { from { transform: scaleX(0); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-46px); } }
+@keyframes slice { to { transform: translateY(140px); } }
+@keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes step { 0%, 100% { opacity: 0; } 12%, 92% { opacity: 1; } }
+
+@media (max-width: 860px) {
+  .wrap { padding: 16px 20px 0; }
+  .player { grid-template: "copy" auto "stage" auto "controls" auto / 1fr; gap: 14px; padding: 24px 18px 10px; }
+  .copy { display: contents; }
+  .copyText { min-height: 176px; }
+  .title { font-size: 2.35rem; }
+  .text { margin-top: 10px; font-size: 0.95rem; }
+  .actions { order: 3; margin: 0 0 14px; }
+  .actions a { flex: 1; text-align: center; padding-inline: 10px; }
+  .stage, .controls { grid-area: auto; }
+  .controls { order: 2; }
+}
+
+/* Bez pohybu: scény sú hneď hotové, kým si návštevník prehrávanie sám nespustí. */
+@media (prefers-reduced-motion: reduce) {
+  .player[data-requested="false"] * { animation: none !important; }
+  .player[data-requested="false"] .slice { transform: translateY(140px); }
+}

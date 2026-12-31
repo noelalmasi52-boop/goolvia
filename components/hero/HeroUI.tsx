@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import MobileNavMenu from "@/components/layout/MobileNavMenu";
 import { LEAGUES, MATCHES } from "@/components/matches/data";
+import { PLAY_EVENT } from "./Explainer";
 import s from "./Hero.module.css";
 
 const NAV_LINKS = [
   { label: "O nás",           href: "/o-nas" },
   { label: "Ponuky",          href: "/#zapasy" },
   { label: "Vstupenky",       href: "/vstupenky" },
-  { label: "Prémiová služba", href: "/premiova-sluzba" },
   { label: "Kontakt",         href: "/kontakt" },
 ];
 
@@ -118,6 +118,11 @@ function SearchDropdown({ label, icon, groups, value, onChange, placeholder }: {
   );
 }
 
+function playExplainer() {
+  document.getElementById("ako-funguje-goolvia")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  window.dispatchEvent(new Event(PLAY_EVENT));
+}
+
 export default function HeroUI({ onSearch }: Props) {
   const [city, setCity] = useState("");
   const [team, setTeam] = useState("");
@@ -140,22 +145,17 @@ export default function HeroUI({ onSearch }: Props) {
           </div>
 
           <div className={s.links}>
-            {NAV_LINKS.map(({ label, href }) => label === "Prémiová služba" ? (
-              <Link key={label} href={href} className={s.linkPremium}>
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.500l3.2 7 7.6.8-5.7 5.1 1.6 7.500L12 18.100l-6.7 3.8 1.6-7.500L1.2 9.300l7.6-.8z" /></svg>
-                {label}
-              </Link>
-            ) : (
+            {NAV_LINKS.map(({ label, href }) => (
               <Link key={label} href={href} className={s.link}>{label}</Link>
             ))}
           </div>
 
           <a
-            href="#ponuka-form"
+            href="#iny-zapas"
             className={s.cta}
-            onClick={(e) => { e.preventDefault(); document.getElementById("ponuka-form")?.scrollIntoView({ behavior: "smooth" }); }}
+            onClick={(e) => { e.preventDefault(); document.getElementById("iny-zapas")?.scrollIntoView({ behavior: "smooth" }); }}
           >
-            Vyžiadať ponuku
+            Chcem iný zápas
           </a>
         </nav>
       </div>
@@ -172,6 +172,10 @@ export default function HeroUI({ onSearch }: Props) {
             <li key={t}><svg {...iconProps} width={12} height={12} strokeWidth={2.6}><path d="M3 13l6 6L21 5" /></svg>{t}</li>
           ))}
         </ul>
+        <button type="button" className={s.how} onClick={playExplainer}>
+          <svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 0L11 6L1 12Z" /></svg>
+          Ako to funguje? Pozri za 40 sekúnd
+        </button>
       </div>
 
       <div className={`${s.container} ${s.searchWrap}`}>

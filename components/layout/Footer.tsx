@@ -46,7 +46,7 @@ export default function Footer() {
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
               {[
                 { label: "Ponuky", href: "/#zapasy" },
-                { label: "Prémiová služba", href: "/#ako-to-funguje" },
+                { label: "Chcem iný zápas", href: "/#iny-zapas" },
                 { label: "Kontakt", href: "/kontakt" },
                 { label: "O nás", href: "/o-nas" },
                 { label: "Ochrana súkromia", href: "/privacy" },

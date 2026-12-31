@@ -40,15 +40,15 @@ const FAQ = [
   },
   {
     q: "Platíte extra za rezerváciu?",
-    a: "Nie. Ceny, ktoré vidíš, sú priamo od partnerov — Kiwi.com, Booking.com a Football Ticket Net. Goolvia ničo navyše neúčtuje.",
+    a: "Nie. Ceny, ktoré vidíš, sú priamo od partnerov — Kiwi.com, Booking.com a Football Ticket Net. Goolvia k nim nič nepripočítava. Platený je len plán cesty za 30 €, ak si ho vyžiadaš.",
   },
   {
     q: "Kde môžem nájsť viac zápasov?",
     a: "Priebežne pridávame nové zápasy z európskych líg. Sleduj nás na sociálnych sieťach alebo sa vráť neskôr.",
   },
   {
-    q: "Chcem prémiový servis — čo mám urobiť?",
-    a: "Napíš nám na email alebo WhatsApp. Postaráme sa o celý výlet — od vstupeniek po transfer na mieste.",
+    q: "Čo ak môj zápas nie je v ponuke?",
+    a: "Napíš nám ho cez WhatsApp, Instagram alebo email. Pozrieme dopravu, hotel aj vstupenky a pošleme ti najlacnejšiu cestu, akú nájdeme.",
   },
 ];
 
@@ -80,7 +80,7 @@ export default function KontaktPage() {
           fontFamily: "var(--font-geist)", fontSize: "0.95rem",
           color: "#8C7A56", lineHeight: 1.65, maxWidth: "480px",
         }}>
-          Otázka, spolupráca alebo prémiový servis — sme tu pre teba.
+          Otázka, spolupráca alebo zápas, ktorý nemáme v ponuke. Napíš nám.
         </p>
       </div>
 

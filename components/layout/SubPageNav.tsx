@@ -9,7 +9,6 @@ const LINKS = [
   { label: "O nás", href: "/o-nas" },
   { label: "Ponuky", href: "/#zapasy" },
   { label: "Vstupenky", href: "/vstupenky" },
-  { label: "Prémiová služba", href: "/premiova-sluzba" },
   { label: "Kontakt", href: "/kontakt" },
 ];
 
@@ -64,29 +63,6 @@ export default function SubPageNav() {
         <div style={{ display: "flex", alignItems: "center", gap: "2.4rem" }}>
           {LINKS.map(({ label, href }) => {
             const isActive = pathname === href;
-            const isPremium = label === "Prémiová služba";
-            if (isPremium) {
-              return (
-                <Link key={label} href={href} style={{
-                  fontFamily: "var(--font-antonio)", fontSize: "0.95rem",
-                  letterSpacing: "0.06em", textTransform: "uppercase",
-                  textDecoration: "none",
-                  color: isActive ? "#1A1208" : isDark ? "#ECC766" : "#8C5E1A",
-                  background: isActive ? "#D8B35A" : "transparent",
-                  border: "1px solid rgba(216,179,90,0.6)",
-                  padding: "5px 13px 4px 10px",
-                  borderRadius: "999px",
-                  display: "flex", alignItems: "center", gap: "5px",
-                  transition: "background 0.2s, color 0.2s",
-                }}
-                  onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; if (!isActive) { el.style.background = "#D8B35A"; el.style.color = "#1A1208"; } }}
-                  onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; if (!isActive) { el.style.background = "transparent"; el.style.color = isDark ? "#ECC766" : "#8C5E1A"; } }}
-                >
-                  <span style={{ fontSize: "0.7rem" }}>★</span>
-                  {label}
-                </Link>
-              );
-            }
             return (
               <Link key={label} href={href} style={{
                 fontFamily: "var(--font-antonio)", fontSize: "0.95rem",

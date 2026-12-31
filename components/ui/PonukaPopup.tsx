@@ -15,9 +15,13 @@ export default function PonukaPopup() {
       }
     } catch {}
 
-    // Až keď návštevník odroluje celú úvodnú časť, aby okno nezakrývalo vyhľadávanie.
+    // Na hlavnej stránke len pri zozname zápasov: nezakrýva vyhľadávanie, animáciu ani samotný formulár.
     const onScroll = () => {
-      if (window.scrollY > window.innerHeight) setVisible(true);
+      const matches = document.getElementById("zapasy");
+      const wish = document.getElementById("iny-zapas");
+      const reached = matches ? matches.getBoundingClientRect().top < 0 : window.scrollY > window.innerHeight;
+      const atForm = wish ? wish.getBoundingClientRect().top < window.innerHeight : false;
+      setVisible(reached && !atForm);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -66,7 +70,7 @@ export default function PonukaPopup() {
         letterSpacing: "0.11em", color: "#e8b84b",
         textTransform: "uppercase", marginBottom: "8px",
       }}>
-        Prémiová služba
+        Nie je v ponuke?
       </div>
 
       <div style={{
@@ -74,20 +78,21 @@ export default function PonukaPopup() {
         fontWeight: 700, color: "#eef0f6", lineHeight: 1.15,
         textTransform: "uppercase", marginBottom: "8px",
       }}>
-        Zariadime ti to<br />
-        <span style={{ color: "#e8b84b" }}>za teba</span>
+        Máš v hlave<br />
+        <span style={{ color: "#e8b84b" }}>iný zápas?</span>
       </div>
 
       <p style={{
         fontFamily: "var(--font-geist)", fontSize: "0.78rem",
         color: "#6080a8", lineHeight: 1.55, marginBottom: "16px",
       }}>
-        Let, hotel aj vstupenky na jeden zápas — napíš nám kam chceš ísť a my ti pošleme konkrétnu ponuku do 24 hodín.
+        Napíš nám, na ktorý zápas chceš ísť, a pošleme ti najlacnejšiu cestu, akú nájdeme.
       </p>
 
       <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
         <Link
-          href="/ponuka"
+          href="/#iny-zapas"
+          onClick={dismiss}
           style={{
             flex: 1,
             fontFamily: "var(--font-antonio)", fontSize: "0.92rem",
@@ -100,7 +105,7 @@ export default function PonukaPopup() {
           onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.88"; }}
           onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
         >
-          Chcem ponuku →
+          Napísať zápas
         </Link>
         <button
           onClick={dismiss}

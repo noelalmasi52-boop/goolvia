@@ -3,7 +3,9 @@
 import { useState } from "react";
 import HeroUI, { SearchFilter } from "./HeroUI";
 import Highlights from "./Highlights";
+import Explainer from "./Explainer";
 import MatchesSection from "@/components/matches/MatchesSection";
+import MatchWish from "@/components/matches/MatchWish";
 
 export default function HeroWrapper() {
   const [heroFilter, setHeroFilter] = useState<SearchFilter | null>(null);
@@ -17,7 +19,9 @@ export default function HeroWrapper() {
     <>
       <HeroUI onSearch={setHeroFilter} />
       <Highlights onSelect={showMatch} />
+      <Explainer />
       <MatchesSection heroFilter={heroFilter} onClearFilter={() => setHeroFilter(null)} />
+      <MatchWish />
     </>
   );
 }
