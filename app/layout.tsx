@@ -29,17 +29,17 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://goolvia.com"),
   title: "GOOLVIA — Zaži To Naživo",
-  description: "Futbalové zážitky za najlepšiu cenu. Let, hotel, vstupenka — všetko na jednom mieste.",
+  description: "Nájdeme ti najlacnejšiu cestu na zápas, a to zadarmo. Let, hotel aj vstupenka na jednom mieste.",
   openGraph: {
     title: "GOOLVIA — Zaži To Naživo",
-    description: "Futbalové výlety do Európy za najlepšiu cenu.",
+    description: "Nájdeme ti najlacnejšiu cestu na zápas, a to zadarmo.",
     images: [{ url: "/stadium.avif", width: 1200, height: 630, alt: "Goolvia — futbalové výlety" }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "GOOLVIA — Zaži To Naživo",
-    description: "Futbalové výlety do Európy za najlepšiu cenu.",
+    description: "Nájdeme ti najlacnejšiu cestu na zápas, a to zadarmo.",
     images: ["/stadium.avif"],
   },
   other: {

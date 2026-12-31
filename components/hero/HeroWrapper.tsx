@@ -5,6 +5,7 @@ import HeroUI, { SearchFilter } from "./HeroUI";
 import Highlights from "./Highlights";
 import Explainer from "./Explainer";
 import MatchesSection from "@/components/matches/MatchesSection";
+import PlanOffer from "@/components/matches/PlanOffer";
 import MatchWish from "@/components/matches/MatchWish";
 
 export default function HeroWrapper() {
@@ -21,6 +22,7 @@ export default function HeroWrapper() {
       <Highlights onSelect={showMatch} />
       <Explainer />
       <MatchesSection heroFilter={heroFilter} onClearFilter={() => setHeroFilter(null)} />
+      <PlanOffer />
       <MatchWish />
     </>
   );

@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { MATCHES, cheapestHotelPrice, ticketWithFees, transportTotal, tripTotal } from "@/components/matches/data";
-import { inquiryLinks } from "@/lib/inquiry";
+import { planUrl } from "@/lib/inquiry";
 import s from "./Explainer.module.css";
 
 // Ukážka používa skutočný zápas a jeho aktuálne ceny z data.ts.
 const SAMPLE = MATCHES.find(m => m.home === "NAPOLI" && m.away === "INTER") ?? MATCHES[0];
-const PLAN_URL = inquiryLinks({ subject: "Ahoj, mám záujem o plán cesty za 30 €.", fields: {} }).whatsapp;
 
 const at = (seconds: number) => ({ animationDelay: `${seconds}s` });
 
@@ -290,7 +289,7 @@ export default function Explainer() {
               >
                 Nájsť zápas
               </a>
-              <a href={PLAN_URL} target="_blank" rel="noopener noreferrer" className={s.secondary}>Chcem plán za 30 €</a>
+              <a href={planUrl()} target="_blank" rel="noopener noreferrer" className={s.secondary}>Chcem plán za 30 €</a>
             </div>
           </div>
 

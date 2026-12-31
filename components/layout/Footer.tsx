@@ -47,6 +47,7 @@ export default function Footer() {
               {[
                 { label: "Ponuky", href: "/#zapasy" },
                 { label: "Chcem iný zápas", href: "/#iny-zapas" },
+                { label: "Plán cesty za 30 €", href: "/#plan-cesty" },
                 { label: "Kontakt", href: "/kontakt" },
                 { label: "O nás", href: "/o-nas" },
                 { label: "Ochrana súkromia", href: "/privacy" },

@@ -15,13 +15,13 @@ export default function PonukaPopup() {
       }
     } catch {}
 
-    // Na hlavnej stránke len pri zozname zápasov: nezakrýva vyhľadávanie, animáciu ani samotný formulár.
+    // Na hlavnej stránke len pri zozname zápasov: nezakrýva vyhľadávanie, animáciu, ponuku plánu ani formulár.
     const onScroll = () => {
       const matches = document.getElementById("zapasy");
-      const wish = document.getElementById("iny-zapas");
+      const plan = document.getElementById("plan-cesty");
       const reached = matches ? matches.getBoundingClientRect().top < 0 : window.scrollY > window.innerHeight;
-      const atForm = wish ? wish.getBoundingClientRect().top < window.innerHeight : false;
-      setVisible(reached && !atForm);
+      const pastList = plan ? plan.getBoundingClientRect().top < window.innerHeight : false;
+      setVisible(reached && !pastList);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

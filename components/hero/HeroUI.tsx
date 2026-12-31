@@ -166,7 +166,7 @@ export default function HeroUI({ onSearch }: Props) {
           <span>Zaži to</span>
           <span className={s.titleGold}>Naživo.</span>
         </h1>
-        <p className={s.lead}>Let, hotel aj vstupenka — jedno miesto, najlepšia cena, žiadny stres.</p>
+        <p className={s.lead}>Nájdeme ti najlacnejšiu cestu na zápas, a to zadarmo. Let, hotel aj vstupenka na jednom mieste.</p>
         <ul className={s.trust}>
           {TRUST.map((t) => (
             <li key={t}><svg {...iconProps} width={12} height={12} strokeWidth={2.6}><path d="M3 13l6 6L21 5" /></svg>{t}</li>

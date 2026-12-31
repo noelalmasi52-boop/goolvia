@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import type { FtnPrice, Match } from "./data";
 import { buildKiwiUrl, buildTicketUrl, cheapestHotelPrice, ftnPriceEur, ticketWithFees, tripTotal } from "./data";
+import { planUrl } from "@/lib/inquiry";
 
 function Stars({ n }: { n: number }) {
   return (
@@ -637,6 +638,26 @@ export default function MatchCard({ match }: { match: Match }) {
                   <img src={AXA_PIXEL} width="1" height="1" style={{ border: 0, display: "block" }} alt="" />
                 </div>
               )}
+            </div>
+
+            {/* Plán cesty */}
+            <div style={{
+              display: "flex", alignItems: "center", justifyContent: "space-between", gap: "14px",
+              padding: "12px 18px", flexShrink: 0, background: "#fff", borderTop: "1px solid #EBE6DA",
+            }}>
+              <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.8rem", lineHeight: 1.45, color: "#5F5642" }}>
+                Cestu sme ti našli zadarmo. Chceš k nej aj mapu, spoje a časy?
+              </p>
+              <a
+                href={planUrl(`${match.home} vs ${match.away}, ${match.date}`)}
+                target="_blank" rel="noopener noreferrer"
+                style={{
+                  fontFamily: "var(--font-antonio)", fontSize: "1rem", letterSpacing: "0.04em", whiteSpace: "nowrap",
+                  textDecoration: "none", color: "#15110A", background: "#D8AE3C", padding: "10px 15px 8px", borderRadius: "8px",
+                }}
+              >
+                Plán za 30 €
+              </a>
             </div>
 
             {/* Footer */}
