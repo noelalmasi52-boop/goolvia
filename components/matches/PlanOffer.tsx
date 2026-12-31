@@ -11,6 +11,7 @@ const PLAN = [
   "Mapa celej trasy od dverí na štadión a späť",
   "Ktorý spoj, kedy a odkiaľ ide a kde vystúpiť",
   "Čo si vybaviť vopred, napríklad check-in a doklady",
+  "Platíš za plán, nie za osobu",
 ];
 
 export default function PlanOffer() {

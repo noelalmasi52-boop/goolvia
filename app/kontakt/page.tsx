@@ -44,7 +44,7 @@ const FAQ = [
   },
   {
     q: "Čo dostanem v pláne cesty za 30 €?",
-    a: "Všetko, čo potrebuješ vedieť, na jednom mieste: mapu, spoje a časy od dverí až domov, kde nastúpiť, prestúpiť a vystúpiť a čo si vybaviť vopred. Pošleme ti ho cez WhatsApp alebo email. Cestu si kupuješ a riadiš ty, plán ti ušetrí hľadanie a stres.",
+    a: "Všetko, čo potrebuješ vedieť, na jednom mieste: mapu, spoje a časy od dverí až domov, kde nastúpiť, prestúpiť a vystúpiť a čo si vybaviť vopred. Pošleme ti ho cez WhatsApp alebo email. Cena je za plán, nie za osobu. Cestu si kupuješ a riadiš ty, plán ti ušetrí hľadanie a stres.",
   },
   {
     q: "Platíte extra za rezerváciu?",
