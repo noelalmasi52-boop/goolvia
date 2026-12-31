@@ -12,7 +12,7 @@ const SECTIONS = [
   },
   {
     title: "2. Aké údaje zbierame",
-    body: "Zbierame len údaje, ktoré nám dobrovoľne poskytnete prostredníctvom kontaktného formulára: meno, e-mail, telefónne číslo a záujem o konkrétny zápas. Tieto údaje používame výlučne na zodpovedanie vašej požiadavky a zaslanie cenovej ponuky.",
+    body: "Zbierame len údaje, ktoré nám dobrovoľne poskytnete prostredníctvom kontaktného formulára: meno, e-mail, telefónne číslo a záujem o konkrétny zápas. Tieto údaje používame výlučne na zodpovedanie vašej požiadavky a zaslanie informácií o ceste.",
   },
   {
     title: "3. Cookies",
@@ -24,7 +24,7 @@ const SECTIONS = [
   },
   {
     title: "5. Zdieľanie údajov",
-    body: "Vaše osobné údaje nepredávame. Dopyt z formulára nám posielate sami cez WhatsApp alebo email, web ho neukladá. Údaje tretím stranám neodovzdávame s výnimkou prípadov, keď je to nevyhnutné na vybavenie vašej požiadavky (napr. rezervácia hotela alebo letenky na vašu žiadosť).",
+    body: "Vaše osobné údaje nepredávame. Dopyt z formulára nám posielate sami cez WhatsApp alebo email, web ho neukladá. Údaje tretím stranám neodovzdávame.",
   },
   {
     title: "6. Vaše práva",

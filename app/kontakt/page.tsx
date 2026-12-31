@@ -39,6 +39,14 @@ const FAQ = [
     a: "Vyber zápas, pozri si ceny letov, hotelov a vstupeniek a klikni na odkaz. Presmerujeme ťa na overenú platformu, kde dokončíš nákup.",
   },
   {
+    q: "Ste cestovná kancelária?",
+    a: "Nie. Zájazdy neorganizujeme, nepredávame a nič za teba nerezervujeme. Nájdeme najlacnejšiu cestu na konkrétny zápas a letenku, hotel aj vstupenku si kúpiš priamo u predajcu.",
+  },
+  {
+    q: "Čo dostanem v pláne cesty za 30 €?",
+    a: "Všetko, čo potrebuješ vedieť, na jednom mieste: mapu, spoje a časy od dverí až domov, kde nastúpiť, prestúpiť a vystúpiť a čo si vybaviť vopred. Pošleme ti ho cez WhatsApp alebo email. Cestu si kupuješ a riadiš ty, plán ti ušetrí hľadanie a stres.",
+  },
+  {
     q: "Platíte extra za rezerváciu?",
     a: "Nie. Ceny, ktoré vidíš, sú priamo od partnerov — Kiwi.com, Booking.com a Football Ticket Net. Goolvia k nim nič nepripočítava. Platený je len plán cesty za 30 €, ak si ho vyžiadaš.",
   },

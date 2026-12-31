@@ -75,13 +75,17 @@ export default function Footer() {
           </div>
         </div>
 
+        <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.82rem", lineHeight: 1.65, color: "#8fa3bf", maxWidth: "640px", margin: "0 0 24px" }}>
+          Goolvia nie je cestovná kancelária. Zájazdy neorganizujeme ani nepredávame. Hľadáme najlacnejšie cesty na konkrétne zápasy, letenku, hotel aj vstupenku kupuješ priamo u predajcov.
+        </p>
+
         {/* Bottom */}
         <div style={{ borderTop: "1px solid #1a2840", paddingTop: "24px", display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "space-between", alignItems: "center" }}>
           <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.68rem", color: "#2e4060", margin: 0 }}>
             © 2026 Goolvia. Všetky práva vyhradené.
           </p>
           <p style={{ fontFamily: "var(--font-geist)", fontSize: "0.68rem", color: "#2e4060", margin: 0 }}>
-            Partnerské links: Kiwi.com · Booking.com · AXA Assistance · Viagogo
+            Partnerské links: Kiwi.com · Booking.com · AXA Assistance · Football Ticket Net
           </p>
         </div>
       </div>

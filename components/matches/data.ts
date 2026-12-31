@@ -179,7 +179,7 @@ export const MATCHES: Match[] = [
     stadium: "Stadio Olimpico", city: "Rome", country: "ITA",
     date: "27 JAN", time: "21:00", league: "UEFA CHAMPIONS LEAGUE",
     isCL: true,
-    ticketFrom: 50, flightFrom: 48,
+    ticketFrom: 50, flightFrom: 54,
     kiwiCity: "rome-italy", dateISO: "2027-01-27",
     hotels: [
       { name: "Hotel Al SanPietrino", stars: 2, distanceKm: 2.8, pricePerNight: 51, url: "https://www.booking.com/hotel/it/al-sanpietrino.sk.html?checkin=2027-01-26&checkout=2027-01-29&group_adults=1" },
@@ -427,12 +427,12 @@ export const MATCHES: Match[] = [
     awayBadge: W("https://upload.wikimedia.org/wikipedia/commons/8/8c/ACF_Fiorentina_-_logo_%28Italy%2C_2022%29.svg"),
     stadium: "Stadio Diego Armando Maradona", city: "Naples", country: "ITA",
     date: "16 JAN", time: "20:45", league: "SERIE A",
-    ticketFrom: 22, flightFrom: 50,
+    ticketFrom: 22, flightFrom: 57,
     kiwiCity: "naples-italy", dateISO: "2027-01-16",
     featured: true,
     hotels: [
-      { name: "Best Western Hotel dei Mille", stars: 3, distanceKm: 2, pricePerNight: 51, url: "https://www.booking.com/hotel/it/dei-mille-napoli.sk.html?checkin=2027-01-15&checkout=2027-01-18&group_adults=1" },
-      { name: "Hotel Nettuno", stars: 1, distanceKm: 0.3, pricePerNight: 54, url: "https://www.booking.com/hotel/it/nettuno.sk.html?checkin=2027-01-15&checkout=2027-01-18&group_adults=1" },
+      { name: "Best Western Hotel dei Mille", stars: 3, distanceKm: 2, pricePerNight: 69, url: "https://www.booking.com/hotel/it/dei-mille-napoli.sk.html?checkin=2027-01-15&checkout=2027-01-18&group_adults=1" },
+      { name: "Hotel Nettuno", stars: 1, distanceKm: 0.3, pricePerNight: 88, url: "https://www.booking.com/hotel/it/nettuno.sk.html?checkin=2027-01-15&checkout=2027-01-18&group_adults=1" },
       { name: "La Controra Hostel Naples", stars: 0, distanceKm: 1.4, pricePerNight: 25, isHostel: true, url: "https://www.booking.com/hotel/it/hostel-naples-la-controra.sk.html?checkin=2027-01-15&checkout=2027-01-18&group_adults=1" },
     ],
   },
@@ -448,7 +448,7 @@ export const MATCHES: Match[] = [
     kiwiCity: "rome-italy", dateISO: "2027-01-23",
     hotels: [
       { name: "Zaccardi Palace", stars: 3, distanceKm: 4, pricePerNight: 55, url: "https://www.booking.com/hotel/it/casa-per-ferie-canobi-18.sk.html?checkin=2027-01-22&checkout=2027-01-25&group_adults=1" },
-      { name: "Hotel Al SanPietrino", stars: 2, distanceKm: 2.8, pricePerNight: 55, url: "https://www.booking.com/hotel/it/al-sanpietrino.sk.html?checkin=2027-01-22&checkout=2027-01-25&group_adults=1" },
+      { name: "Hotel Al SanPietrino", stars: 2, distanceKm: 2.8, pricePerNight: 71, url: "https://www.booking.com/hotel/it/al-sanpietrino.sk.html?checkin=2027-01-22&checkout=2027-01-25&group_adults=1" },
       { name: "Melting Pot Rome", stars: 0, distanceKm: 2.2, pricePerNight: 25, isHostel: true, url: "https://www.booking.com/hotel/it/melting-pot-rome.sk.html?checkin=2027-01-22&checkout=2027-01-25&group_adults=1" },
     ],
   },
@@ -460,7 +460,7 @@ export const MATCHES: Match[] = [
     awayBadge: B(108),
     stadium: "Stadio Diego Armando Maradona", city: "Naples", country: "ITA",
     date: "31 JAN", time: "15:00", league: "SERIE A",
-    ticketFrom: 50, flightFrom: 41,
+    ticketFrom: 50, flightFrom: 50,
     kiwiCity: "naples-italy", dateISO: "2027-01-31",
     hotels: [
       { name: "Hotel Cineholiday", stars: 3, distanceKm: 1.7, pricePerNight: 42, url: "https://www.booking.com/hotel/it/cineholiday.sk.html?checkin=2027-01-30&checkout=2027-02-02&group_adults=1" },

@@ -6,7 +6,7 @@ import { inquiryLinks } from "@/lib/inquiry";
 import s from "./Explainer.module.css";
 
 // Ukážka používa skutočný zápas a jeho aktuálne ceny z data.ts.
-const SAMPLE = MATCHES.find(m => m.home === "NAPOLI") ?? MATCHES[0];
+const SAMPLE = MATCHES.find(m => m.home === "NAPOLI" && m.away === "INTER") ?? MATCHES[0];
 const PLAN_URL = inquiryLinks({ subject: "Ahoj, mám záujem o plán cesty za 30 €.", fields: {} }).whatsapp;
 
 const at = (seconds: number) => ({ animationDelay: `${seconds}s` });

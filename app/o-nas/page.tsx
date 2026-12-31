@@ -16,6 +16,10 @@ const VALUES = [
     desc: "Vieme, aké zdĺhavé je hľadať lety, hotel aj vstupenky zvlášť. Preto ich dávame na jedno miesto, od odchodu až po návrat domov.",
   },
   {
+    title: "Nie sme cestovná kancelária",
+    desc: "Zájazdy neorganizujeme ani nepredávame. Ukážeme ti najlacnejšiu cestu a kupuješ priamo u predajcov. Ak chceš, za 30 € ti k nej napíšeme podrobný plán.",
+  },
+  {
     title: "Dôvera",
     desc: "Spolupracujeme len s overenými partnermi — Kiwi.com, Booking.com, Football Ticket Net. Každé odporúčanie stojí za našou reputáciou.",
   },

@@ -184,7 +184,7 @@ export default function HeroUI({ onSearch }: Props) {
           <SearchDropdown label="Zápas / súťaž" icon={BallIcon} placeholder="Vyberte ligu alebo tím" groups={TEAM_OPTIONS} value={team} onChange={setTeam} />
           <SearchDropdown label="Termín" icon={CalendarIcon} placeholder="Všetky termíny" groups={DATE_OPTIONS} value={date} onChange={setDate} />
           <button type="button" className={s.searchButton} onClick={handleSearch}>
-            Hľadať zájazdy
+            Hľadať zápasy
             <svg {...iconProps} width={16} height={16} strokeWidth={2}><path d="M4 12h16M13 5l7 7-7 7" /></svg>
           </button>
         </div>
